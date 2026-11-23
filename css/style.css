@@ -703,7 +703,8 @@ nav {
     width: 100%;
     max-width: 45rem;
 
-    /* Lebenslauf-Button, Dateityp und -größe daneben (bricht bei wenig Platz um) */
+    /* Lebenslauf-Button, Dateityp/-größe und Zeugnis-Hinweis daneben
+       (bricht bei wenig Platz um) */
     .download {
       display: flex;
       flex-wrap: wrap;
@@ -715,6 +716,7 @@ nav {
     .file_info {
       color: var(--darkgrey);
       font-size: 0.9rem;
+      line-height: 1.4;
     }
   }
 }

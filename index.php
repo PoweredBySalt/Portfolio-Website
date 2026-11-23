@@ -186,9 +186,10 @@ unset($form_config);
                   data-text="Lebenslauf herunterladen"
                   >Lebenslauf herunterladen</a
                 >
-                <?php if ($cv_size): ?>
-                  <span class="file_info">PDF, <?= $cv_size ?></span>
-                <?php endif; ?>
+                <span class="file_info">
+                  <?php if ($cv_size): ?>PDF, <?= $cv_size ?><br /><?php endif; ?>
+                  Zeugnisse auf Anfrage
+                </span>
               </p>
             </div>
           </div>
