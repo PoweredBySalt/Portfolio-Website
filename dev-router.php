@@ -39,8 +39,7 @@ if ($path === "/" || is_file($file)) {
     return false;
 }
 
-// Like Apache: anything else does not exist. (The built-in server would
-// otherwise answer with index.php.)
-http_response_code(404);
-echo "404 Not Found";
+// Like Apache: anything else does not exist and gets 404.php (ErrorDocument
+// in .htaccess). The built-in server would otherwise answer with index.php.
+require __DIR__ . "/404.php";
 return true;

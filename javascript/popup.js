@@ -27,6 +27,10 @@
   let popupInformationRequest = null;
   let isPageLocked = false;
   let lockedScrollY = 0;
+  // Kachel, die das Popup geöffnet hat; bekommt beim Schließen den Fokus
+  // zurück (Safari fokussiert angeklickte Buttons nicht, dann landet der
+  // Fokus sonst auf <body>)
+  let popupOpener = null;
 
   function loadPopupInformation() {
     if (!popupInformationRequest) {
@@ -120,6 +124,11 @@
 
     isDescriptionOpen = false;
     applyDescriptionState();
+
+    if (popupOpener) {
+      popupOpener.focus({ preventScroll: true });
+      popupOpener = null;
+    }
   }
 
   function applyDescriptionState() {
@@ -209,7 +218,8 @@
 
       const video = li.querySelector("video");
       if (!video) return;
-      if (isActive && projectPopup.open) {
+      // Bei reduzierter Bewegung kein Autoplay, die Steuerung bleibt
+      if (isActive && projectPopup.open && !REDUCE_MOTION.matches) {
         video.play().catch(() => {});
       } else {
         video.pause();
@@ -317,9 +327,10 @@
   }
 
   document.querySelectorAll(".projectTile[data-project]").forEach((tile) =>
-    tile.addEventListener("click", () =>
-      openPopup(Number(tile.dataset.project)),
-    ),
+    tile.addEventListener("click", () => {
+      popupOpener = tile;
+      openPopup(Number(tile.dataset.project));
+    }),
   );
   document.getElementById("closePopup").addEventListener("click", closePopup);
   projectSlider
@@ -334,6 +345,16 @@
     if (event.target === projectPopup) closePopup();
   });
   projectPopup.addEventListener("close", resetPopup);
+
+  // Pfeiltasten blättern im Slider, außer in Videos (die spulen damit) und
+  // Eingabefeldern
+  projectPopup.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest("video, input, textarea")) return;
+    event.preventDefault();
+    slide(event.key === "ArrowLeft" ? -1 : 1);
+  });
 
   MOBILE_LAYOUT.addEventListener("change", () => {
     isDescriptionOpen = false;

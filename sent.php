@@ -7,9 +7,9 @@ require __DIR__ . "/includes/head.php";
 
   <body>
     <?php require __DIR__ . "/includes/header.php"; ?>
-    <main>
-      <section style="padding: 20vh 10vw">
-        <h1 style="margin-bottom: 4rem">Danke für Ihre Nachricht</h1>
+    <main id="main">
+      <section class="messagePage">
+        <h1>Danke für Ihre Nachricht</h1>
         <a href="/" class="buttonPrimary" data-text="Zurück zur Startseite">Zurück zur Startseite</a>
       </section>
     </main>

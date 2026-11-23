@@ -36,6 +36,8 @@
   function setMenuOpen(open) {
     menu.inert = !open;
     setOutsideInert(open);
+    // Sperrt das Scrollen der Seite hinter dem Menü (siehe style.css)
+    document.documentElement.classList.toggle("menuOpen", open);
     openButton.setAttribute("aria-expanded", String(open));
     gsap.to(menu, {
       xPercent: open ? -100 : 0,
@@ -85,7 +87,7 @@
 
   document.fonts.ready.then(() => {
     document
-      .querySelectorAll("h1, h2, .projectTile > span span:first-child")
+      .querySelectorAll("h1, h2, .projectTile .tileTitle")
       .forEach((heading) => {
         fitUnderline(heading);
         underlineObserver.observe(heading);

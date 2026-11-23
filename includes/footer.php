@@ -5,7 +5,7 @@
   /></a>
   <div>
     <h3>Marwin Ritschel</h3>
-    <h4>E-Mail: <a class="link" href="mailto:contact@marwin-ritschel.de">contact@marwin-ritschel.de</a></h4>
+    <p class="footerMail">E-Mail: <a class="link" href="mailto:contact@marwin-ritschel.de">contact@marwin-ritschel.de</a></p>
     <p class="footerMisc">© <?= date("Y") ?> Marwin Ritschel. Alle Rechte vorbehalten.</p>
     <div>
       <a href="/impressum" class="link">Impressum</a>

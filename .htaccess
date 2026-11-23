@@ -4,6 +4,8 @@ DirectoryIndex index.php
 LimitRequestBody 102400
 
 ErrorDocument 403 "Zugriff verweigert."
+# Own 404 page; Apache keeps the status 404 (404.php sets it too)
+ErrorDocument 404 /404.php
 
 # Development files are never public. They aren't uploaded either; this is a
 # safeguard in case one is uploaded by mistake.
@@ -45,6 +47,7 @@ AddType image/webp .webp
 AddType video/webm .webm
 AddType application/json .json
 AddType application/pdf .pdf
+AddType image/x-icon .ico
 
 # Caching. CSS, JS and popup_information.json get ?v=<modification time> from
 # includes/head.php, so a changed file gets a new URL and can be cached long.
@@ -61,6 +64,7 @@ AddType application/pdf .pdf
     ExpiresByType image/webp "access plus 1 month"
     ExpiresByType image/svg+xml "access plus 1 month"
     ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
     ExpiresByType video/webm "access plus 1 month"
 </IfModule>
 

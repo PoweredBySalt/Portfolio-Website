@@ -21,6 +21,8 @@
   --xrotDunkel: rgba(160, 50, 155);
   --ygrün: rgba(100, 180, 212);
   --zblau: rgba(71, 94, 222);
+--zblauDunkel: rgba(51, 70, 184); /* Text auf --zblauHell und Weiß (6,6 : 1 / 7,7 : 1) */
+--zblauHell: rgba(233, 236, 251); /* Hintergrund der Kategorie-Etiketten */
   --text: rgba(30, 30, 30);
   --white: rgba(255, 255, 255);
   --grey: rgba(220, 220, 230);
@@ -85,6 +87,8 @@ body {
   height: fit-content;
   width: 100%;
   overflow: clip;
+  color: var(--text);
+  background-color: var(--white);
 }
 
 main {
@@ -106,6 +110,12 @@ section {
 
 main section[data-path] {
   scroll-margin-top: 5rem;
+
+  /* sectionUrls.js setzt den Fokus nach einem Klick auf den Abschnitt;
+     ein Rahmen um den ganzen Abschnitt wäre nur störend */
+  &:focus {
+    outline: none;
+  }
 }
 
 img {
@@ -167,8 +177,8 @@ h1 {
 
 h2,
 #projects h3,
-.projectTile > span span:first-child {
-  line-height: 1em !important;
+.projectTile .tileTitle {
+  line-height: 1em;
   font-weight: 900;
   text-transform: uppercase;
   overflow-wrap: normal;
@@ -192,6 +202,11 @@ h2,
 
 h3 {
   font-size: clamp(1rem, 3vw, 1.2rem);
+}
+
+/* Die Grundregel (* { text-decoration: none }) nimmt auch <del> den Strich */
+del {
+  text-decoration: line-through;
 }
 
 p,
@@ -225,6 +240,30 @@ li {
   text-decoration: solid underline;
   color: var(--white);
   font-size: 1rem;
+}
+
+/* "Zum Inhalt springen": erstes Element jeder Seite (includes/header.php),
+   nur sichtbar, solange es den Tastaturfokus hat. Liegt über der Kopfzeile. */
+.skipLink {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1100;
+  padding: 0.75em 1.25em;
+  background-color: var(--zblau);
+  color: var(--white);
+  font-weight: 900;
+  text-decoration: solid underline;
+  translate: 0 -200%;
+
+  &:focus {
+    translate: none;
+  }
+
+  /* liegt auf der blauen Kopfzeile, daher weißer Rahmen wie in nav */
+  &:focus-visible {
+    outline-color: var(--white);
+  }
 }
 
 /* Aktions-Buttons, Hover-Füllung jeweils als Maske auf ::after:
@@ -527,6 +566,12 @@ nav {
   display: none;
 }
 
+/* Offenes Mobilmenü sperrt das Scrollen der Seite (site.js) */
+html.menuOpen {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 .hamburgerWrapper {
   height: 0;
   width: 0;
@@ -539,6 +584,7 @@ nav {
 .hamburgerMenu {
   position: relative;
   height: 100vh;
+  height: 100dvh; /* folgt den Leisten mobiler Browser */
   width: 350px;
   right: -100%;
   display: flex;
@@ -594,7 +640,10 @@ nav {
   background-image: url("/images/background_1.webp");
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  height: 100vh;
+  /* min-height statt height: bei Zoom oder Querformat wächst der Abschnitt
+     mit, statt den Text abzuschneiden; svh = Höhe bei sichtbaren Leisten */
+  min-height: 100vh;
+  min-height: 100svh;
   gap: var(--gridGap);
   padding: 0 var(--pageGutter);
 
@@ -615,7 +664,7 @@ nav {
     justify-self: end;
   }
 
-  /* Titel (Link zu Über mich) und darunter die CTA-Buttons */
+  /* Titel und darunter die CTA-Buttons */
   > .heroText {
     display: flex;
     flex-direction: column;
@@ -853,33 +902,88 @@ nav {
   }
 }
 
+/* Kachel im Format 4:5: Bild füllt alles über der schmalen Textleiste */
 .projectTile {
   position: relative;
   display: flex;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-image: url(/images/background_1.webp);
-  aspect-ratio: 4/5;
+  flex-direction: column;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: none;
+  background-color: var(--white);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
 
   transition: scale 0.3s ease-in-out;
 
   filter: drop-shadow(var(--shadow));
 
-  > span {
-    z-index: 2;
-    position: relative;
-    height: fit-content;
-    border: 0.8em solid;
-    border-image: url(/images/SVG/TileBorder.svg) 33% fill;
-    color: var(--text);
+  > img {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
   }
 
-  img {
-    align-self: center;
-    position: absolute;
-    width: 100%;
-    height: auto;
+  /* Kategorie und „Ansehen →“ teilen sich die erste Zeile */
+  .tileText {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "tag cue"
+      "title title"
+      "sub sub";
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+
+  .tileTag {
+    grid-area: tag;
+    justify-self: start;
+    padding: 0.25rem 0.5rem;
+    background-color: var(--zblauHell);
+    color: var(--zblauDunkel);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tileTitle {
+    grid-area: title;
+    margin-top: 0.35rem;
+    font-size: 1.3rem;
+  }
+
+  .tileSub {
+    grid-area: sub;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .tileCue {
+    grid-area: cue;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--zblauDunkel);
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
   }
 }
 
@@ -1065,10 +1169,6 @@ textarea {
   color: var(--xrotDunkel);
   font-weight: 900;
 
-  &:focus {
-    outline: none;
-  }
-
   &:empty {
     display: none;
   }
@@ -1080,6 +1180,27 @@ textarea {
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* --- Meldungsseiten (sent.php, 404.php) ---------------------------------- */
+
+.messagePage {
+  padding: 20vh var(--pageGutter);
+
+  h1 {
+    margin-bottom: 4rem;
+  }
+
+  p {
+    max-width: 40rem;
+    margin: -2rem 0 3rem;
+  }
+}
+
+.messageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 /* ==========================================================================
@@ -1350,10 +1471,15 @@ footer {
     left: var(--pageGutter);
   }
 
-  /* The address in the heading keeps the heading's size and weight */
-  h4 .link {
-    font-size: inherit;
-    font-weight: inherit;
+  /* E-Mail-Zeile: fett wie die frühere h4, die Adresse übernimmt das */
+  .footerMail {
+    font-weight: 900;
+    line-height: 1.15;
+
+    .link {
+      font-size: inherit;
+      font-weight: inherit;
+    }
   }
 
   div {
@@ -1452,6 +1578,9 @@ footer {
     display: flex;
     justify-content: center;
     align-items: flex-end;
+    /* Platz für die feste Kopfzeile: bei wenig Höhe (Querformat, Zoom) wächst
+       der Abschnitt, statt den Titel unter die Kopfzeile zu schieben */
+    padding-top: calc(var(--navHeight) + var(--edgeHeight));
 
     h1 {
       filter: drop-shadow(var(--shadow));
@@ -1485,6 +1614,11 @@ footer {
       left: 50%;
       transform: translate(-50%, -100%) !important;
     }
+  }
+
+  /* Projekte: zwei Spalten, damit Kacheln und Texte nicht zu schmal werden */
+  #projects > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #projectPopupWindow {
@@ -1529,10 +1663,6 @@ footer {
 
   .hideOnMobile {
     display: none;
-  }
-
-  #projects > div {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .hamburgerWrapper {

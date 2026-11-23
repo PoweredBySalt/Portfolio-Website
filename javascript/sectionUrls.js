@@ -35,7 +35,23 @@
       history.pushState(null, "", section.dataset.path);
     }
     section.scrollIntoView({ behavior: "auto" });
+    focusSection(section);
   });
+
+  // Moves keyboard and screen reader focus to the section (otherwise it stays
+  // on the link, or on nothing after the mobile menu closed). tabindex is only
+  // set for this, so mouse clicks inside the section don't focus it later.
+  function focusSection(section) {
+    if (!section.hasAttribute("tabindex")) {
+      section.setAttribute("tabindex", "-1");
+      section.addEventListener(
+        "blur",
+        () => section.removeAttribute("tabindex"),
+        { once: true },
+      );
+    }
+    section.focus({ preventScroll: true });
+  }
 
   const initialSection = sectionForUrl(new URL(location.href));
   if (initialSection && location.hash) {

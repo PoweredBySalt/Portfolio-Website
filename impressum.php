@@ -1,5 +1,5 @@
 <?php
-$page_title = "Impressum";
+$page_title = "Impressum | Marwin Ritschel";
 $page_path = "/impressum";
 $page_description = "Impressum der Portfolio-Website von Marwin Ritschel.";
 $page_styles = ["/css/datenschutz.css"];
@@ -8,7 +8,7 @@ require __DIR__ . "/includes/head.php";
 
   <body>
     <?php require __DIR__ . "/includes/header.php"; ?>
-    <main>
+    <main id="main">
       <section>
         <h1>Impressum</h1>
         <h2>Kontakt</h2>

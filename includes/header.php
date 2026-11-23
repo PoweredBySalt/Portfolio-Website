@@ -1,3 +1,4 @@
+<a class="skipLink" href="#main">Zum Inhalt springen</a>
 <header id="header">
   <nav class="navigation" aria-label="Hauptnavigation">
     <a
@@ -29,7 +30,7 @@
               <img src="/images/SVG/hamburgerExit.svg" alt="" />
             </button>
             <a class="buttonPrimary" href="/" data-text="Start">Start</a>
-            <a class="buttonPrimary" href="/ueber-mich" data-text="Über Mich">Über Mich</a>
+            <a class="buttonPrimary" href="/ueber-mich" data-text="Über mich">Über mich</a>
             <a class="buttonPrimary" href="/projekte" data-text="Projekte">Projekte</a>
             <a class="buttonPrimary" href="/kontakt" data-text="Kontakt">Kontakt</a>
           </div>
@@ -41,7 +42,7 @@
         ><img src="/images/logo.svg" alt=""
       /></a>
       <a href="/" class="buttonPrimary" data-text="Start">Start</a>
-      <a href="/ueber-mich" class="buttonPrimary" data-text="Über Mich">Über Mich</a>
+      <a href="/ueber-mich" class="buttonPrimary" data-text="Über mich">Über mich</a>
       <a href="/projekte" class="buttonPrimary" data-text="Projekte">Projekte</a>
       <a href="/kontakt" class="buttonPrimary" data-text="Kontakt">Kontakt</a>
     </div>

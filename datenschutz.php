@@ -1,5 +1,5 @@
 <?php
-$page_title = "Datenschutz";
+$page_title = "Datenschutz | Marwin Ritschel";
 $page_path = "/datenschutz";
 $page_description = "Datenschutzerklärung der Portfolio-Website von Marwin Ritschel.";
 $page_styles = ["/css/datenschutz.css"];
@@ -8,7 +8,7 @@ require __DIR__ . "/includes/head.php";
 
 <body>
   <?php require __DIR__ . "/includes/header.php"; ?>
-  <main>
+  <main id="main">
     <section>
       <h1>Datenschutz&shy;erklärung</h1>
 
