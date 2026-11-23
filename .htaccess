@@ -77,7 +77,7 @@ AddType application/pdf .pdf
     Header always set Strict-Transport-Security "max-age=31536000"
     # Everything is self-hosted. Inline styles exist (style="..." attributes), inline scripts don't.
     # New external sources (fonts, scripts, embeds) must be added here.
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://shield.sitelock.com; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
     # Keep the CV (dokumente/*.pdf) out of search results
     <FilesMatch "\.pdf$">

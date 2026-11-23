@@ -1356,16 +1356,6 @@ footer {
     font-weight: inherit;
   }
 
-  .sitelock {
-    position: static;
-    height: auto;
-
-    img {
-      height: 3rem;
-      width: auto;
-    }
-  }
-
   div {
     z-index: 1;
     color: var(--white);
@@ -1527,7 +1517,7 @@ footer {
     display: block;
   }
 
-  #footer > a:not(.sitelock) img {
+  #footer > a img {
     display: none;
   }
 }

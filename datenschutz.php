@@ -20,8 +20,7 @@ require __DIR__ . "/includes/head.php";
       </p>
       <ul>
         <li>beim Aufruf der Website (Server-Logfiles beim Hoster),</li>
-        <li>wenn Sie das Kontaktformular nutzen oder mir eine E-Mail schreiben,</li>
-        <li>beim Laden des SiteLock-Siegels im Footer.</li>
+        <li>wenn Sie das Kontaktformular nutzen oder mir eine E-Mail schreiben.</li>
       </ul>
 
       <h2>2. Verantwortlicher</h2>
@@ -110,22 +109,7 @@ require __DIR__ . "/includes/head.php";
         vor dem Zugriff Dritter geschützt werden kann.
       </p>
 
-      <h2>7. SiteLock-Siegel</h2>
-      <p>
-        Im Footer wird ein Sicherheitssiegel von SiteLock eingeblendet. Das
-        Bild wird beim Aufruf der Seite direkt von den Servern von SiteLock
-        (shield.sitelock.com) geladen. Dabei erhält SiteLock technisch
-        notwendige Daten Ihres Browsers, insbesondere Ihre IP-Adresse. Der
-        Anbieter hat seinen Sitz in den USA, Ihre Daten können dort verarbeitet
-        werden. Das Siegel zeigt, dass die Website auf Schadsoftware überprüft
-        wird.
-      </p>
-      <p>
-        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes
-        Interesse ist es, die Sicherheit der Website nachvollziehbar zu machen.
-      </p>
-
-      <h2>8. Externe Links</h2>
+      <h2>7. Externe Links</h2>
       <p>
         Diese Website verlinkt auf mein Profil bei GitHub und bei LinkedIn.
         Beim bloßen Aufruf meiner Seite werden keine Daten an diese Anbieter
@@ -133,14 +117,14 @@ require __DIR__ . "/includes/head.php";
         Datenschutzbestimmungen des jeweiligen Anbieters.
       </p>
 
-      <h2>9. Verschlüsselung</h2>
+      <h2>8. Verschlüsselung</h2>
       <p>
         Die Website wird über eine verschlüsselte Verbindung (HTTPS)
         ausgeliefert. Sie erkennen sie an „https://“ und dem Schloss-Symbol in
         der Adresszeile Ihres Browsers.
       </p>
 
-      <h2>10. Ihre Rechte</h2>
+      <h2>9. Ihre Rechte</h2>
       <p>Sie haben gegenüber mir folgende Rechte in Bezug auf Ihre Daten:</p>
       <ul>
         <li>Auskunft über die gespeicherten Daten (Art. 15 DSGVO),</li>
@@ -161,10 +145,10 @@ require __DIR__ . "/includes/head.php";
         oder in dem der mutmaßliche Verstoß stattgefunden hat.
       </p>
 
-      <h2>11. Änderungen</h2>
+      <h2>10. Änderungen</h2>
       <p>
         Wenn sich die Website oder die Rechtslage ändert, passe ich diese
-        Erklärung an. Stand: 7. November 2026.
+        Erklärung an. Stand: 23. November 2026.
       </p>
     </section>
   </main>
