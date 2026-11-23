@@ -47,68 +47,6 @@
     ]
   },
   {
-    "name": "Viva La Musica",
-    "short_description": "Logo Redesign",
-    "description": "Der Musikverein Viva La Musica in Dresden bat um Unterstützung beim Neudesign seines Logos. Ziel war es, die Verbindung zwischen Dresden und Musik herzustellen. Dabei habe ich die einzelnen Silhouetten von verschiedenen Dresdner Wahrzeichen so angeordnet, dass es wie eine Achtelnote aussieht.",
-    "worksteps": [
-      "Konzeptionierung",
-      "grobe Entwürfe konstruieren",
-      "Entwürfe nach Kundenwunsch anpassen",
-      "Mockups erstellen"
-    ],
-    "used_software": [
-      {
-        "programm_name": "Adobe Illustrator",
-        "programm_description": "Konzeptionierung und Design",
-        "programm_path": "/images/SVG/logos/Illustrator.svg"
-      },
-      {
-        "programm_name": "Adobe Photoshop",
-        "programm_description": "Mockup Erstellung",
-        "programm_path": "/images/SVG/logos/Photoshop.svg"
-      }
-    ],
-    "slider_images": [
-      {
-        "image_path": "/images/mockups/projekte/vivaLaMusica/Free_90x50mm_Business_Card_Mockup_1.webp",
-        "image_description": "Visitenkarten-Mockup mit dem Redesign des Viva-La-Musica Logos."
-      },
-      {
-        "image_path": "/images/mockups/projekte/vivaLaMusica/Element_3.webp",
-        "image_description": "Gestaltungselement aus dem Logo-Redesign für Viva-La-Musica."
-      }
-    ]
-  },
-  {
-    "name": "Autismus Dresden e.V.",
-    "short_description": "Logo Redesign",
-    "description": "Der <a href=\"https://www.autismus-dresden.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Verein Autismus Dresden e.V.</a> war auf der Suche nach einer neuen Bild-Wort-Marke, mit dem Ziel, den Zusammenhang zwischen Dresden und dem Bundesverband Autismus Deutschland e.V. herzustellen.",
-    "worksteps": [
-      "Konzeptionierung",
-      "grobe Entwürfe konstruieren",
-      "Entwürfe nach Kundenwunsch anpassen",
-      "Mockups erstellen"
-    ],
-    "used_software": [
-      {
-        "programm_name": "Adobe Illustrator",
-        "programm_description": "Konzeptionierung und Design",
-        "programm_path": "/images/SVG/logos/Illustrator.svg"
-      },
-      {
-        "programm_name": "Adobe Photoshop",
-        "programm_description": "Mockup Erstellung",
-        "programm_path": "/images/SVG/logos/Photoshop.svg"
-      }
-    ],
-    "slider_images": [
-      {
-        "image_path": "/images/mockups/projekte/autismusdresden/Business_Card_Mockup_1.webp",
-        "image_description": "Visitenkarten Mockup mit dem neuen Logo für Autismus Dresden e.V."
-      }
-    ]
-  },
-  {
     "name": "D4-VE",
     "short_description": "3D-modellierter Roboter",
     "description": "\"D4-VE\" oder auch Dave ist ein privates Projekt an dem ich ca. 2 Jahre gearbeitet habe. Die Idee war es, einen humanoiden Forschungsroboter zu erstellen.",
@@ -194,6 +132,68 @@
       {
         "image_path": "/images/mockups/projekte/website/macbookMockup.webp",
         "image_description": "Mockup der Portfolio-Website auf einem Laptop."
+      }
+    ]
+  },
+  {
+    "name": "Viva La Musica",
+    "short_description": "Logo Redesign",
+    "description": "Der Musikverein Viva La Musica in Dresden bat um Unterstützung beim Neudesign seines Logos. Ziel war es, die Verbindung zwischen Dresden und Musik herzustellen. Dabei habe ich die einzelnen Silhouetten von verschiedenen Dresdner Wahrzeichen so angeordnet, dass es wie eine Achtelnote aussieht.",
+    "worksteps": [
+      "Konzeptionierung",
+      "grobe Entwürfe konstruieren",
+      "Entwürfe nach Kundenwunsch anpassen",
+      "Mockups erstellen"
+    ],
+    "used_software": [
+      {
+        "programm_name": "Adobe Illustrator",
+        "programm_description": "Konzeptionierung und Design",
+        "programm_path": "/images/SVG/logos/Illustrator.svg"
+      },
+      {
+        "programm_name": "Adobe Photoshop",
+        "programm_description": "Mockup Erstellung",
+        "programm_path": "/images/SVG/logos/Photoshop.svg"
+      }
+    ],
+    "slider_images": [
+      {
+        "image_path": "/images/mockups/projekte/vivaLaMusica/Free_90x50mm_Business_Card_Mockup_1.webp",
+        "image_description": "Visitenkarten-Mockup mit dem Redesign des Viva-La-Musica Logos."
+      },
+      {
+        "image_path": "/images/mockups/projekte/vivaLaMusica/Element_3.webp",
+        "image_description": "Gestaltungselement aus dem Logo-Redesign für Viva-La-Musica."
+      }
+    ]
+  },
+  {
+    "name": "Autismus Dresden e.V.",
+    "short_description": "Logo Redesign",
+    "description": "Der <a href=\"https://www.autismus-dresden.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Verein Autismus Dresden e.V.</a> war auf der Suche nach einer neuen Bild-Wort-Marke, mit dem Ziel, den Zusammenhang zwischen Dresden und dem Bundesverband Autismus Deutschland e.V. herzustellen.",
+    "worksteps": [
+      "Konzeptionierung",
+      "grobe Entwürfe konstruieren",
+      "Entwürfe nach Kundenwunsch anpassen",
+      "Mockups erstellen"
+    ],
+    "used_software": [
+      {
+        "programm_name": "Adobe Illustrator",
+        "programm_description": "Konzeptionierung und Design",
+        "programm_path": "/images/SVG/logos/Illustrator.svg"
+      },
+      {
+        "programm_name": "Adobe Photoshop",
+        "programm_description": "Mockup Erstellung",
+        "programm_path": "/images/SVG/logos/Photoshop.svg"
+      }
+    ],
+    "slider_images": [
+      {
+        "image_path": "/images/mockups/projekte/autismusdresden/Business_Card_Mockup_1.webp",
+        "image_description": "Visitenkarten Mockup mit dem neuen Logo für Autismus Dresden e.V."
       }
     ]
   },
