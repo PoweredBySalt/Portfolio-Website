@@ -18,7 +18,7 @@
 
 :root {
   --xrot: rgba(199, 87, 192);
-  --xrot_dunkel: rgba(160, 50, 155);
+  --xrotDunkel: rgba(160, 50, 155);
   --ygrün: rgba(100, 180, 212);
   --zblau: rgba(71, 94, 222);
   --text: rgba(30, 30, 30);
@@ -29,19 +29,19 @@
   --transitionTime: all 300ms ease-in-out;
   --shadow: 0 0 0.2rem rgba(0, 0, 0, 50%);
 
-  --padding_large: 4rem;
-  --padding_small: 1rem;
+  --paddingLarge: 4rem;
+  --paddingSmall: 1rem;
 
-  --nav_height: 4rem;
-  --edge_height: 3rem; /* Höhe der gezackten Kanten */
-  --page_gutter: max(5vw, calc((100% - 75rem) / 2));
-  --grid_gap: 4rem;
+  --navHeight: 4rem;
+  --edgeHeight: 3rem; /* Höhe der gezackten Kanten */
+  --pageGutter: max(5vw, calc((100% - 75rem) / 2));
+  --gridGap: 4rem;
 
-  --slider_width: clamp(200px, min(80vw, 50vh), 500px);
+  --sliderWidth: clamp(200px, min(80vw, 50vh), 500px);
 
-  --popup_height: calc(100% - 4rem - 6rem);
-  --popup_slide_w: calc((var(--popup_max_height) - 7rem) * 0.8);
-  --popup_max_height: 80vh;
+  --popupHeight: calc(100% - 4rem - 6rem);
+  --popupSlideW: calc((var(--popupMaxHeight) - 7rem) * 0.8);
+  --popupMaxHeight: 80vh;
 
   font-family: "Inter", sans-serif;
 }
@@ -167,7 +167,7 @@ h1 {
 
 h2,
 #projects h3,
-.project_tile > span span:first-child {
+.projectTile > span span:first-child {
   line-height: 1em !important;
   font-weight: 900;
   text-transform: uppercase;
@@ -184,7 +184,7 @@ h2,
     display: block;
     position: relative;
     bottom: 0.1em;
-    width: var(--underline-w);
+    width: var(--underlineW);
     height: 0.2em;
     background-color: var(--zblau);
   }
@@ -231,21 +231,21 @@ li {
    - Primary: blau, Hover weiß über den ganzen Button (ohne Rand)
    - Secondary: blau, Hover weiß innerhalb eines blauen Rands
    - Tertiary: weiß mit blauem Rand, Hover blau */
-.button_primary,
-.button_secondary,
-.button_tertiary {
-  --button_padding_y: 0.75em;
-  --button_padding_x: 1.75em;
-  --button_cut: var(--button_padding_y); /* Größe der schrägen Ecke */
-  --button_border: 5px;
+.buttonPrimary,
+.buttonSecondary,
+.buttonTertiary {
+  --buttonPaddingY: 0.75em;
+  --buttonPaddingX: 1.75em;
+  --buttonCut: var(--buttonPaddingY); /* Größe der schrägen Ecke */
+  --buttonBorder: 5px;
   /* innere Form: Diagonale versetzt, damit der Rand überall gleich breit ist */
-  --button_cut_inner: calc(var(--button_cut) - 0.59 * var(--button_border));
-  --button_shape_inner: polygon(
+  --buttonCutInner: calc(var(--buttonCut) - 0.59 * var(--buttonBorder));
+  --buttonShapeInner: polygon(
     0 0,
     100% 0,
     100% 100%,
-    var(--button_cut_inner) 100%,
-    0 calc(100% - var(--button_cut_inner))
+    var(--buttonCutInner) 100%,
+    0 calc(100% - var(--buttonCutInner))
   );
 
   position: relative;
@@ -253,15 +253,15 @@ li {
   display: inline-block; /* auch als <a>, damit Abstände greifen */
   width: fit-content;
   height: fit-content;
-  padding: var(--button_padding_y) var(--button_padding_x);
+  padding: var(--buttonPaddingY) var(--buttonPaddingX);
   border: 0;
   background: var(--zblau);
   clip-path: polygon(
     0 0,
     100% 0,
     100% 100%,
-    var(--button_cut) 100%,
-    0 calc(100% - var(--button_cut))
+    var(--buttonCut) 100%,
+    0 calc(100% - var(--buttonCut))
   );
   /* feste Schrift statt inherit, sonst hängt die Größe vom Umfeld ab */
   font-family: inherit;
@@ -275,10 +275,10 @@ li {
   &::after {
     content: attr(data-text);
     position: absolute;
-    inset: var(--button_border);
-    padding: calc(var(--button_padding_y) - var(--button_border))
-      calc(var(--button_padding_x) - var(--button_border));
-    clip-path: var(--button_shape_inner);
+    inset: var(--buttonBorder);
+    padding: calc(var(--buttonPaddingY) - var(--buttonBorder))
+      calc(var(--buttonPaddingX) - var(--buttonBorder));
+    clip-path: var(--buttonShapeInner);
     mask: linear-gradient(#000 0 0) left / 0% 100% no-repeat;
     transition: mask-size 0.4s ease;
   }
@@ -291,23 +291,23 @@ li {
 }
 
 /* Primary ohne Rand: die weiße Füllung deckt den ganzen Button */
-.button_primary {
+.buttonPrimary {
   color: var(--white);
 
   &::after {
     inset: 0;
-    padding: var(--button_padding_y) var(--button_padding_x);
+    padding: var(--buttonPaddingY) var(--buttonPaddingX);
     clip-path: none;
     /* Seite, von der die Füllung einläuft bzw. zu der sie abläuft; in der
        Navigation setzt navIndicator.js sie je nach Scrollrichtung */
-    mask-position: var(--fill_from, left);
+    mask-position: var(--fillFrom, left);
     background: var(--white);
     color: var(--zblau);
   }
 }
 
 /* Secondary: wie Primary, aber die weiße Füllung bleibt im blauen Rand */
-.button_secondary {
+.buttonSecondary {
   color: var(--white);
 
   &::after {
@@ -316,16 +316,16 @@ li {
   }
 }
 
-.button_tertiary {
+.buttonTertiary {
   color: var(--zblau);
 
   &::before {
     content: "";
     position: absolute;
-    inset: var(--button_border);
+    inset: var(--buttonBorder);
     z-index: -1;
     background: var(--white);
-    clip-path: var(--button_shape_inner);
+    clip-path: var(--buttonShapeInner);
   }
 
   &::after {
@@ -335,7 +335,7 @@ li {
 }
 
 /* Gleich breite Buttons in der Leiste */
-.hideOnMobile .button_primary {
+.hideOnMobile .buttonPrimary {
   min-width: 9em;
 }
 
@@ -361,7 +361,7 @@ footer :focus-visible {
 
   &::before,
   &::after,
-  & > .magnetic_edge {
+  & > .magneticEdge {
     background-size: contain;
     background-repeat: repeat-x;
     z-index: -1;
@@ -373,12 +373,12 @@ footer :focus-visible {
     min-width: 100rem;
     overflow: hidden;
     display: flex;
-    height: var(--edge_height);
+    height: var(--edgeHeight);
   }
 
   &::before,
-  & > .edge_before {
-    top: calc(0.1rem - var(--edge_height));
+  & > .edgeBefore {
+    top: calc(0.1rem - var(--edgeHeight));
   }
 
   &::before {
@@ -386,7 +386,7 @@ footer :focus-visible {
   }
 
   &::after,
-  & > .edge_after {
+  & > .edgeAfter {
     top: 99.9%;
   }
 
@@ -405,7 +405,7 @@ footer :focus-visible {
   -webkit-filter: drop-shadow(var(--shadow));
 
   &::before,
-  & > .magnetic_edge {
+  & > .magneticEdge {
     background-image: url("../images/SVG/border/white_top.svg");
     background-size: contain;
     background-repeat: repeat-x;
@@ -413,19 +413,19 @@ footer :focus-visible {
 
     content: "";
     position: absolute;
-    top: calc(0.1rem - var(--edge_height));
+    top: calc(0.1rem - var(--edgeHeight));
     left: 0;
     width: 100vw;
     min-width: 100rem;
     overflow: hidden;
     display: flex;
-    height: var(--edge_height);
+    height: var(--edgeHeight);
   }
 }
 
 /* Magnetische Kanten (javascript/magneticEdges.js): ein Inline-SVG ersetzt
    das Pseudoelement und wird von derselben Regel positioniert */
-.magnetic_edge {
+.magneticEdge {
   pointer-events: none;
   background-image: none !important;
   /* Corners may reach past the box (DEPTH > 1, pull, click blast) */
@@ -439,8 +439,8 @@ footer :focus-visible {
   }
 }
 
-.has_edge_before::before,
-.has_edge_after::after {
+.hasEdgeBefore::before,
+.hasEdgeAfter::after {
   display: none !important;
 }
 
@@ -462,7 +462,7 @@ header {
   a:has(img) {
     height: 60%;
     position: absolute;
-    left: var(--page_gutter);
+    left: var(--pageGutter);
   }
 }
 
@@ -470,13 +470,13 @@ nav {
   display: flex;
   justify-content: flex-end;
   position: absolute;
-  height: var(--nav_height);
+  height: var(--navHeight);
   width: 100%;
 
   background-color: var(--zblau);
 
   &::after,
-  & > .magnetic_edge {
+  & > .magneticEdge {
     background-image: url("../images/SVG/border/header.svg");
     background-size: contain;
     background-position: bottom left;
@@ -486,9 +486,9 @@ nav {
 
     content: "";
     position: absolute;
-    bottom: calc(-1 * var(--edge_height));
+    bottom: calc(-1 * var(--edgeHeight));
     left: 0;
-    height: var(--edge_height);
+    height: var(--edgeHeight);
     width: 100%;
     display: flex;
 
@@ -511,7 +511,7 @@ nav {
   gap: 1em;
   align-items: center;
 
-  height: var(--nav_height);
+  height: var(--navHeight);
   width: 100%;
 
   position: relative;
@@ -595,8 +595,8 @@ nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   height: 100vh;
-  gap: var(--grid_gap);
-  padding: 0 var(--page_gutter);
+  gap: var(--gridGap);
+  padding: 0 var(--pageGutter);
 
   h1,
   span {
@@ -616,7 +616,7 @@ nav {
   }
 
   /* Titel (Link zu Über mich) und darunter die CTA-Buttons */
-  > .hero_text {
+  > .heroText {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -628,7 +628,7 @@ nav {
   }
 }
 
-.hero_actions {
+.heroActions {
   position: relative;
   z-index: 1; /* über dem Foto, das ab 1200px absolut darunter liegt */
   display: flex;
@@ -648,7 +648,7 @@ nav {
   background-color: transparent;
   align-items: center;
   color: var(--white) !important;
-  padding: 10rem var(--page_gutter);
+  padding: 10rem var(--pageGutter);
   gap: 10vh;
 
   h3 {
@@ -659,7 +659,7 @@ nav {
   > div:last-child {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6rem var(--grid_gap);
+    gap: 6rem var(--gridGap);
     width: 100%;
   }
 
@@ -688,7 +688,7 @@ nav {
 
     h2 {
       color: var(--white);
-      margin-top: var(--padding_large);
+      margin-top: var(--paddingLarge);
 
       &::after {
         background-color: var(--white);
@@ -711,9 +711,10 @@ nav {
       align-items: center;
       gap: 0.5rem 1rem;
       margin-top: 2rem;
+      margin-bottom: 0;
     }
 
-    .file_info {
+    .fileInfo {
       color: var(--darkgrey);
       font-size: 0.9rem;
       line-height: 1.4;
@@ -802,7 +803,7 @@ nav {
       }
 
       &:nth-child(even) {
-        margin-left: var(--padding_small);
+        margin-left: var(--paddingSmall);
       }
     }
 
@@ -838,11 +839,11 @@ nav {
 
 #projects {
   background-color: var(--grey);
-  padding: 20vh var(--page_gutter);
+  padding: 20vh var(--pageGutter);
 
   > h2 {
     font-size: 2rem;
-    margin-bottom: var(--padding_large);
+    margin-bottom: var(--paddingLarge);
   }
 
   > div {
@@ -852,7 +853,7 @@ nav {
   }
 }
 
-.project_tile {
+.projectTile {
   position: relative;
   display: flex;
   background-position: center;
@@ -889,14 +890,14 @@ nav {
   display: grid;
   align-content: center;
   z-index: 1;
-  padding: 4rem var(--page_gutter) 10rem;
+  padding: 4rem var(--pageGutter) 10rem;
 
-  #contact-form {
+  #contactGrid {
     z-index: 1;
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid_gap);
+    gap: var(--gridGap);
     align-items: start;
   }
 
@@ -904,12 +905,12 @@ nav {
     font-size: 1.2rem;
   }
 
-  .contact_text {
+  .contactText {
     margin: 1.5rem 0 0;
     font-size: 1.2rem;
   }
 
-  .contact_links {
+  .contactLinks {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
@@ -953,7 +954,7 @@ nav {
     font-weight: bold;
   }
 
-  .required_note {
+  .requiredNote {
     margin: 0;
     font-size: 0.9rem;
   }
@@ -979,7 +980,7 @@ form {
   min-width: 0;
 }
 
-.field_wide {
+.fieldWide {
   grid-column: 1 / 3;
 }
 
@@ -1016,11 +1017,11 @@ textarea {
   resize: vertical;
 }
 
-.contact_end {
+.contactEnd {
   grid-column: 1 / 3;
 }
 
-.contact_end {
+.contactEnd {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -1031,7 +1032,7 @@ textarea {
   div {
     align-items: flex-start;
     display: flex;
-    gap: var(--padding_small);
+    gap: var(--paddingSmall);
   }
 
   input {
@@ -1044,24 +1045,24 @@ textarea {
   }
 }
 
-.contact_submit {
+.contactSubmit {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
 }
 
-#contact-dse {
+#contactDse {
   height: 1.5rem;
   width: 1.5rem;
   accent-color: var(--zblau);
 }
 
-#contact-status {
+#contactStatus {
   max-width: 40rem;
   padding-left: 0.8rem;
-  border-left: 0.3rem solid var(--xrot_dunkel);
-  color: var(--xrot_dunkel);
+  border-left: 0.3rem solid var(--xrotDunkel);
+  color: var(--xrotDunkel);
   font-weight: 900;
 
   &:focus {
@@ -1073,7 +1074,7 @@ textarea {
   }
 }
 
-.contact_trap {
+.contactTrap {
   position: absolute;
   left: -9999px;
   width: 1px;
@@ -1085,13 +1086,13 @@ textarea {
    7. Projekt-Popup
    ========================================================================== */
 
-html.popup_open {
+html.popupOpen {
   overflow: hidden;
   overscroll-behavior: none;
   scrollbar-gutter: stable;
 }
 
-#project_popup {
+#projectPopup {
   overscroll-behavior: contain;
   overflow: hidden;
 
@@ -1123,21 +1124,21 @@ html.popup_open {
   }
 }
 
-#project_popup_window {
+#projectPopupWindow {
   display: flex;
   flex-direction: column;
   align-items: center;
   position: fixed;
 
   max-width: 90vw;
-  max-height: var(--popup_max_height);
+  max-height: var(--popupMaxHeight);
   width: fit-content;
 
-  border: var(--padding_small) solid;
+  border: var(--paddingSmall) solid;
   border-image: url(/images/SVG/borderWhite.svg) calc(1 / 3 * 100%) fill;
 }
 
-#project_popup_nav {
+#projectPopupNav {
   width: 100%;
   z-index: 4;
   padding: 1rem 0 0 1rem;
@@ -1145,7 +1146,7 @@ html.popup_open {
   display: flex;
 }
 
-#close_popup {
+#closePopup {
   height: 2rem;
   width: 2rem;
   position: relative;
@@ -1157,7 +1158,7 @@ html.popup_open {
   }
 }
 
-#project_popup_content {
+#projectPopupContent {
   justify-content: center;
   width: 100%;
   position: relative;
@@ -1210,8 +1211,8 @@ html.popup_open {
     overflow: hidden;
   }
 
-  .controll_next,
-  .controll_prev {
+  .sliderPrev,
+  .sliderNext {
     background-color: rgba(0, 0, 0, 0);
     z-index: 2;
     position: absolute;
@@ -1230,11 +1231,11 @@ html.popup_open {
     }
   }
 
-  .controll_next {
+  .sliderPrev {
     left: 2%;
   }
 
-  .controll_prev {
+  .sliderNext {
     right: 2%;
 
     img {
@@ -1243,12 +1244,12 @@ html.popup_open {
   }
 }
 
-#project_description a {
+#projectDescription a {
   text-decoration: underline solid;
   color: var(--zblau);
 }
 
-#project_description {
+#projectDescription {
   z-index: 3;
   height: 100%;
   width: auto;
@@ -1266,14 +1267,14 @@ html.popup_open {
   }
 }
 
-#description_header,
-#description_left,
-#description_right {
+#descriptionHeader,
+#descriptionLeft,
+#descriptionRight {
   grid-area: auto;
   height: fit-content;
 }
 
-#description_right {
+#descriptionRight {
   h3:last-of-type {
     margin-top: 1rem;
   }
@@ -1295,7 +1296,7 @@ html.popup_open {
       align-items: center;
 
       &:last-of-type {
-        margin-bottom: var(--padding_small);
+        margin-bottom: var(--paddingSmall);
       }
 
       img {
@@ -1317,7 +1318,7 @@ html.popup_open {
   }
 }
 
-#toggle_description {
+#toggleDescription {
   z-index: 4;
   display: none;
 }
@@ -1346,7 +1347,7 @@ footer {
     z-index: 1;
     height: 60%;
     position: absolute;
-    left: var(--page_gutter);
+    left: var(--pageGutter);
   }
 
   /* The address in the heading keeps the heading's size and weight */
@@ -1384,7 +1385,7 @@ footer {
     }
   }
 
-  .border_footer {
+  .borderFooter {
     position: absolute;
     background-color: var(--zblau);
     width: 100% !important;
@@ -1395,7 +1396,7 @@ footer {
     -webkit-filter: drop-shadow(var(--shadow));
 
     &::after,
-    & > .magnetic_edge {
+    & > .magneticEdge {
       background-image: url("../images/SVG/border/footer.svg");
       background-size: contain;
       background-repeat: repeat-x;
@@ -1406,10 +1407,10 @@ footer {
       left: 0;
       width: 100%;
       min-width: 100rem;
-      height: var(--edge_height);
+      height: var(--edgeHeight);
       overflow: hidden;
       display: flex;
-      top: calc(-1 * var(--edge_height));
+      top: calc(-1 * var(--edgeHeight));
     }
   }
 }
@@ -1421,9 +1422,9 @@ footer {
    ========================================================================== */
 
 @media (min-width: 1201px) {
-  #project_popup_content > div:first-of-type {
+  #projectPopupContent > div:first-of-type {
     flex: none;
-    width: var(--popup_slide_w);
+    width: var(--popupSlideW);
   }
 }
 
@@ -1446,12 +1447,12 @@ footer {
     }
   }
 
-  #project_description {
+  #projectDescription {
     gap: 0;
     grid-template-columns: 1fr;
   }
 
-  #description_right h3 {
+  #descriptionRight h3 {
     margin-top: 1rem;
   }
 }
@@ -1479,13 +1480,13 @@ footer {
       color: var(--white) !important;
     }
 
-    > .hero_text {
+    > .heroText {
       align-items: center;
       align-self: flex-end;
       margin-bottom: 15vh;
     }
 
-    .hero_actions {
+    .heroActions {
       justify-content: center;
     }
 
@@ -1496,11 +1497,11 @@ footer {
     }
   }
 
-  #project_popup_window {
+  #projectPopupWindow {
     width: 100%;
   }
 
-  #project_popup_content {
+  #projectPopupContent {
     overflow: hidden;
     grid-template-columns: 1fr;
 
@@ -1509,7 +1510,7 @@ footer {
     }
   }
 
-  #project_description {
+  #projectDescription {
     gap: 2rem;
     grid-template-columns: 1fr 1fr;
     background-color: white;
@@ -1522,7 +1523,7 @@ footer {
     transition: height 0.3s ease-in-out;
   }
 
-  #toggle_description {
+  #toggleDescription {
     display: block;
   }
 
@@ -1533,7 +1534,7 @@ footer {
 
 @media (max-width: 1000px) {
   :root {
-    --nav_height: 3rem;
+    --navHeight: 3rem;
   }
 
   .hideOnMobile {
@@ -1561,7 +1562,7 @@ footer {
     display: block;
     position: absolute;
     top: 2rem;
-    left: var(--page_gutter);
+    left: var(--pageGutter);
     height: 2rem;
     z-index: 1000;
 
@@ -1570,7 +1571,7 @@ footer {
     }
   }
 
-  #contact #contact-form {
+  #contact #contactGrid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1581,22 +1582,22 @@ footer {
 }
 
 @media (max-width: 900px) {
-  #project_popup_window {
+  #projectPopupWindow {
     width: fit-content;
   }
 
-  #project_popup_content {
+  #projectPopupContent {
     width: fit-content;
     max-width: 100%;
     max-height: 100%;
   }
 
-  #project_description {
+  #projectDescription {
     gap: 0;
     grid-template-columns: 1fr;
   }
 
-  #description_left {
+  #descriptionLeft {
     padding: 0;
   }
 }
@@ -1637,7 +1638,7 @@ footer {
     width: 100%;
   }
 
-  #contact-form {
+  #contactGrid {
     width: 100%;
     min-width: 0;
   }
@@ -1652,10 +1653,10 @@ footer {
     min-width: 0;
   }
 
-  .contact_submit {
+  .contactSubmit {
     align-items: stretch;
 
-    .button_secondary {
+    .buttonSecondary {
       width: 100%;
     }
   }
@@ -1668,7 +1669,7 @@ footer {
     }
   }
 
-  #project_description {
+  #projectDescription {
     max-width: 100%;
     max-height: 100%;
     aspect-ratio: 4 / 5;
@@ -1680,7 +1681,7 @@ footer {
    ========================================================================== */
 
 @media (hover: hover) {
-  .project_tile:hover {
+  .projectTile:hover {
     scale: 110%;
   }
 
@@ -1689,7 +1690,7 @@ footer {
   }
 
   #contact a:hover {
-    color: var(--xrot_dunkel);
+    color: var(--xrotDunkel);
   }
 
   .hamburgerWrapper button:hover {
@@ -1703,14 +1704,14 @@ footer {
     scroll-behavior: auto;
   }
 
-  .button_primary::after,
-  .button_secondary::after,
-  .button_tertiary::after,
-  .project_tile,
-  #project_popup,
-  #project_description,
-  #slider .controll_next,
-  #slider .controll_prev,
+  .buttonPrimary::after,
+  .buttonSecondary::after,
+  .buttonTertiary::after,
+  .projectTile,
+  #projectPopup,
+  #projectDescription,
+  #slider .sliderPrev,
+  #slider .sliderNext,
   .hamburgerWrapper button {
     transition: none;
   }

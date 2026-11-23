@@ -50,38 +50,38 @@ unset($form_config);
     <?php require __DIR__ . "/includes/header.php"; ?>
     <main>
       <dialog
-        id="project_popup"
-        aria-labelledby="project_popup_title"
+        id="projectPopup"
+        aria-labelledby="projectPopupTitle"
         data-source="<?= e(asset("/popup_information.json")) ?>"
       >
-        <div id="project_popup_window">
-          <div id="project_popup_nav">
-            <div id="description_header">
-              <h2 id="project_popup_title">ÜBERSCHRIFT</h2>
+        <div id="projectPopupWindow">
+          <div id="projectPopupNav">
+            <div id="descriptionHeader">
+              <h2 id="projectPopupTitle">ÜBERSCHRIFT</h2>
               <span>UNTERÜBERSCHRIFT</span>
             </div>
-            <button id="close_popup" aria-label="Projekt schließen">
+            <button id="closePopup" aria-label="Projekt schließen">
               <img src="/images/SVG/CloseButton.svg" alt="" />
             </button>
           </div>
-          <div id="project_popup_content">
+          <div id="projectPopupContent">
             <div>
               <div id="slider" style="width: auto">
-                <button class="controll_next" aria-label="Vorheriges Bild">
+                <button class="sliderPrev" aria-label="Vorheriges Bild">
                   <img src="/images/SVG/sliderNav.svg" alt="" />
                 </button>
-                <button class="controll_prev" aria-label="Nächstes Bild">
+                <button class="sliderNext" aria-label="Nächstes Bild">
                   <img src="/images/SVG/sliderNav.svg" alt="" />
                 </button>
                 <ul></ul>
               </div>
             </div>
-            <div id="project_description" style="height: 0">
-              <div id="description_left">
+            <div id="projectDescription" style="height: 0">
+              <div id="descriptionLeft">
                 <h3>Beschreibung</h3>
                 <p>INFORMATIONEN</p>
               </div>
-              <div id="description_right">
+              <div id="descriptionRight">
                 <h3>Tätigkeiten</h3>
                 <ul></ul>
                 <h3>Genutzte Tools</h3>
@@ -90,10 +90,10 @@ unset($form_config);
             </div>
           </div>
           <button
-            id="toggle_description"
-            class="button_secondary"
+            id="toggleDescription"
+            class="buttonSecondary"
             data-text="Infos"
-            aria-controls="project_description"
+            aria-controls="projectDescription"
             aria-expanded="false"
           >
             Infos
@@ -109,9 +109,9 @@ unset($form_config);
           width="1174"
           height="1271"
         />
-        <div class="hero_text">
+        <div class="heroText">
           <a href="/ueber-mich">
-            <div class="splitter_anim">
+            <div class="splitterAnim">
               <h1 class="splitterObject">
                 <span>Marwin <br />Ritschel</span>
                 <span>
@@ -139,9 +139,9 @@ unset($form_config);
               />
             </div>
           </a>
-          <div class="hero_actions">
-            <a class="button_secondary" href="/kontakt" data-text="Kontakt aufnehmen">Kontakt aufnehmen</a>
-            <a class="button_tertiary" href="/projekte" data-text="Projekte ansehen">Projekte ansehen</a>
+          <div class="heroActions">
+            <a class="buttonSecondary" href="/kontakt" data-text="Kontakt aufnehmen">Kontakt aufnehmen</a>
+            <a class="buttonTertiary" href="/projekte" data-text="Projekte ansehen">Projekte ansehen</a>
           </div>
         </div>
       </section>
@@ -180,13 +180,13 @@ unset($form_config);
               </p>
               <p class="download">
                 <a
-                  class="button_secondary"
+                  class="buttonSecondary"
                   href="<?= $cv_path ?>"
                   download="Marwin_Ritschel_Lebenslauf.pdf"
                   data-text="Lebenslauf herunterladen"
                   >Lebenslauf herunterladen</a
                 >
-                <span class="file_info">
+                <span class="fileInfo">
                   <?php if ($cv_size): ?>PDF, <?= $cv_size ?><br /><?php endif; ?>
                   Zeugnisse auf Anfrage
                 </span>
@@ -379,7 +379,7 @@ unset($form_config);
       <section id="projects" data-path="/projekte">
         <h2>Projekte</h2>
         <div>
-          <button id="project-1" class="project_tile" data-project="0">
+          <button id="project1" class="projectTile" data-project="0">
             <span>
               <span>Limondo</span>
               <span>Erstellung einer fiktiven Limo</span>
@@ -392,7 +392,7 @@ unset($form_config);
               loading="lazy"
             />
           </button>
-          <button id="project-2" class="project_tile" data-project="1">
+          <button id="project2" class="projectTile" data-project="1">
             <span>
               <span>Chronometer</span>
               <span>Vektorisierung eines Chronometers</span>
@@ -405,7 +405,7 @@ unset($form_config);
               loading="lazy"
             />
           </button>
-          <button id="project-3" class="project_tile" data-project="2">
+          <button id="project3" class="projectTile" data-project="2">
             <span>
               <span>Viva La Musica</span>
               <span>Logo Redesign</span>
@@ -418,7 +418,7 @@ unset($form_config);
               loading="lazy"
             />
           </button>
-          <button id="project-4" class="project_tile" data-project="3">
+          <button id="project4" class="projectTile" data-project="3">
             <span>
               <span>Autismus Dresden e.V.</span>
               <span>Logo Redesign</span>
@@ -431,7 +431,7 @@ unset($form_config);
               loading="lazy"
             />
           </button>
-          <button id="project-5" class="project_tile" data-project="4">
+          <button id="project5" class="projectTile" data-project="4">
             <span>
               <span>D4-VE</span>
               <span>3D-modellierter Roboter</span>
@@ -444,7 +444,7 @@ unset($form_config);
               loading="lazy"
             />
           </button>
-          <button id="project-6" class="project_tile" data-project="5">
+          <button id="project6" class="projectTile" data-project="5">
             <span>
               <span>Praktikum bei adsbe</span>
               <span>Ansammlung von Projekten</span>
@@ -457,7 +457,7 @@ unset($form_config);
               loading="lazy"
             />
           </button>
-          <button id="project-7" class="project_tile" data-project="6">
+          <button id="project7" class="projectTile" data-project="6">
             <span>
               <span>Portfolio Website</span>
               <span>Front- und Backend-Programmierung</span>
@@ -474,14 +474,14 @@ unset($form_config);
       </section>
       <section id="contact" data-path="/kontakt">
         <div class="borderWhite"></div>
-        <div id="contact-form">
-          <div class="contact_intro">
+        <div id="contactGrid">
+          <div class="contactIntro">
             <h2>Kontakt</h2>
             <h3>Let's Talk!</h3>
-            <p class="contact_text">
+            <p class="contactText">
               Sie haben eine Stelle oder ein Praktikum zu vergeben oder möchten mich kennenlernen? Schreiben Sie mir über das Formular oder direkt per E-Mail.
             </p>
-            <ul class="contact_links">
+            <ul class="contactLinks">
               <li>
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="currentColor">
                   <path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"></path>
@@ -505,94 +505,94 @@ unset($form_config);
           <!-- maxlength values match FIELDS in mailer.php -->
           <form action="/mailer.php" id="contactForm" method="POST">
             <div class="field">
-              <label for="contact-name">Vorname <span class="required" aria-hidden="true">*</span></label>
+              <label for="contactName">Vorname <span class="required" aria-hidden="true">*</span></label>
               <input
                 type="text"
                 name="name"
-                id="contact-name"
+                id="contactName"
                 autocomplete="given-name"
                 maxlength="100"
                 required
               />
             </div>
             <div class="field">
-              <label for="contact-nachname">Nachname <span class="required" aria-hidden="true">*</span></label>
+              <label for="contactNachname">Nachname <span class="required" aria-hidden="true">*</span></label>
               <input
                 type="text"
                 name="nachname"
-                id="contact-nachname"
+                id="contactNachname"
                 autocomplete="family-name"
                 maxlength="100"
                 required
               />
             </div>
-            <div class="field field_wide">
-              <label for="contact-firma">Firma (optional)</label>
+            <div class="field fieldWide">
+              <label for="contactFirma">Firma (optional)</label>
               <input
                 type="text"
                 name="firma"
-                id="contact-firma"
+                id="contactFirma"
                 autocomplete="organization"
                 maxlength="100"
               />
             </div>
-            <div class="field field_wide">
-              <label for="contact-email">E-Mail <span class="required" aria-hidden="true">*</span></label>
+            <div class="field fieldWide">
+              <label for="contactEmail">E-Mail <span class="required" aria-hidden="true">*</span></label>
               <input
                 type="email"
                 name="email"
-                id="contact-email"
+                id="contactEmail"
                 autocomplete="email"
                 maxlength="254"
                 required
               />
             </div>
-            <div class="field field_wide">
-              <label for="contact-betreff">Betreff <span class="required" aria-hidden="true">*</span></label>
+            <div class="field fieldWide">
+              <label for="contactBetreff">Betreff <span class="required" aria-hidden="true">*</span></label>
               <input
                 type="text"
                 name="betreff"
-                id="contact-betreff"
+                id="contactBetreff"
                 maxlength="200"
                 required
               />
             </div>
-            <div class="field field_wide">
-              <label for="contact-nachricht">Ihre Nachricht <span class="required" aria-hidden="true">*</span></label>
+            <div class="field fieldWide">
+              <label for="contactNachricht">Ihre Nachricht <span class="required" aria-hidden="true">*</span></label>
               <textarea
                 name="nachricht"
-                id="contact-nachricht"
+                id="contactNachricht"
                 maxlength="5000"
                 required
               ></textarea>
             </div>
             <!-- Spam protection: bots fill in the hidden field and send faster
                  than the minimum time after form_time (see mailer.php). -->
-            <div class="contact_trap" aria-hidden="true">
-              <label for="contact-website">Website</label>
+            <div class="contactTrap" aria-hidden="true">
+              <label for="contactWebsite">Website</label>
               <input
                 type="text"
                 name="website"
-                id="contact-website"
+                id="contactWebsite"
                 tabindex="-1"
                 autocomplete="off"
               />
             </div>
             <input type="hidden" name="form_time" value="<?= $form_time ?>" />
             <input type="hidden" name="form_sig" value="<?= e($form_sig) ?>" />
-            <div class="contact_end">
+            <div class="contactEnd">
               <div>
-                <input type="checkbox" name="dse" value="1" id="contact-dse" required />
-                <label id="datenschutz" for="contact-dse">
+                <input type="checkbox" name="dse" value="1" id="contactDse" required />
+                <label id="datenschutz" for="contactDse">
                   Ich habe die
                   <a class="link" href="/datenschutz">Datenschutzerklärung</a>
                   zur Kenntnis genommen. <span class="required" aria-hidden="true">*</span>
                 </label>
               </div>
-              <p id="contact-status" role="alert" tabindex="-1"><?= e($contact_message) ?></p>
-              <div class="contact_submit">
-                <p class="required_note">* Pflichtfeld</p>
-                <button class="button_secondary" type="submit" data-text="Senden">Senden</button>
+              <p id="contactStatus" role="alert" tabindex="-1"><?= e($contact_message) ?></p>
+              <div class="contactSubmit">
+                <p class="requiredNote">* Pflichtfeld</p>
+                <button class="buttonSecondary" type="submit" data-text="Senden">Senden</button>
               </div>
             </div>
           </form>

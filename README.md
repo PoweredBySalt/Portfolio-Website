@@ -79,7 +79,7 @@ The site files are uploaded as they are to an Apache host (Strato). Development 
 ## Adding a project
 
 1. Add an entry to `popup_information.json`.
-2. Add a matching `<button class="project_tile" data-project="N">` in the projects section of `index.php`. `N` is the zero-based index of the entry in the JSON.
+2. Add a matching `<button class="projectTile" data-project="N">` in the projects section of `index.php`. `N` is the zero-based index of the entry in the JSON.
 3. Put images (`.webp`) under `images/mockups/projekte/<project>/` and videos (`.webm`) in `videos/`.
 
 ## Branches

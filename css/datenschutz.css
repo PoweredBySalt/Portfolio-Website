@@ -17,7 +17,7 @@ h1 {
     display: block;
     position: relative;
     bottom: 0.1em;
-    width: var(--underline-w);
+    width: var(--underlineW);
     height: 0.2em;
     background-color: var(--zblau);
   }
@@ -40,7 +40,7 @@ main a {
   color: var(--zblau);
 
   &:hover {
-    color: var(--xrot_dunkel);
+    color: var(--xrotDunkel);
   }
 }
 

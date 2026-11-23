@@ -5,7 +5,7 @@
     "Die Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es später erneut.";
 
   const form = document.getElementById("contactForm");
-  const status = document.getElementById("contact-status");
+  const status = document.getElementById("contactStatus");
   if (!form || !status) return;
   const submitButton = form.querySelector('[type="submit"]');
   const buttonText = submitButton.textContent;

@@ -7,7 +7,7 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const groups = [...document.querySelectorAll(".splitter_anim")].map(
+  const groups = [...document.querySelectorAll(".splitterAnim")].map(
     (container) => {
       const [base, ...splitters] = container.children;
       return { base, splitters };

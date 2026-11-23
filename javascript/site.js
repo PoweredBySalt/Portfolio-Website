@@ -4,8 +4,8 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const menu = document.getElementById("hamburgerMenu");
-  const openButton = document.getElementById("menu_open");
-  const closeButton = document.getElementById("menu_close");
+  const openButton = document.getElementById("menuOpen");
+  const closeButton = document.getElementById("menuClose");
 
   const mobileLayout = window.matchMedia("(max-width: 1000px)");
 
@@ -76,7 +76,7 @@
 
     const left = Math.min(...rects.map((rect) => rect.left));
     const right = Math.max(...rects.map((rect) => rect.right));
-    element.style.setProperty("--underline-w", `${right - left}px`);
+    element.style.setProperty("--underlineW", `${right - left}px`);
   }
 
   const underlineObserver = new ResizeObserver((entries) =>
@@ -85,7 +85,7 @@
 
   document.fonts.ready.then(() => {
     document
-      .querySelectorAll("h1, h2, .project_tile > span span:first-child")
+      .querySelectorAll("h1, h2, .projectTile > span span:first-child")
       .forEach((heading) => {
         fitUnderline(heading);
         underlineObserver.observe(heading);

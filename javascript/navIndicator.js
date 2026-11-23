@@ -5,7 +5,7 @@
   function init() {
     const links = [
       ...document.querySelectorAll(
-        ".hideOnMobile a.button_primary, .hamburgerMenu a.button_primary",
+        ".hideOnMobile a.buttonPrimary, .hamburgerMenu a.buttonPrimary",
       ),
     ];
     const sections = [...document.querySelectorAll("main section[id]")];
@@ -21,7 +21,7 @@
     // While a button is fully filled or empty, moving the anchor of its fill
     // is invisible, so it can be set right before the change starts.
     function setFillSide(link, side) {
-      link.style.setProperty("--fill_from", side);
+      link.style.setProperty("--fillFrom", side);
     }
 
     function idFromLink(link) {

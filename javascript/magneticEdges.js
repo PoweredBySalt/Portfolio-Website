@@ -5,7 +5,7 @@
   // pulled slightly towards the mouse. The CSS keeps drawing the fixed SVGs
   // from images/SVG/border/ as background images on ::before/::after (no JS,
   // reduced motion, touch). Here each one is replaced by an inline SVG in a
-  // child .magnetic_edge, positioned by the same CSS rule as the pseudo.
+  // child .magneticEdge, positioned by the same CSS rule as the pseudo.
   // solid: the side that joins the section, facets: colours of the triangles
   // drawn over the base colour.
   const BLUE = "var(--zblau)";
@@ -19,7 +19,7 @@
       facets: COLOURFUL,
     },
     {
-      selector: ".border_footer",
+      selector: ".borderFooter",
       pseudo: "after",
       solid: "bottom",
       base: BLUE,
@@ -378,15 +378,18 @@
 
   for (const config of EDGES) {
     for (const host of document.querySelectorAll(config.selector)) {
+      // config.pseudo is "before" or "after": classes edgeBefore/edgeAfter and
+      // hasEdgeBefore/hasEdgeAfter
+      const side = config.pseudo === "before" ? "Before" : "After";
       const box = document.createElement("div");
-      box.className = `magnetic_edge edge_${config.pseudo}`;
+      box.className = `magneticEdge edge${side}`;
       box.setAttribute("aria-hidden", "true");
       const svg = document.createElementNS(SVG_NS, "svg");
       svg.setAttribute("preserveAspectRatio", "none");
       box.append(svg);
       if (config.pseudo === "before") host.prepend(box);
       else host.append(box);
-      host.classList.add(`has_edge_${config.pseudo}`);
+      host.classList.add(`hasEdge${side}`);
 
       const edge = { box, svg, config };
       edges.push(edge);

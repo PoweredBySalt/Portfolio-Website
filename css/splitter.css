@@ -6,7 +6,7 @@
   transform: scale(1.01);
 }
 
-.splitter_anim {
+.splitterAnim {
   position: relative;
   width: fit-content;
   height: fit-content;
