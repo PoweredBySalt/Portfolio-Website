@@ -227,18 +227,6 @@ unset($form_config);
                   <span> 3 Jahre</span>
                 </div>
               </li>
-              <li>
-                <img
-                  src="/images/SVG/logos/Claude.svg"
-                  alt=""
-                  width="100"
-                  height="100"
-                  loading="lazy" />
-                <div>
-                  <h4>Claude</h4>
-                  <span> 1 Jahr</span>
-                </div>
-              </li>
             </ul>
           </div>
           <div class="kenntnisse">
