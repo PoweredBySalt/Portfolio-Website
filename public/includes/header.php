@@ -16,7 +16,7 @@
           aria-controls="hamburgerMenu"
           aria-expanded="false"
         >
-          <img src="/images/SVG/hamburgerMenu.svg" alt="" />
+          <img src="/images/icons/hamburgerMenu.svg" alt="" />
         </button>
         <div class="hamburgerMenu" id="hamburgerMenu" inert>
           <div></div>
@@ -27,7 +27,7 @@
           </div>
           <div>
             <button id="menuClose" aria-label="Menü schließen">
-              <img src="/images/SVG/hamburgerExit.svg" alt="" />
+              <img src="/images/icons/hamburgerExit.svg" alt="" />
             </button>
             <a class="buttonPrimary" href="/" data-text="Start">Start</a>
             <a class="buttonPrimary" href="/ueber-mich" data-text="Über mich">Über mich</a>

@@ -589,12 +589,15 @@
     );
   }
 
-  document.querySelectorAll(".projectTile[data-project]").forEach((tile) =>
-    tile.addEventListener("click", () => {
-      popupOpener = tile;
-      openPopup(Number(tile.dataset.project));
-    }),
-  );
+  // Kacheln und die Projekt-Links unter "Fähigkeiten" (.projectLink)
+  document
+    .querySelectorAll(".projectTile[data-project], .projectLink[data-project]")
+    .forEach((opener) =>
+      opener.addEventListener("click", () => {
+        popupOpener = opener;
+        openPopup(Number(opener.dataset.project));
+      }),
+    );
   document.getElementById("closePopup").addEventListener("click", closePopup);
   sliderBar
     .querySelector(".sliderPrev")

@@ -23,6 +23,34 @@
     status.focus();
   }
 
+  // Thank-you popup instead of the separate /sent page. Native <dialog>:
+  // showModal() traps focus, Escape closes it. Browsers without <dialog>
+  // still get the page.
+  const thanks = document.getElementById("thanksDialog");
+  const canShowThanks = thanks && typeof thanks.showModal === "function";
+
+  function showThanks() {
+    document.documentElement.classList.add("popupOpen"); // locks scrolling
+    thanks.showModal();
+    thanks.querySelector("button").focus();
+  }
+
+  if (canShowThanks) {
+    thanks
+      .querySelector("button")
+      .addEventListener("click", () => thanks.close());
+    // a click on the dimmed area around the window closes it too
+    thanks.addEventListener("click", (event) => {
+      if (event.target === thanks) thanks.close();
+    });
+    thanks.addEventListener("close", () => {
+      document.documentElement.classList.remove("popupOpen");
+      // the send button was disabled while sending, so the browser has
+      // nothing to return focus to
+      submitButton.focus({ preventScroll: true });
+    });
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     submitButton.disabled = true;
@@ -37,7 +65,14 @@
       });
       const result = await response.json();
       if (result.status === "gesendet") {
-        window.location.href = "/sent";
+        if (!canShowThanks) {
+          window.location.href = "/sent";
+          return;
+        }
+        form.reset();
+        submitButton.disabled = false;
+        setLabel(buttonText);
+        showThanks();
         return;
       }
       showError(result.message || FALLBACK_MESSAGE);

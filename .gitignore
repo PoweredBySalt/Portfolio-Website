@@ -6,3 +6,7 @@ AUTHORSHIP.md
 
 # Dev notes (private repo only)
 CLAUDE.md
+
+# SMTP credentials: public/mailer.php reads ../config.php, i.e. this file
+# in the project folder next to public/. Never commit it.
+/config.php

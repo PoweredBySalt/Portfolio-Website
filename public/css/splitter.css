@@ -42,6 +42,18 @@
   left: 100%;
 }
 
+/* Bis 1200px (Hero untereinander, Text über dem Foto, wie auf dem Handy)
+   keine Splitter: dort lagen sie auf dem Gesicht und neben dem Namen und
+   machten den Hero unruhig (Wunsch des Besitzers, 2026-12-10).
+   splitter.js läuft weiter, die versteckten Bilder stören es nicht. */
+@media (max-width: 1200px) {
+  .splitter1,
+  .splitter2,
+  .splitter3 {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .splitterObject {
     transition: none;

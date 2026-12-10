@@ -8,7 +8,7 @@ The site is a one-page portfolio (start, about, projects, contact) plus two lega
 
 The design, content, 3D work and most of the code are my own: roughly 80% of the codebase. I used [Claude Code](https://claude.com/claude-code) as an assistant for the rest, mainly:
 
-- **The interactive low-poly edges** (`javascript/magneticEdges.js`): written entirely by Claude Code. I came up with the concept and directed it: what the edges should look like and how they react, then tested and iterated on the result.
+- **The interactive low-poly edges** (`public/javascript/magneticEdges.js`): written entirely by Claude Code. I came up with the concept and directed it: what the edges should look like and how they react, then tested and iterated on the result.
 - **The contact form hardening** in `mailer.php` (honeypot, signed timestamp, rate limit, validation), developed with Claude Code, plus reviews of accessibility and security.
 - **Documentation:** the internal developer notes and parts of this README.
 
@@ -28,18 +28,18 @@ I decide what gets built, test it in the browsers, and review and adjust the cod
 You need PHP (8.1 or newer). Then, from this folder:
 
 ```
-php -S localhost:8000 dev-router.php
+php -S localhost:8000 -t public tools/dev-router.php
 ```
 
 and open <http://localhost:8000>.
 
-`dev-router.php` imitates the rewrite rules from `.htaccess` (extensionless URLs, section URLs, 404s), which PHP's built-in server ignores. It does nothing on a real server.
+`public/` is the web root: it holds exactly the files that go on the server. `tools/dev-router.php` imitates the rewrite rules from `.htaccess` (extensionless URLs, section URLs, 404s), which PHP's built-in server ignores. It does nothing on a real server.
 
 The contact form needs an SMTP password and fails locally unless you provide one (see below). Everything else works without it.
 
 ## Contact form setup
 
-`mailer.php` reads its secrets from a `config.php` that lives **one level above the web root**, so it is never served or committed:
+`public/mailer.php` reads its secrets from a `config.php` that lives **one level above the web root**, so it is never served (locally that is this folder, next to `public/`; `.gitignore` keeps it out of git):
 
 ```php
 <?php
@@ -57,30 +57,32 @@ Without this file, the form reports an error and logs `Kontaktformular: config.p
 
 | Path | Purpose |
 |---|---|
-| `index.php` | The one-page site and the project popup |
-| `impressum.php`, `datenschutz.php`, `sent.php` | Legal pages and the confirmation page |
-| `includes/` | Shared `head`, `header` and `footer`, and the contact form messages |
-| `mailer.php` | Contact form handler |
-| `popup_information.json` | Data for the project popups |
-| `css/` | `style.css` (tokens, layout, components, responsive rules), plus the splitter and legal page styles |
-| `javascript/` | One small script per feature, plus the vendored GSAP core |
-| `images/`, `videos/`, `fonts/` | Web-ready assets |
-| `PHPMailer/` | Vendored PHPMailer, unmodified |
-| `.htaccess` | Rewrites, caching, compression and security headers (Apache) |
-| `robots.txt`, `sitemap.xml` | Search engine files |
-| `dev-router.php` | Router for local preview only |
+| `public/` | The website (web root) |
+| `public/index.php` | The one-page site and the project popup |
+| `public/impressum.php`, `datenschutz.php`, `sent.php`, `404.php` | Legal pages, the confirmation page and the 404 page |
+| `public/includes/` | Shared `head`, `header` and `footer`, and the contact form messages |
+| `public/mailer.php` | Contact form handler |
+| `public/popup_information.json` | Data for the project popups |
+| `public/css/` | `style.css` (tokens, layout, components, responsive rules), plus the splitter and legal page styles |
+| `public/javascript/` | One small script per feature; `vendor/` holds the GSAP core |
+| `public/images/` | Web-ready images: `icons/`, `edges/` (low-poly edges), `logos/` (tool logos), `splitter/`, `projects/<project>/` |
+| `public/videos/`, `public/fonts/`, `public/dokumente/`, `public/code/` | Videos, self-hosted fonts, the CV download, and code examples shown in the popups |
+| `public/PHPMailer/` | Vendored PHPMailer, unmodified |
+| `public/.htaccess` | Rewrites, caching, compression and security headers (Apache) |
+| `public/robots.txt`, `public/sitemap.xml` | Search engine files |
+| `tools/dev-router.php` | Router for local preview only |
 
 Every page sets a few variables (`$page_title`, `$page_path`, `$page_description`, …) and includes the shared parts. All CSS, JS and JSON URLs go through `asset()`, which adds the file's modification time as a version, so the server can cache them for a year.
 
 ## Deployment
 
-The site files are uploaded as they are to an Apache host (Strato). Development files (`README.md`, `dev-router.php`, `setup-git.ps1`, `hooks/`, the git settings and the private notes) are not uploaded, and `.htaccess` denies direct requests to them as a safeguard. HTTPS redirection is set in the hosting panel, not in `.htaccess`.
+The contents of `public/` are uploaded as they are to the web root of an Apache host (Strato). Nothing outside `public/` goes to the server; `.htaccess` also denies direct requests to development files as a safeguard. HTTPS redirection is set in the hosting panel, not in `.htaccess`.
 
 ## Adding a project
 
-1. Add an entry to `popup_information.json`.
-2. Add a matching `<button class="projectTile" data-project="N">` in the projects section of `index.php`. `N` is the zero-based index of the entry in the JSON. Copy an existing tile for the inner structure (image, then category tag, title, subtitle and "Ansehen" cue).
-3. Put images (`.webp`) under `images/mockups/projekte/<project>/` and videos (`.webm`) in `videos/`.
+1. Add an entry to `public/popup_information.json`.
+2. Add a matching `<button class="projectTile" data-project="N">` in the projects section of `public/index.php`. `N` is the zero-based index of the entry in the JSON. Copy an existing tile for the inner structure (image, then category tag, title, subtitle and "Ansehen" cue).
+3. Put images (`.webp`) under `public/images/projects/<project>/` and videos (`.webm`) in `public/videos/`.
 
 ## Branches
 

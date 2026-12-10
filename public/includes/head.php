@@ -26,7 +26,7 @@ $page_robots = $page_robots ?? null;
 $page_styles = $page_styles ?? [];
 $page_scripts = $page_scripts ?? [];
 $page_fonts = array_merge(
-    ["/fonts/inter-v19-latin-500.woff2", "/fonts/inter-v19-latin-900.woff2"],
+    ["/fonts/InterVariable-latin.woff2"],
     $page_fonts ?? []
 );
 $page_url = $page_path !== null ? SITE_URL . $page_path : null;
@@ -99,7 +99,7 @@ function asset($path)
     <link rel="stylesheet" href="<?= e(asset($style)) ?>" />
 <?php endforeach; ?>
     <!-- javascript -->
-    <script defer src="<?= e(asset("/javascript/librarys/gsap.min.js")) ?>"></script>
+    <script defer src="<?= e(asset("/javascript/vendor/gsap.min.js")) ?>"></script>
     <script defer src="<?= e(asset("/javascript/site.js")) ?>"></script>
     <script defer src="<?= e(asset("/javascript/magneticEdges.js")) ?>"></script>
     <script defer src="<?= e(asset("/javascript/toTop.js")) ?>"></script>

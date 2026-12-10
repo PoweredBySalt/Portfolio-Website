@@ -10,6 +10,7 @@ $page_scripts = [
   "/javascript/sectionUrls.js",
   "/javascript/navIndicator.js",
   "/javascript/contact.js",
+  "/javascript/skillLogos.js",
 ];
 $page_fonts = ["/fonts/Quadrangle-Regular.woff2"];
 require __DIR__ . "/includes/head.php";
@@ -52,13 +53,15 @@ unset($form_config);
     <section id="start" data-path="/">
       <img
         fetchpriority="high"
-        src="/images/auch_ich.webp"
+        src="/images/marwin_portrait.webp"
+        srcset="/images/marwin_portrait-900.webp 900w, /images/marwin_portrait.webp 1734w"
+        sizes="(max-width: 1200px) calc((100vh - 6rem) * 1.24), calc(max(40vw, 80vh) * 1.24)"
         alt="Porträt von Marwin Ritschel"
-        width="1174"
-        height="1271" />
+        width="1734"
+        height="1400" />
       <div class="heroText">
         <div class="splitterAnim">
-          <h1 class="splitterObject">
+          <h1 class="splitterObject" data-section-link="/ueber-mich">
             <span>Marwin <br />Ritschel</span>
             <span>
               <span>Designer</span>
@@ -69,15 +72,15 @@ unset($form_config);
             </span>
           </h1>
           <img
-            src="/images/SVG/splitter/splitter_01.svg"
+            src="/images/splitter/splitter_01.svg"
             alt=""
             class="splitter1" />
           <img
-            src="/images/SVG/splitter/splitter_02.svg"
+            src="/images/splitter/splitter_02.svg"
             alt=""
             class="splitter2" />
           <img
-            src="/images/SVG/splitter/splitter_03.svg"
+            src="/images/splitter/splitter_03.svg"
             alt=""
             class="splitter3" />
         </div>
@@ -89,202 +92,112 @@ unset($form_config);
     </section>
     <section id="about" data-path="/ueber-mich">
       <div class="borders"></div>
-      <div>
-        <div>
-          <div class="info">
-            <div style="width: fit-content">
-              <h2>Über Marwin</h2>
-            </div>
-            <p>
-              Marwin ist ein sehr engagierter und leidenschaftlicher Designer,
-              der es sehr befremdlich findet, von sich selbst in der dritten
-              Person zu schreiben. Sein Interesse an Kunst, Design und allem,
-              was damit verbunden ist, hat sich bereits mit fünf Jahren
-              offenbart, als er zum ersten Mal Art Attack schaute. Mit seinem
-              ersten PC kam auch das Interesse an Videospielen und der damit
-              zusammenhängenden Entwicklung ins Spiel, weswegen er mit 15
-              anfing, erste Erfahrungen mit Blender zu sammeln. Diese
-              Besessenheit setzt sich bis heute fort. <br /><br />
-              Zurzeit ist Marwin im dritten Lehrjahr seiner Ausbildung zum
-              Mediengestalter Digitalmedien in Dresden, während welcher er nicht nur die
-              gesamte Adobe Suite kennenlernen <del>musste</del>
-              <ins>durfte</ins>, sondern auch sein Interesse fürs Programmieren entdecken konnte.
-            </p>
-            <p class="download">
-              <!-- Kurz "Lebenslauf" mit Download-Symbol, damit der Button nie
-                   umbricht; Screenreader hören "Lebenslauf herunterladen" -->
-              <a
-                class="buttonSecondary buttonWithIcon"
-                href="<?= $cv_path ?>"
-                download="Marwin_Ritschel_Lebenslauf.pdf"
-                aria-label="Lebenslauf herunterladen"
-                data-text="Lebenslauf"><svg class="buttonIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" /></svg>Lebenslauf</a>
-              <span class="fileInfo">
-                <?php if ($cv_size): ?>PDF, <?= $cv_size ?><br /><?php endif; ?>
-              Zeugnisse auf Anfrage
-              </span>
-            </p>
-          </div>
+      <div class="aboutInner">
+        <div class="info">
+          <h2>Über Marwin</h2>
+          <p>
+            Marwin macht in Dresden eine Ausbildung zum Mediengestalter
+            Digitalmedien und ist inzwischen im dritten Lehrjahr. Dass er hier
+            in der dritten Person über sich selbst schreibt, findet er
+            übrigens ziemlich befremdlich.
+          </p>
+          <p>
+            Mit 15 wollte er Videospiele entwickeln. Auf der Suche nach einem
+            Einstieg landete er bei Blender und fand damit seinen Weg in die
+            <span class="noWrap">3D-Welt</span>. Die Faszination dafür begleitet ihn bis heute.
+          </p>
+          <p>
+            Während seiner Ausbildung <del>musste</del> <ins>durfte</ins> er
+            die gesamte Adobe Creative Cloud kennenlernen. Im zweiten
+            Lehrjahr kam Webentwicklung dazu und damit eine weitere
+            Leidenschaft: das Programmieren. In dieser Website steckt beides.
+          </p>
+          <p>
+            Abseits vom Rechner zeichnet er, spielt Bass, geht angeln oder
+            steht gelegentlich hinter dem Tresen einer Studentenbar.
+          </p>
+          <p>
+            Aktuell sucht er eine Stelle oder ein Praktikum, am liebsten an
+            der Schnittstelle von Design, 3D und Code.
+          </p>
+          <p class="download">
+            <!-- Kurz "Lebenslauf" mit Download-Symbol, damit der Button nie
+                 umbricht; Screenreader hören "Lebenslauf herunterladen" -->
+            <a
+              class="buttonSecondary buttonWithIcon"
+              href="<?= $cv_path ?>"
+              download="Marwin_Ritschel_Lebenslauf.pdf"
+              aria-label="Lebenslauf herunterladen"
+              data-text="Lebenslauf"><svg class="buttonIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" /></svg>Lebenslauf</a>
+            <span class="fileInfo">
+              <?php if ($cv_size): ?>PDF, <?= $cv_size ?><br /><?php endif; ?>
+            Zeugnisse auf Anfrage
+            </span>
+          </p>
         </div>
-        <div style="z-index: 1">
-          <h2>Fähigkeiten</h2>
-          <div class="barGraph">
-            <h3>Programme</h3>
-            <ul>
-              <li>
-                <img
-                  src="/images/SVG/logos/Blender.svg"
-                  alt=""
-                  width="181"
-                  height="148"
-                  loading="lazy" />
-                <div>
-                  <h4>Blender</h4>
-                  <span> 10 Jahre</span>
-                </div>
-              </li>
-              <li>
-                <img
-                  src="/images/SVG/logos/Illustrator.svg"
-                  alt=""
-                  width="240"
-                  height="234"
-                  loading="lazy" />
-                <div>
-                  <h4>Illustrator</h4>
-                  <span> 2 Jahre</span>
-                </div>
-              </li>
-              <li>
-                <img
-                  src="/images/SVG/logos/InDesign.svg"
-                  alt=""
-                  width="240"
-                  height="234"
-                  loading="lazy" />
-                <div>
-                  <h4>InDesign</h4>
-                  <span> 2 Jahre</span>
-                </div>
-              </li>
-              <li>
-                <img
-                  src="/images/SVG/logos/Photoshop.svg"
-                  alt=""
-                  width="240"
-                  height="234"
-                  loading="lazy" />
-                <div>
-                  <h4>Photoshop</h4>
-                  <span> 2 Jahre</span>
-                </div>
-              </li>
-              <li>
-                <img
-                  src="/images/SVG/logos/HTML.svg"
-                  alt=""
-                  width="512"
-                  height="512"
-                  loading="lazy" />
-                <div>
-                  <h4>HTML</h4>
-                  <span> 2 Jahre</span>
-                </div>
-              </li>
-              <li>
-                <img
-                  src="/images/SVG/logos/CSS.svg"
-                  alt=""
-                  width="1000"
-                  height="1000"
-                  loading="lazy" />
-                <div>
-                  <h4>CSS</h4>
-                  <span> 2 Jahre</span>
-                </div>
-              </li>
-              <li>
-                <img
-                  src="/images/SVG/logos/JavaScript.svg"
-                  alt=""
-                  width="630"
-                  height="630"
-                  loading="lazy" />
-                <div>
-                  <h4>JavaScript</h4>
-                  <span> 2 Jahre</span>
-                </div>
-              </li>
-              <li>
-                <img
-                  src="/images/SVG/logos/Godot.svg"
-                  alt=""
-                  width="1024"
-                  height="1024"
-                  loading="lazy" />
-                <div>
-                  <h4>Godot</h4>
-                  <span> 3 Jahre</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div class="kenntnisse">
-            <div>
-              <h3>Weitere Kenntnisse</h3>
-              <ul>
-                <li>
-                  <span> MS Office </span>
-                </li>
-                <li>
-                  <span> TV Paint </span>
-                </li>
-                <li>
-                  <span> Adobe After Effects </span>
-                </li>
-                <li>
-                  <span> Adobe Premiere </span>
-                </li>
-                <li>
-                  <span> Adobe Substance Painter </span>
-                </li>
-                <li>
-                  <span> Computertechnik </span>
-                </li>
-                <li>
-                  <span> Führerschein Klasse B </span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3>Sprachen</h3>
-              <ul>
-                <li>
-                  <span> Deutsch (Muttersprache) </span>
-                </li>
-                <li>
-                  <span> Englisch (C1) </span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3>Hobbys</h3>
-              <ul>
-                <li>
-                  <span> 3D-Modelling</span>
-                </li>
-                <li>
-                  <span> Zeichnen </span>
-                </li>
-                <li>
-                  <span> Bass spielen</span>
-                </li>
-                <li>
-                  <span> Angeln </span>
-                </li>
-              </ul>
-            </div>
-          </div>
+        <!-- Fähigkeiten: Schwerpunkte mit Beleg (Blender hervorgehoben), darunter
+             die übrigen Werkzeuge. Die Projekt-Buttons öffnen das Popup wie die
+             Kacheln (data-project = Index in popup_information.json). -->
+        <div class="aboutSkills">
+          <h3 class="aboutSkillsTitle">Fähigkeiten</h3>
+          <ul class="skillSpotlight">
+            <li class="skillMain">
+              <span class="skillLogos"><img src="/images/logos/Blender.svg" alt="" width="181" height="148" loading="lazy" /></span>
+              <div>
+                <span class="skillTag">Lieblingswerkzeug</span>
+                <h4>Blender <span class="skillSince">seit 10 Jahren</span></h4>
+                <p>Modelling, Texturing, Rigging, Animation und Rendering</p>
+                <p class="skillProjects">
+                  Zu sehen in
+                  <span class="noWrap"><button type="button" class="projectLink" data-project="1" aria-haspopup="dialog">D4-VE</button>,</span>
+                  <button type="button" class="projectLink" data-project="5" aria-haspopup="dialog">Limondo</button>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="skillLogos"><img src="/images/logos/Illustrator.svg" alt="" width="240" height="234" loading="lazy" /></span>
+              <div>
+                <h4>Illustrator</h4>
+                <p>Logos, Illustration und Social Media</p>
+                <p class="skillProjects">
+                  Zu sehen in
+                  <span class="noWrap"><button type="button" class="projectLink" data-project="4" aria-haspopup="dialog">Autismus Dresden e.V.</button>,</span>
+                  <button type="button" class="projectLink" data-project="6" aria-haspopup="dialog">Chronometer</button>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="skillLogos">
+                <img src="/images/logos/HTML.svg" alt="" width="512" height="512" loading="lazy" />
+                <img src="/images/logos/CSS.svg" alt="" width="1000" height="1000" loading="lazy" />
+                <img src="/images/logos/JavaScript.svg" alt="" width="630" height="630" loading="lazy" />
+              </span>
+              <div>
+                <h4>HTML, CSS &amp; JavaScript</h4>
+                <p>Gestaltung und Programmierung von Websites</p>
+                <p class="skillProjects">
+                  Zu sehen in
+                  <button type="button" class="projectLink" data-project="2" aria-haspopup="dialog">Portfolio Website</button>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="skillLogos"><img src="/images/logos/Godot.svg" alt="" width="1024" height="1024" loading="lazy" /></span>
+              <div>
+                <h4>Godot</h4>
+                <p>Spieleentwicklung</p>
+              </div>
+            </li>
+          </ul>
+          <h4 class="skillMoreTitle">Ebenfalls im Einsatz</h4>
+          <ul class="skillMore">
+            <li><img src="/images/logos/Photoshop.svg" alt="" width="240" height="234" loading="lazy" />Photoshop</li>
+            <li><img src="/images/logos/InDesign.svg" alt="" width="240" height="234" loading="lazy" />InDesign</li>
+            <li><img src="/images/logos/AfterEffects.svg" alt="" width="240" height="234" loading="lazy" />After Effects</li>
+            <li><img src="/images/logos/Premiere.svg" alt="" width="240" height="234" loading="lazy" />Premiere</li>
+            <li><img src="/images/logos/SubstancePainter.svg" alt="" width="240" height="234" loading="lazy" />Substance Painter</li>
+            <li><img src="/images/logos/Claude.svg" alt="" width="100" height="100" loading="lazy" />Claude</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -296,7 +209,7 @@ unset($form_config);
              legt den sichtbaren Bildausschnitt im Querformat fest. -->
         <button id="project1" class="projectTile" data-project="0" aria-haspopup="dialog">
           <img
-            src="/images/mockups/projekte/adsbe/title_adsbe.webp"
+            src="/images/projects/adsbe/title_adsbe.webp"
             alt=""
             width="567"
             height="709"
@@ -311,7 +224,7 @@ unset($form_config);
         </button>
         <button id="project2" class="projectTile" data-project="1" aria-haspopup="dialog">
           <img
-            src="/images/mockups/projekte/dave/D4VE.webp"
+            src="/images/projects/dave/D4VE.webp"
             alt=""
             width="1080"
             height="1350"
@@ -326,7 +239,7 @@ unset($form_config);
         </button>
         <button id="project3" class="projectTile" data-project="2" aria-haspopup="dialog">
           <img
-            src="/images/mockups/projekte/website/ipadMockup.webp"
+            src="/images/projects/website/ipadMockup.webp"
             alt=""
             width="627"
             height="640"
@@ -341,7 +254,7 @@ unset($form_config);
         </button>
         <button id="project4" class="projectTile" data-project="3" aria-haspopup="dialog">
           <img
-            src="/images/mockups/projekte/vivaLaMusica/Free_90x50mm_Business_Card_Mockup_1.webp"
+            src="/images/projects/vivaLaMusica/Free_90x50mm_Business_Card_Mockup_1.webp"
             alt=""
             width="600"
             height="750"
@@ -356,7 +269,7 @@ unset($form_config);
         </button>
         <button id="project5" class="projectTile" data-project="4" aria-haspopup="dialog">
           <img
-            src="/images/mockups/projekte/autismusdresden/Business_Card_Mockup_1.webp"
+            src="/images/projects/autismusdresden/Business_Card_Mockup_1.webp"
             alt=""
             width="600"
             height="750"
@@ -371,7 +284,7 @@ unset($form_config);
         </button>
         <button id="project6" class="projectTile" data-project="5" aria-haspopup="dialog">
           <img
-            src="/images/mockups/projekte/limondo/limondo_mockup.webp"
+            src="/images/projects/limondo/limondo_mockup.webp"
             alt=""
             width="648"
             height="810"
@@ -386,7 +299,7 @@ unset($form_config);
         </button>
         <button id="project7" class="projectTile" data-project="6" aria-haspopup="dialog">
           <img
-            src="/images/mockups/projekte/chronometer/chronometer.webp"
+            src="/images/projects/chronometer/chronometer.webp"
             alt=""
             width="826"
             height="1032"
@@ -533,7 +446,7 @@ unset($form_config);
             <span></span>
           </div>
           <button id="closePopup" aria-label="Projekt schließen">
-            <img src="/images/SVG/CloseButton.svg" alt="" />
+            <img src="/images/icons/CloseButton.svg" alt="" />
           </button>
         </div>
         <div id="projectPopupContent">
@@ -573,6 +486,15 @@ unset($form_config);
         </div>
       </div>
     </dialog>
+    <!-- Danke-Popup nach dem Absenden des Kontaktformulars (contact.js).
+         Ohne JavaScript leitet mailer.php weiter auf /sent. -->
+    <dialog id="thanksDialog" aria-labelledby="thanksTitle">
+      <div class="thanksWindow">
+        <h2 id="thanksTitle">Danke für Ihre Nachricht!</h2>
+        <p>Sie ist bei mir angekommen. Ich melde mich so bald wie möglich bei Ihnen.</p>
+        <button type="button" class="buttonSecondary" data-text="Schließen">Schließen</button>
+      </div>
+    </dialog>
   </main>
   <?php require __DIR__ . "/includes/footer.php"; ?>
   <script type="application/ld+json">
@@ -603,15 +525,18 @@ unset($form_config);
         "Grafikdesign",
         "3D-Modelling",
         "Blender",
+        "Adobe Substance Painter",
         "Adobe Illustrator",
         "Adobe InDesign",
         "Adobe Photoshop",
+        "Adobe After Effects",
+        "Adobe Premiere",
+        "Claude",
         "HTML",
         "CSS",
         "JavaScript",
         "Godot"
-      ],
-      "knowsLanguage": ["de", "en"]
+      ]
     }
   </script>
 </body>

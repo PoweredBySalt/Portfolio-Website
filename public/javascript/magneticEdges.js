@@ -3,7 +3,7 @@
 
   // Low-poly edges, generated at random on every page load, whose corners are
   // pulled slightly towards the mouse. The CSS keeps drawing the fixed SVGs
-  // from images/SVG/border/ as background images on ::before/::after (no JS,
+  // from images/edges/ as background images on ::before/::after (no JS,
   // reduced motion, touch). Here each one is replaced by an inline SVG in a
   // child .magneticEdge, positioned by the same CSS rule as the pseudo.
   // solid: the side that joins the section, facets: colours of the triangles

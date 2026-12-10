@@ -1,0 +1,19 @@
+/* Inter Variable (Gewichte 100–900 und optische Größe in einer Datei),
+   nur lateinische Zeichen (inkl. Umlaute, ß, Gedankenstrich, ↑). Quelle:
+   Google Fonts (OFL), selbst gehostet; das volle TTF liegt bei den
+   Originalen außerhalb des Projekts. */
+@font-face {
+    font-display: swap;
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    src: url("/fonts/InterVariable-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Quadrangle";
+    src: url("/fonts/Quadrangle-Regular.woff2") format("woff2"), url("/fonts/Quadrangle-Regular.woff") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}

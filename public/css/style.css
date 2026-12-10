@@ -21,32 +21,83 @@
   --xrotDunkel: rgba(160, 50, 155);
   --ygrün: rgba(100, 180, 212);
   --zblau: rgba(71, 94, 222);
---zblauDunkel: rgba(51, 70, 184); /* Text auf --zblauHell und Weiß (6,6 : 1 / 7,7 : 1) */
---zblauHell: rgba(233, 236, 251); /* Hintergrund der Kategorie-Etiketten */
+  --zblauDunkel: rgba(
+    51,
+    70,
+    184
+  ); /* Text auf --zblauHell und Weiß (6,6 : 1 / 7,7 : 1) */
+  --zblauHell: rgba(233, 236, 251); /* Hintergrund der Kategorie-Etiketten */
+  /* sehr dunkles Blau im Farbton von --zblau: Verlauf hinter dem Hero-Text
+     auf dem Handy (passt zum Hemd, wirkt nicht grau wie ein halbdurch-
+     sichtiges Navy über dem hellen Grund) */
+  --zblauNacht: 16, 21, 56;
   --text: rgba(30, 30, 30);
   --white: rgba(255, 255, 255);
   --grey: rgba(220, 220, 230);
   --darkgrey: rgba(100, 100, 130);
 
   --transitionTime: all 300ms ease-in-out;
-  --shadow: 0 0 0.2rem rgba(0, 0, 0, 50%);
+  /* weicher, leicht bläulicher Schatten für Kanten, Karten und Kacheln */
+  --shadow: 0 0.1rem 0.4rem rgba(30, 30, 70, 0.3);
+  /* Eingabefelder behalten den kräftigeren Schatten: er ist ihr Umriss,
+     weicher wären ihre Ränder oben und rechts kaum noch zu sehen */
+  --fieldShadow: 0 0 0.2rem rgba(0, 0, 0, 50%);
 
   /* Abstände: eine Skala für die ganze Seite (Vorbild: Projekt-Popup).
-     Jeder margin, padding und gap nutzt einen dieser Werte. */
+     Jeder margin, padding und gap nutzt einen dieser Werte.
+     Die kleinen Stufen (Xs bis L) sind fest: Feinabstände sollen auf jedem
+     Bildschirm gleich bleiben. Die großen (Xl, Xxl, Section) wachsen
+     fließend von 375px (Handy) bis 1333px und bleiben dann beim
+     Höchstwert, statt an den Breakpoints zu springen. 1333px ist die
+     Breite, ab der der Inhalt seine 75rem erreicht (--pageGutter ist bis
+     dahin 5vw), danach wächst nur noch der Rand.
+     Die Mindestwerte sind gemessen, nicht geschätzt:
+     - Section 5rem = gezackte Kante (~3rem) + 2rem freier Raum; so bleiben
+       auf dem Handy zwischen Kante und Inhalt 32px (= --spaceXl) frei.
+     - Xl 2rem und Xxl 3rem halten die Stufen auch auf dem Handy getrennt
+       (L 24 → Xl 32 → Xxl 48 → Section 80px), keine fällt mit der
+       nächstkleineren zusammen.
+     Formel: vw = (max − min) ÷ (1333 − 375) × 100,
+     Basis in rem = (min − vw × 3.75) ÷ 16 (min, max in px) */
   --spaceXs: 0.25rem; /* winzig: Etiketten, Feinabstand */
   --spaceS: 0.5rem; /* Label zu Feld, enge Listen */
   --spaceM: 1rem; /* Überschrift zu Inhalt, Listenpunkte, Innenabstand */
   --spaceL: 1.5rem; /* Zeilen mit Icons, Gruppen in einem Block */
-  --spaceXl: 2.5rem; /* zwischen Unterabschnitten */
-  --spaceXxl: 4rem; /* Spaltenabstand, große Abstände */
-  --spaceSection: 8rem; /* oben und unten in jedem Abschnitt */
+  /* zwischen Unterabschnitten: 2rem → 2.5rem */
+  --spaceXl: clamp(2rem, 1.8rem + 0.84vw, 2.5rem);
+  /* Spaltenabstand, große Abstände: 3rem → 4rem */
+  --spaceXxl: clamp(3rem, 2.61rem + 1.67vw, 4rem);
+  /* oben und unten in jedem Abschnitt: 5rem → 8rem */
+  --spaceSection: clamp(5rem, 3.83rem + 5.01vw, 8rem);
+
+  /* Schriftgrößen: eine Skala wie bei den Abständen. Feste Größen nehmen
+     eine Stufe; fließende (clamp) und die Display-Schrift (Quadrangle)
+     nutzen die Stufen als Grenzen. */
+  --fontXs: 0.75rem; /* Etiketten, Kategorie, Code */
+  --fontS: 0.9rem; /* Buttons, Nebeninfos, Fußzeile unten */
+  --fontM: 1rem; /* Fließtext */
+  --fontL: 1.2rem; /* großer Text, h4, Kacheltitel */
+  /* h2, Schwerpunkt. Bewusst fest: fließend wäre h2 auf dem Handy nur
+     noch so groß wie --fontL (Kacheltitel, h4), die Hierarchie ginge
+     verloren. Fließende Schrift nur dort, wo sie stark wächst (Display-
+     Titel); dann höchstens 2.5 × Mindestwert (Zoom auf 200%, WCAG 1.4.4). */
+  --fontXl: 1.5rem;
+  --fontXxl: 2rem; /* große Abschnittsüberschrift, Untergrenze Display */
 
   /* Rahmenstärke aller Buttons (Umriss-Buttons, Slider-Pfeile, Nach oben) */
   --buttonBorder: 5px;
   /* Größe der schrägen Ecke bei Buttons mit fester Größe (Slider-Pfeile) */
   --buttonCutFixed: 0.75rem;
+  /* Innenabstand großer Karten (Über-mich-Karte) */
+  --cardPadding: var(--spaceL);
+  /* schräge Ecke großer Karten (Über-mich-Karte, Projektkacheln). Aus der
+     Button-Ecke abgeleitet: sitzt ein Button mit --cardPadding Abstand in
+     der Ecke, laufen beide Schrägen parallel mit genau --cardPadding
+     Abstand (Karten-Ecke = Button-Ecke + Abstand × (2 − √2)). Die
+     Button-Ecke ist 0.75em bei --fontS. */
+  --cardCut: calc(0.75 * var(--fontS) + (2 - 1.41421) * var(--cardPadding));
 
-  --navHeight: 4rem;
+  --navHeight: 3.5rem;
   --edgeHeight: 3rem; /* Höhe der gezackten Kanten */
   --pageGutter: max(5vw, calc((100% - 75rem) / 2));
 
@@ -71,7 +122,8 @@
   --codeNumber: rgba(255, 160, 130); /* auch KONSTANTEN */
   --codeType: rgba(130, 215, 190); /* Vector2, int, Path */
   --codeAnnotation: rgba(255, 190, 110); /* @export, @dataclass */
-  --codeFont: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  --codeFont:
+    ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
 
   font-family: "Inter", sans-serif;
 }
@@ -92,7 +144,7 @@
   border: none;
 
   &::marker {
-    font-size: 1.5rem;
+    font-size: var(--fontXl);
   }
 }
 
@@ -116,6 +168,8 @@ body {
   width: 100%;
   overflow: clip;
   color: var(--text);
+  /* nur Inter 500 und 900 sind geladen: 500 für Text, 900 für Fett */
+  font-weight: 500;
   background-color: var(--white);
 }
 
@@ -176,7 +230,7 @@ h2 {
 h1 {
   > span:first-of-type {
     font-family: "Quadrangle", sans-serif;
-    font-size: clamp(2rem, 7vw, 8rem);
+    font-size: clamp(var(--fontXxl), 7vw, 8rem);
     line-height: 1em;
     text-align: left;
     margin: 0;
@@ -197,7 +251,7 @@ h1 {
     justify-content: space-between;
 
     > span {
-      font-size: clamp(0.875rem, 3vw, 1.2rem);
+      font-size: clamp(var(--fontS), 3vw, var(--fontL));
       font-weight: 900;
     }
   }
@@ -205,13 +259,14 @@ h1 {
 
 h2,
 #projects h3,
+.aboutSkillsTitle,
 .projectTile .tileTitle {
   line-height: 1em;
   font-weight: 900;
   text-transform: uppercase;
   overflow-wrap: normal;
   font-family: "inter", sans-serif;
-  font-size: 1.5rem;
+  font-size: var(--fontXl);
   text-align: left;
   margin: 0;
   text-wrap-mode: wrap;
@@ -229,7 +284,18 @@ h2,
 }
 
 h3 {
-  font-size: clamp(1rem, 3vw, 1.2rem);
+  font-size: clamp(var(--fontM), 3vw, var(--fontL));
+}
+
+/* Fett ist immer Inter 900 (700 gibt es nicht, der Browser nahm ohnehin 900) */
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 900;
 }
 
 /* Die Grundregel (* { text-decoration: none }) nimmt auch <del> den Strich */
@@ -242,7 +308,7 @@ li,
 span,
 label {
   text-wrap: pretty;
-  font-size: 1rem;
+  font-size: var(--fontM);
   line-height: 1.5em;
 }
 
@@ -267,7 +333,7 @@ li {
 .link {
   text-decoration: solid underline;
   color: var(--white);
-  font-size: 1rem;
+  font-size: var(--fontM);
 }
 
 /* "Zum Inhalt springen": erstes Element jeder Seite (includes/header.php),
@@ -302,7 +368,7 @@ li {
 .buttonSecondary,
 .buttonTertiary {
   --buttonPaddingY: 0.75em;
-  --buttonPaddingX: 1.75em;
+  --buttonPaddingX: 1.25em;
   --buttonCut: var(--buttonPaddingY); /* Größe der schrägen Ecke */
   /* innere Form: Diagonale versetzt, damit der Rand überall gleich breit ist */
   --buttonCutInner: calc(var(--buttonCut) - 0.59 * var(--buttonBorder));
@@ -331,7 +397,7 @@ li {
   );
   /* feste Schrift statt inherit, sonst hängt die Größe vom Umfeld ab */
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--fontS);
   font-weight: 900;
   line-height: 1.2;
   text-transform: uppercase;
@@ -401,6 +467,14 @@ li {
   }
 }
 
+/* Spans im Button ("Nach oben") übernehmen Schriftgröße und Zeilenhöhe des
+   Buttons. Sonst setzt die Grundregel für span 1rem, die Hover-Füllung
+   (::after) zeigt den Text aber in Buttongröße, und er sprang beim Hover. */
+:is(.buttonPrimary, .buttonSecondary, .buttonTertiary) span {
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* Button mit Symbol vor dem Text (Lebenslauf mit Download-Pfeil). Bricht nie
    um. Die Hover-Füllung (::after) zeigt nur data-text, daher liegt das Symbol
    darüber und wechselt beim Hover selbst die Farbe; ::after beginnt links
@@ -414,7 +488,8 @@ li {
 
   &::after {
     padding-left: calc(
-      var(--buttonPaddingX) - var(--buttonBorder) + var(--buttonIconSize) + var(--spaceS)
+      var(--buttonPaddingX) - var(--buttonBorder) + var(--buttonIconSize) +
+        var(--spaceS)
     );
   }
 
@@ -437,7 +512,7 @@ li {
 
 /* Gleich breite Buttons in der Leiste */
 .hideOnMobile .buttonPrimary {
-  min-width: 9em;
+  min-width: 8em;
 }
 
 /* "Nach oben" (includes/footer.php, javascript/toTop.js): Tertiär-Button,
@@ -448,21 +523,21 @@ li {
   right: 2rem;
   bottom: calc(2rem + var(--toTopLift, 0px));
   z-index: 900;
-  opacity: 0;
+  /* Erscheinen wie die Hover-Füllung: eine Maske wächst von links über den
+     ganzen Button; beim Verschwinden zieht sie sich nach rechts zurück.
+     Die Lage springt sofort (nur die Größe wird animiert): ausgeblendet
+     sitzt die leere Maske rechts, sichtbar links. */
+  mask: linear-gradient(#000 0 0) right / 0% 100% no-repeat;
   visibility: hidden;
-  translate: 0 1rem;
   transition:
-    opacity 0.3s ease,
-    translate 0.3s ease,
-    visibility 0s linear 0.3s;
+    mask-size 0.4s ease,
+    visibility 0s linear 0.4s;
 
   &.visible {
-    opacity: 1;
+    mask-position: left;
+    mask-size: 100% 100%;
     visibility: visible;
-    translate: none;
-    transition:
-      opacity 0.3s ease,
-      translate 0.3s ease;
+    transition: mask-size 0.4s ease;
   }
 }
 
@@ -493,6 +568,9 @@ footer :focus-visible {
   background-size: contain;
   width: 100% !important;
   height: 100%;
+  /* top ausdrücklich: ohne hängt die Lage im Flex-Abschnitt von dessen
+     Ausrichtung ab, und das Band rutscht um das Padding nach unten */
+  top: 0;
   left: 0;
   filter: drop-shadow(var(--shadow));
   -webkit-filter: drop-shadow(var(--shadow));
@@ -520,7 +598,7 @@ footer :focus-visible {
   }
 
   &::before {
-    background-image: url("../images/SVG/border/content_top.svg");
+    background-image: url("../images/edges/content_top.svg");
   }
 
   &::after,
@@ -529,7 +607,7 @@ footer :focus-visible {
   }
 
   &::after {
-    background-image: url("../images/SVG/border/content_bottom.svg");
+    background-image: url("../images/edges/content_bottom.svg");
   }
 }
 
@@ -544,7 +622,7 @@ footer :focus-visible {
 
   &::before,
   & > .magneticEdge {
-    background-image: url("../images/SVG/border/white_top.svg");
+    background-image: url("../images/edges/white_top.svg");
     background-size: contain;
     background-repeat: repeat-x;
     z-index: -1;
@@ -582,6 +660,12 @@ footer :focus-visible {
   display: none !important;
 }
 
+/* Wörter mit Bindestrich ("3D-Welt") und Link plus Komma zusammenhalten, ohne das
+   nicht trennende U+2011, das die Inter-Untermenge nicht enthält */
+.noWrap {
+  white-space: nowrap;
+}
+
 /* ==========================================================================
    5. Kopfzeile & Navigation
    ========================================================================== */
@@ -615,7 +699,7 @@ header {
 
   &::after,
   & > .magneticEdge {
-    background-image: url("../images/SVG/border/header.svg");
+    background-image: url("../images/edges/header.svg");
     background-size: contain;
     background-position: bottom left;
     background-repeat: repeat-x;
@@ -665,6 +749,33 @@ header {
   display: none;
 }
 
+/* Beim Herunterscrollen gleitet die Leiste (Logo, Buttons) nach oben weg;
+   die gezackte Kante hängt unter ihr und bleibt dadurch oben sichtbar.
+   Beim Hochscrollen kommt sie zurück (site.js). Verschoben wird der ganze
+   <header>: er ist ohnehin eine eigene Ebene (fixed, z-index). Würde
+   .navigation verschoben, bekäme sie eine eigene Ebene, die Kante
+   (z-index: -1) läge dann über dem Balken und ihr Schatten wäre zu sehen.
+   translate nur im versteckten Zustand, damit nichts anderes sich daran
+   ausrichtet. Mit Fokus in der Leiste (Tastatur) bleibt sie sichtbar. */
+header {
+  transition: translate 0.3s ease;
+}
+
+header.navHidden:not(:focus-within) {
+  translate: 0 calc(-1 * var(--navHeight));
+}
+
+/* Ohne Maus (Touch) ganz weg, mit Kante: dort holt die Kante die Leiste
+   nicht per Hover zurück, sie würde nur Inhalt verdecken. Hochscrollen
+   bringt alles zurück (site.js). Gleiche Bedingung wie finePointer dort.
+   --spaceM zusätzlich für die Spitzen und den Schatten der Kante. */
+@media not ((hover: hover) and (pointer: fine)) {
+  header.navHidden:not(:focus-within) {
+    translate: 0
+      calc(-1 * (var(--navHeight) + var(--edgeHeight) + var(--spaceM)));
+  }
+}
+
 /* Offenes Mobilmenü sperrt das Scrollen der Seite (site.js) */
 html.menuOpen {
   overflow: hidden;
@@ -695,7 +806,7 @@ html.menuOpen {
     width: 5rem;
     height: 100%;
     background-color: transparent;
-    background-image: url(/images/SVG/border/border_R.svg);
+    background-image: url(/images/edges/border_R.svg);
     background-size: cover;
   }
 
@@ -751,8 +862,13 @@ html.menuOpen {
     color: var(--text);
   }
 
+  /* rem-Anteil in der Mitte: reines vw wächst beim Zoomen nicht mit
+     (vw schrumpft genau so stark, wie der Zoom vergrößert); mit 1.5rem
+     wird der Name bei 200% Zoom auf 1440px ×1.33 größer statt ×1.00.
+     Höchstwert (76px ab 1520px) wie vorher; ab 1201px 65px, passt fast
+     nahtlos an die 64px unter 1200px (vorher Sprung von 64 auf 60px). */
   h1 > span {
-    font-size: clamp(2rem, 5vw, 4.75rem);
+    font-size: clamp(var(--fontXxl), 1.5rem + 3.42vw, 4.75rem);
   }
 
   /* Untertitel immer genau so breit wie der Name ("Ritschel" ist 7,44 em
@@ -766,16 +882,33 @@ html.menuOpen {
     column-gap: 0.17em; /* Mindestabstand zwischen den Teilen, wächst mit */
 
     > span {
-      font-size: min(1.2rem, 0.28em);
+      font-size: min(var(--fontL), 0.28em);
     }
   }
 
+  /* marwin_portrait.webp hat einen deckend weißen Hintergrund; multiply
+     lässt Weiß verschwinden, solange der Grund dahinter hell ist (Low-Poly).
+     Bei einem dunklen Hero-Hintergrund bräuchte das Foto echte Transparenz. */
   img:first-child {
     position: relative;
     top: 100%;
     transform: translate(0, -100%);
     height: max(40vw, 80vh);
     justify-self: end;
+    mix-blend-mode: multiply;
+    /* etwas weniger Farbe, damit Blau und Pink der Seite führen */
+    filter: saturate(0.85);
+    /* nach rechts, damit der Kopf in der linken Spalte steht; die Schulter
+       ragt unten in die Lücke, unter den Buttons. Ab 1200px zurück (9). */
+    translate: 7vw 0;
+  }
+
+  /* Kleines Extra: ein Mausklick auf den Titel führt zu "Über mich"
+     (data-section-link, sectionUrls.js). Bewusst kein Link: nicht per Tab
+     erreichbar und für Screenreader nur die Überschrift. Hinweis ist allein
+     das Vergrößern des Titels und die Splitter (splitter.css/.js). */
+  h1[data-section-link] {
+    cursor: pointer;
   }
 
   /* Titel und darunter die CTA-Buttons */
@@ -818,66 +951,31 @@ html.menuOpen {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: row;
   justify-content: center;
-
   background-color: transparent;
-  align-items: center;
-  color: var(--white) !important;
+  color: var(--white);
   padding: var(--spaceSection) var(--pageGutter);
-  gap: var(--spaceXxl);
 
-  h3 {
-    padding-top: var(--spaceXl);
-    padding-bottom: var(--spaceM);
-  }
-
-  > div:last-child {
+  /* Karte links, Fähigkeiten rechts; dieselben Spalten wie Hero und
+     Kontakt. Ab 1200px untereinander (Abschnitt 9). */
+  .aboutInner {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spaceSection) var(--spaceXxl);
+    gap: var(--spaceXxl);
+    /* oben bündig: die Fähigkeiten sind höher als die Karte, zentriert
+       schwebte die Karte mit einer Lücke darüber */
+    align-items: start;
     width: 100%;
-  }
-
-  /* :where() hält die Spezifität niedrig; :last-child schließt .borders aus,
-     in das magneticEdges.js die Kanten-divs einsetzt */
-  > div:where(:last-child) > div {
-    display: flex;
-    column-gap: var(--spaceXl);
-    padding: var(--spaceSection) 0 0;
-
-    > h2 {
-      grid-column: 1/-1;
-      margin-top: 0 !important;
-    }
-
-    div {
-      width: min-content;
-    }
-  }
-
-  > div:where(:last-child) > div:last-child {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: flex-start;
-    padding: var(--spaceSection) 0 0;
-
-    h2 {
-      color: var(--white);
-      margin-top: var(--spaceXxl);
-
-      &::after {
-        background-color: var(--white);
-      }
-    }
   }
 
   .info {
-    position: relative;
     margin: 0;
     min-width: 0;
     width: 100%;
-    max-width: 45rem;
+    /* höchstens etwa 75 Zeichen pro Zeile, auch wenn die Karte ab 1200px
+       allein in der Breite steht (Tablet) */
+    max-width: 38rem;
 
     /* Lebenslauf-Button, Dateityp/-größe und Zeugnis-Hinweis daneben
        (bricht bei wenig Platz um) */
@@ -892,30 +990,32 @@ html.menuOpen {
 
     .fileInfo {
       color: var(--darkgrey);
-      font-size: 0.9rem;
+      font-size: var(--fontS);
       line-height: 1.4;
     }
   }
 }
 
 .info {
-  padding: var(--spaceXl);
+  padding: var(--cardPadding);
   position: relative;
   max-width: fit-content;
   height: max-content;
 
   &::before {
     content: "";
-    border: 2rem solid;
-    border-image: url(/images/SVG/borderWhite.svg) 33% fill;
+    /* Rahmenbreite = Größe der schrägen Ecke (die Ecke füllt im SVG genau
+       das Drittel, das als Rand geschnitten wird) */
+    border: var(--cardCut) solid;
+    border-image: url(/images/edges/borderWhite.svg) 33.3% fill;
     color: var(--text);
 
     filter: drop-shadow(var(--shadow));
     -webkit-filter: drop-shadow(var(--shadow));
     position: absolute;
 
-    width: calc(100% - 4rem);
-    height: calc(100% - 4rem);
+    width: calc(100% - 2 * var(--cardCut));
+    height: calc(100% - 2 * var(--cardCut));
     left: 0;
     top: 0;
   }
@@ -934,85 +1034,207 @@ html.menuOpen {
   }
 }
 
-.barGraph {
-  color: var(--white);
-  width: 100%;
-
-  h3 {
+/* Fähigkeiten: Schwerpunkte (Logo | Name, Einsatz, Projekte), Blender als
+   Hauptschwerpunkt größer und mit Kennzeichnung, darunter "Ebenfalls im Einsatz" als
+   eine umbrechende Zeile. Mit #about, weil die gemeinsame
+   Überschriftenregel (h2, #projects h3, …) durch die Verschachtelung die
+   Spezifität einer id hat. */
+#about .aboutSkills {
+  .aboutSkillsTitle {
     color: var(--white);
+    margin-bottom: var(--spaceL);
+
+    &::after {
+      background-color: var(--white);
+    }
   }
 
-  div {
+  /* margin: 0 hebt den globalen li-Einzug auf; Abstände kommen vom gap */
+  li {
+    margin: 0;
+  }
+
+  h4 {
+    font-weight: 900;
+    font-size: var(--fontL);
+    line-height: 1.3;
+  }
+
+  /* Abstände (Wunsch des Inhabers: mehr Luft, wie im alten Entwurf): Name →
+     Beschreibung spaceS, Beschreibung → "Zu sehen in" spaceM, zwischen den
+     Programmen spaceXl */
+  p {
+    margin: var(--spaceS) 0 0;
+    line-height: 1.5;
+  }
+
+  .skillProjects {
+    margin-top: var(--spaceM);
+  }
+
+  img {
+    object-fit: contain;
+    filter: drop-shadow(var(--shadow));
+  }
+
+  :focus-visible {
+    outline-color: var(--white);
+  }
+
+  .skillSpotlight {
     display: flex;
     flex-direction: column;
+    gap: var(--spaceXl);
+
+    > li {
+      display: grid;
+      grid-template-columns: 5rem minmax(0, 1fr);
+      gap: var(--spaceL);
+      align-items: start;
+    }
+
+    /* Blender: Zeilen ohne Abstand, die Textzeilen bringen ihre eigenen
+       Ränder mit (siehe .skillMain) */
+    > li.skillMain {
+      row-gap: 0;
+    }
   }
 
-  ul {
-    display: grid;
-    grid-template-columns: repeat(2, auto 1fr);
-
-    span {
-      margin-bottom: var(--spaceXs);
-    }
-
-    li {
-      margin: var(--spaceM) 0 0 0;
-      display: grid;
-      grid-template-columns: subgrid;
-      grid-template-rows: subgrid;
-      grid-column: span 2;
-
-      h4 {
-        font-size: clamp(0.8rem, 10vw, 1rem);
-      }
-
-      span {
-        text-wrap: nowrap;
-        font-size: clamp(0.8rem, 10vw, 1rem);
-        opacity: 0.9;
-      }
-
-      &:nth-child(1),
-      &:nth-child(2) {
-        margin-top: 0;
-      }
-
-      &:nth-child(even) {
-        margin-left: var(--spaceM);
-      }
-    }
+  /* Logo-Spalte: ein Logo 2.5rem; drei Logos (Web) als Pyramide, zwei oben,
+     eins mittig darunter, damit sie fast so groß bleiben (2 × 2.25rem plus
+     Abstand passen in die 5rem breite Spalte) */
+  .skillLogos {
+    display: flex;
+    justify-content: center;
+    gap: var(--spaceS);
 
     img {
-      filter: drop-shadow(var(--shadow));
-      margin-right: var(--spaceM);
-      justify-self: end;
-      grid-column: 1/2;
-      height: clamp(2rem, 10vw, 3rem);
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    &:has(img + img + img) {
+      display: grid;
+      grid-template-columns: repeat(2, 2.25rem);
+
+      img {
+        width: 2.25rem;
+        height: 2.25rem;
+      }
+
+      img:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+      }
+
+      /* Übereinander in voller Größe, wenn der Text daneben hoch genug ist
+         (Klasse setzt skillLogos.js; ohne JS bleibt die Pyramide) */
+      &.stacked {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        img {
+          width: 2.5rem;
+          height: 2.5rem;
+        }
+      }
     }
   }
-}
 
-.kenntnisse {
-  color: var(--white);
+  /* Das Logo steht auf Höhe von "Blender", nicht des Etiketts "Lieblingswerkzeug":
+     der Textblock löst sich ins Raster auf (display: contents), das Etikett
+     belegt allein die erste Zeile, das Logo beginnt in der zweiten */
+  .skillMain {
+    padding-bottom: var(--spaceM);
+    border-bottom: 2px solid var(--white);
 
-  ul {
+    > div {
+      display: contents;
+    }
+
+    > div > * {
+      grid-column: 2;
+    }
+
+    .skillTag {
+      justify-self: start;
+    }
+
+    .skillLogos {
+      grid-column: 1;
+      grid-row: 2 / span 3;
+      align-self: start;
+    }
+
+    .skillLogos img {
+      width: 4rem;
+      height: 4rem;
+    }
+
+    h4 {
+      font-size: var(--fontXl);
+    }
+  }
+
+  /* wie die Kategorie auf den Projektkacheln */
+  .skillTag {
+    display: inline-block;
+    margin-bottom: var(--spaceS);
+    padding: var(--spaceXs) var(--spaceS);
+    background-color: var(--zblauHell);
+    color: var(--zblauDunkel);
+    font-size: var(--fontXs);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .skillSince {
+    margin-left: var(--spaceS);
+    font-size: var(--fontM);
+    font-weight: 500;
+  }
+
+  /* Projekt-Links: Buttons, die das Popup öffnen (popup.js), sehen aus wie
+     unterstrichene Links im Fließtext */
+  .projectLink {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    text-decoration: solid underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+
+  .skillMoreTitle {
+    margin: var(--spaceXl) 0 var(--spaceM);
+  }
+
+  .skillMore {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spaceM) var(--spaceL);
+
     li {
-      /* wie die Tätigkeiten im Popup: Rauten mit Abstand zum Text,
-         Zeilen mit Luft dazwischen */
-      line-height: 1.5;
-      position: relative;
-      margin: var(--spaceS) 0 0 var(--spaceM);
-      padding-left: var(--spaceS);
-      list-style: url(/images/SVG/listDot.svg) outside;
-      text-wrap: nowrap;
+      display: flex;
+      align-items: center;
+      gap: var(--spaceS);
+    }
 
-      &:first-of-type {
-        margin-top: 0;
-      }
+    img,
+    li:not(:has(img))::before {
+      flex: none;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
 
-      span {
-        text-wrap: nowrap;
-      }
+    /* Werkzeuge ohne Logo: Raute wie in den Listen des Popups */
+    li:not(:has(img))::before {
+      content: "";
+      background: url(/images/icons/listDot.svg) center / 0.5rem no-repeat;
     }
   }
 }
@@ -1020,11 +1242,14 @@ html.menuOpen {
 /* --- Projekte ------------------------------------------------------------ */
 
 #projects {
-  background-color: var(--grey);
+  /* dieselbe Low-Poly-Fläche wie der Hero: die weißen Kacheln liegen auf
+     der eigenen Gestaltung statt auf einem neutralen Grau */
+  background-color: var(--white);
+  background-image: url("/images/background_1.webp");
   padding: var(--spaceSection) var(--pageGutter);
 
   > h2 {
-    font-size: 2rem;
+    font-size: var(--fontXxl);
     margin-bottom: var(--spaceXl);
   }
 
@@ -1044,7 +1269,9 @@ html.menuOpen {
   flex-direction: column;
   overflow: hidden;
   border: none;
-  background-color: var(--white);
+  /* durchsichtig: die weiße Fläche trägt die Textleiste mit der schrägen
+     Ecke; ein clip-path hier schnitte auch den Schatten (filter) ab */
+  background-color: transparent;
   color: var(--text);
   font: inherit;
   cursor: pointer;
@@ -1060,6 +1287,26 @@ html.menuOpen {
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
+    /* hellblau hinter dem Bild: Bilder mit Transparenz (Roboter, Tablet)
+       liegen in einer Fläche statt frei zu schweben (die Kachel selbst ist
+       durchsichtig, schräge Ecke an der Textleiste) */
+    background-color: var(--zblauHell);
+  }
+
+  /* Die Textleiste wirft einen leichten Schatten nach oben aufs Bild: das
+     Bild wirkt in die Karte eingelassen. Eigene Ebene über dem Bild, weil
+     die Textleiste (clip-path) selbst keinen Schatten nach außen zeigt. */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* über dem Bild (das als Flex-Kind z-index 1 hat) */
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: inset 0 -0.3rem 0.5rem -0.3rem rgba(30, 30, 70, 0.18);
   }
 
   /* Kategorie und „Ansehen →“ teilen sich die erste Zeile */
@@ -1075,6 +1322,15 @@ html.menuOpen {
     align-items: center;
     gap: var(--spaceS) var(--spaceM);
     padding: var(--spaceM) var(--spaceL) var(--spaceL);
+    background-color: var(--white);
+    /* schräge Ecke unten links wie bei der Über-mich-Karte (2rem) */
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 100%,
+      var(--cardCut) 100%,
+      0 calc(100% - var(--cardCut))
+    );
   }
 
   .tileTag {
@@ -1083,7 +1339,7 @@ html.menuOpen {
     padding: var(--spaceXs) var(--spaceS);
     background-color: var(--zblauHell);
     color: var(--zblauDunkel);
-    font-size: 0.75rem;
+    font-size: var(--fontXs);
     font-weight: 900;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1092,12 +1348,12 @@ html.menuOpen {
   .tileTitle {
     grid-area: title;
     margin-top: var(--spaceXs);
-    font-size: 1.3rem;
+    font-size: var(--fontL);
   }
 
   .tileSub {
     grid-area: sub;
-    font-size: 0.95rem;
+    font-size: var(--fontS);
     line-height: 1.35;
   }
 
@@ -1107,7 +1363,7 @@ html.menuOpen {
     align-items: center;
     gap: var(--spaceS);
     color: var(--zblauDunkel);
-    font-size: 0.8rem;
+    font-size: var(--fontXs);
     font-weight: 900;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1143,12 +1399,12 @@ html.menuOpen {
   }
 
   span {
-    font-size: 1.2rem;
+    font-size: var(--fontL);
   }
 
   .contactText {
     margin: var(--spaceL) 0 0;
-    font-size: 1.2rem;
+    font-size: var(--fontL);
     line-height: 1.7;
   }
 
@@ -1158,7 +1414,7 @@ html.menuOpen {
     gap: var(--spaceS);
     margin: var(--spaceL) 0 0;
     padding: 0;
-    font-size: 1.2rem;
+    font-size: var(--fontL);
     font-weight: 900;
 
     li {
@@ -1184,7 +1440,10 @@ html.menuOpen {
     max-width: 100%;
     margin: var(--spaceM) 0 var(--spaceS);
     font-family: "Quadrangle", sans-serif;
-    font-size: clamp(2rem, 5vw, 4rem);
+    /* rem-Anteil, damit der Titel beim Zoomen mitwächst (200% auf 1440px:
+       ×1.34 statt ×1.12); Höchstwert wie vorher ab 1280px, auf dem Handy
+       bleibt er bei 2rem */
+    font-size: clamp(var(--fontXxl), 1rem + 3.75vw, 4rem);
     font-weight: 900;
     line-height: 1em;
     text-transform: uppercase;
@@ -1192,13 +1451,13 @@ html.menuOpen {
   }
 
   .field label {
-    font-size: 1rem;
-    font-weight: bold;
+    font-size: var(--fontM);
+    font-weight: 900;
   }
 
   .requiredNote {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: var(--fontS);
   }
 
   a {
@@ -1234,11 +1493,11 @@ input,
 textarea {
   border-bottom: 0.3rem solid var(--grey);
   border-left: 0.3rem solid var(--grey);
-  box-shadow: var(--shadow);
+  box-shadow: var(--fieldShadow);
   padding: var(--spaceM);
   width: 100%;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--fontM);
 }
 
 input:focus,
@@ -1324,6 +1583,9 @@ textarea {
 
 .messagePage {
   padding: var(--spaceSection) var(--pageGutter);
+  /* oben unter der festen Kopfzeile, wie bei den Rechtsseiten
+     (datenschutz.css): --spaceSection wäre auf dem Handy zu klein */
+  padding-top: calc(var(--navHeight) + var(--edgeHeight) + var(--spaceXl));
 
   h1 {
     margin-bottom: var(--spaceXxl);
@@ -1398,7 +1660,7 @@ html.popupOpen {
   width: fit-content;
 
   border: var(--spaceM) solid;
-  border-image: url(/images/SVG/borderWhite.svg) calc(1 / 3 * 100%) fill;
+  border-image: url(/images/edges/borderWhite.svg) calc(1 / 3 * 100%) fill;
 }
 
 #projectPopupNav {
@@ -1415,6 +1677,13 @@ html.popupOpen {
   position: relative;
   cursor: pointer;
   background: none;
+
+  /* Trefferfläche 44px (2rem + 2 × 0.375rem), das Kreuz bleibt 2rem */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.375rem;
+  }
 
   img {
     height: 100%;
@@ -1512,7 +1781,10 @@ html.popupOpen {
     background: var(--zblau);
     --cutInner: calc(var(--buttonCutFixed) - 0.59 * var(--buttonBorder));
     clip-path: polygon(
-      0 0, 100% 0, 100% 100%, var(--buttonCutFixed) 100%,
+      0 0,
+      100% 0,
+      100% 100%,
+      var(--buttonCutFixed) 100%,
       0 calc(100% - var(--buttonCutFixed))
     );
     cursor: pointer;
@@ -1525,7 +1797,10 @@ html.popupOpen {
       inset: var(--buttonBorder);
       background: var(--white);
       clip-path: polygon(
-        0 0, 100% 0, 100% 100%, var(--cutInner) 100%,
+        0 0,
+        100% 0,
+        100% 100%,
+        var(--cutInner) 100%,
         0 calc(100% - var(--cutInner))
       );
       transition: opacity 0.2s ease;
@@ -1593,7 +1868,7 @@ html.popupOpen {
 
   /* Tätigkeiten: Rauten mit Abstand zum Text */
   ul:first-of-type li {
-    list-style: url(/images/SVG/listDot_blue.svg) outside;
+    list-style: url(/images/icons/listDot_blue.svg) outside;
     margin-top: var(--spaceM);
     padding-left: var(--spaceS);
 
@@ -1641,7 +1916,7 @@ html.popupOpen {
         span:last-of-type {
           opacity: 0.7;
           line-height: 1.2rem;
-          font-size: 0.8em;
+          font-size: var(--fontXs);
         }
       }
     }
@@ -1706,11 +1981,11 @@ html.popupOpen {
 
   .codeFile {
     font-family: var(--codeFont);
-    font-size: 0.8rem;
+    font-size: var(--fontXs);
   }
 
   .codeLines {
-    font-size: 0.75rem;
+    font-size: var(--fontXs);
   }
 
   pre {
@@ -1735,7 +2010,7 @@ html.popupOpen {
   pre,
   pre * {
     font-family: var(--codeFont);
-    font-size: 0.75rem;
+    font-size: var(--fontXs);
     line-height: 1.6;
     white-space: pre;
     text-wrap-mode: nowrap;
@@ -1753,7 +2028,7 @@ html.popupOpen {
     align-self: flex-start;
     margin: var(--spaceXs) var(--spaceL) var(--spaceM);
     color: var(--white);
-    font-size: 0.875rem;
+    font-size: var(--fontS);
 
     &:focus-visible {
       outline-color: var(--white);
@@ -1761,20 +2036,84 @@ html.popupOpen {
   }
 }
 
-.tok-comment { color: var(--codeMuted); }
+.tok-comment {
+  color: var(--codeMuted);
+}
 .tok-keyword,
-.tok-variable { color: var(--codeKeyword); }
+.tok-variable {
+  color: var(--codeKeyword);
+}
 .tok-function,
-.tok-property { color: var(--ygrün); }
-.tok-string { color: var(--codeString); }
-.tok-number { color: var(--codeNumber); }
-.tok-type { color: var(--codeType); }
-.tok-annotation { color: var(--codeAnnotation); }
+.tok-property {
+  color: var(--ygrün);
+}
+.tok-string {
+  color: var(--codeString);
+}
+.tok-number {
+  color: var(--codeNumber);
+}
+.tok-type {
+  color: var(--codeType);
+}
+.tok-annotation {
+  color: var(--codeAnnotation);
+}
 
 .codeBlock pre .tok-comment {
   font-style: italic;
 }
 
+/* --- Danke-Popup (Kontaktformular gesendet, contact.js) ------------------
+   Wie das Projekt-Popup: abgedunkelte Fläche über der ganzen Seite, darauf
+   das weiße Fenster mit den schrägen Ecken (borderWhite.svg). */
+
+#thanksDialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--pageGutter);
+  border: none;
+  color: var(--text);
+  background-color: rgba(30, 30, 30, 0.264);
+  justify-content: center;
+  align-items: center;
+
+  &[open] {
+    display: flex;
+    animation: thanksIn 0.2s ease-out;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+.thanksWindow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spaceL);
+  width: min(100%, 32rem);
+  padding: var(--spaceL);
+  border: var(--spaceM) solid;
+  border-image: url(/images/edges/borderWhite.svg) calc(1 / 3 * 100%) fill;
+  filter: drop-shadow(var(--shadow));
+
+  p {
+    line-height: 1.7;
+  }
+}
+
+@keyframes thanksIn {
+  from {
+    opacity: 0;
+  }
+}
 
 /* ==========================================================================
    8. Fußzeile
@@ -1786,7 +2125,10 @@ footer {
   background-color: var(--zblau);
   color: var(--white);
   width: 100%;
-  padding: var(--spaceXxl) var(--pageGutter) var(--spaceXl);
+  /* oben mehr als die gezackte Kante (--edgeHeight): --spaceXxl ist
+     fließend und wäre auf dem Handy (2.5rem) kleiner als die Kante */
+  padding: max(var(--spaceXxl), var(--edgeHeight) + var(--spaceM))
+    var(--pageGutter) var(--spaceXl);
 
   /* Inhalt über dem blauen Hintergrund (.borderFooter) */
   .footerInner {
@@ -1822,7 +2164,7 @@ footer {
 
   .footerName {
     font-weight: 900;
-    font-size: 1.2rem;
+    font-size: var(--fontL);
     text-transform: uppercase;
     line-height: 1.2;
     margin-bottom: var(--spaceS);
@@ -1850,6 +2192,11 @@ footer {
      einzige Akzent bleibt; Unterstrich erst bei Hover und Tastaturfokus */
   .link {
     text-decoration: none;
+    /* größere Trefferfläche für den Daumen (Text 17–20px hoch, jetzt
+       25–28px); der negative Rand gleicht das bei Links aus, die als
+       Flex-Element zum Block werden, damit sich am Layout nichts ändert */
+    padding-block: var(--spaceXs);
+    margin-block: calc(-1 * var(--spaceXs));
 
     &:focus-visible {
       text-decoration: solid underline;
@@ -1890,7 +2237,7 @@ footer {
     p,
     li,
     a {
-      font-size: 0.875rem;
+      font-size: var(--fontS);
     }
 
     > p {
@@ -1920,7 +2267,7 @@ footer {
 
     &::after,
     & > .magneticEdge {
-      background-image: url("../images/SVG/border/footer.svg");
+      background-image: url("../images/edges/footer.svg");
       background-size: contain;
       background-repeat: repeat-x;
       z-index: -1;
@@ -1951,27 +2298,19 @@ footer {
   }
 }
 
-@media (max-width: 1440px) {
-  #about {
-    > div:last-child {
-      grid-template-columns: minmax(0, 1fr);
+@media (max-width: 1200px) {
+  /* Über mich: Karte und Fähigkeiten untereinander, damit der Text der Karte
+     nicht unter etwa 60 Zeichen pro Zeile fällt */
+  #about .aboutInner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
 
-      > div {
-        padding: 0 !important;
-      }
-
-      > div:last-child {
-        max-width: 45rem;
-      }
-    }
-
-    .info {
-      z-index: 10;
+    .aboutSkills {
+      width: 100%;
+      max-width: 45rem;
     }
   }
-}
 
-@media (max-width: 1200px) {
   #start {
     display: flex;
     justify-content: center;
@@ -1984,7 +2323,7 @@ footer {
       filter: drop-shadow(var(--shadow));
 
       > span:first-of-type {
-        font-size: clamp(2rem, 10vw, 4rem);
+        font-size: clamp(var(--fontXxl), 10vw, 4rem);
         display: flex;
         flex-direction: column;
         text-align: center;
@@ -1993,30 +2332,141 @@ footer {
       /* gleiche Schriftgröße wie der Name, damit die em-Rechnung des
          Untertitels (Abschnitt 6, Start) stimmt */
       > span:last-of-type {
-        font-size: clamp(2rem, 10vw, 4rem);
+        font-size: clamp(var(--fontXxl), 10vw, 4rem);
       }
 
       color: var(--white) !important;
+      /* Dunkelblauer Schein direkt um die Buchstaben: der Name liegt im
+         Hochformat teils auf Kragen und hellen Blättern des Hemds, über
+         denen der Verlauf bewusst nicht mehr liegt (er füllt nur die Lücke
+         unter dem Foto). So bleibt Weiß lesbar, ohne dass der Verlauf das
+         Kinn bedeckt. */
+      text-shadow:
+        0 0 0.5rem rgba(var(--zblauNacht), 0.9),
+        0 0 1.5rem rgba(var(--zblauNacht), 0.6);
     }
 
     span {
       color: var(--white) !important;
     }
 
+    /* Foto-Maße, auch für den Verlauf (::before) gebraucht:
+       --heroTop  Oberkante des Fotos, --spaceXl unter der Kopfzeile (die
+                  Haare beginnen ganz oben im Bild);
+       --heroImgH Höhe, die kleinste von drei Grenzen (gemessen am Bild):
+         1. der Platz unter Kopfzeile und Abstand;
+         2. das Gesicht (bis 55% der Bildhöhe) endet über dem Textblock
+            (~21.5rem mit Abstand zur Kante);
+         3. der Kopf mit Haaren (38.1% der Bildbreite) nimmt höchstens 80%
+            der Bildschirmbreite ein, so wird er an den Seiten nicht
+            abgeschnitten: 80vw ÷ 0.381 ÷ 1.2386 (Seitenverhältnis) = 169.5vw.
+         Im Querformat ist kein Platz, dann 0 (max(): ein negativer Wert
+         wäre ungültig und das Bild voll groß).
+       --heroFocus die Stelle im Bild, die in die Mitte kommt (Kopf 49.7%,
+                  Gesicht 56.7%; aufs Gesicht zentriert wurden die Haare
+                  links abgeschnitten). */
+    --heroTop: calc(var(--navHeight) + var(--edgeHeight) + var(--spaceXl));
+    --heroImgH: max(
+      0px,
+      min(
+        100svh - var(--heroTop),
+        (100svh - var(--heroTop) - 21.5rem) / 0.55,
+        169.5vw
+      )
+    );
+    --heroFocus: 49.7%;
+
+    /* Dunkelblauer Verlauf (--zblauNacht), fast deckend: halbdurch-
+       sichtig mischte sich das Blau mit dem hellen Grund zu Grau; der
+       Übergang endet im selben Blau mit Alpha 0, nicht in transparent
+       (Schwarz), sonst wird er grau.
+       Hochformat (Handy, Tablet hochkant): das Foto ist breiter als der
+       Bildschirm, der Name liegt auf dem dunklen Hemd. Der Verlauf füllt
+       nur die Lücke unter dem Foto (es endet über der Unterkante und läuft
+       ab 75% seiner Höhe aus) und beginnt kurz darüber; er liegt unter
+       Foto und Text (::before kommt im Dokument vor beiden). Querformat:
+       das Foto ist schmaler als der Bildschirm oder ganz weg, der Name
+       läge auf dem hellen Grund; dort liegt der Verlauf hinter dem Text
+       (.heroText::before). */
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--heroTop) + 0.75 * var(--heroImgH) - 3rem);
+      bottom: 0;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(var(--zblauNacht), 0),
+        rgb(var(--zblauNacht)) 5rem
+      );
+    }
+
+    @media (orientation: landscape) {
+      &::before {
+        display: none;
+      }
+    }
+
+    /* Text über dem Foto.
+       Die gezackte Kante unten gehört zu #about (z-index: 1) und ragt
+       --edgeHeight in den Hero. Darum z-index 1 (nicht höher): #about kommt
+       später im Dokument und liegt so über dem Verlauf, wie überall sonst.
+       Mit z-index 2 lag der Verlauf über den Zacken und darunter blieb ein
+       harter grauer Streifen. Der Abstand unten hält die Buttons über den
+       Zacken (mit --spaceXl standen sie auf ihnen). */
     > .heroText {
+      position: relative;
+      z-index: 1;
       align-items: center;
       align-self: flex-end;
-      margin-bottom: 15vh;
+      margin-bottom: calc(var(--edgeHeight) + var(--spaceL));
+
+      /* Querformat: Verlauf hinter dem Text, über die ganze Breite, 6rem
+         über den Text und bis zur Unterkante des Abschnitts */
+      @media (orientation: landscape) {
+        &::before {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          top: -6rem;
+          bottom: calc(-1 * (var(--edgeHeight) + var(--spaceL)));
+          left: 50%;
+          width: 100vw;
+          translate: -50% 0;
+          pointer-events: none;
+          background: linear-gradient(
+            to top,
+            rgb(var(--zblauNacht)),
+            rgba(var(--zblauNacht), 0.88) calc(100% - 6rem),
+            rgba(var(--zblauNacht), 0)
+          );
+        }
+      }
     }
 
     .heroActions {
       justify-content: center;
     }
 
-    > img {
+    /* Foto oben (Maße siehe --heroTop/--heroImgH/--heroFocus oben), der
+       Text unten auf dem Hemd. img:first-child wie im Grundzustand
+       (Abschnitt 6), sonst gewinnt dessen höhere Spezifität bei top und
+       height. */
+    > img:first-child {
       position: absolute !important;
+      top: var(--heroTop);
       left: 50%;
-      transform: translate(-50%, -100%) !important;
+      height: var(--heroImgH);
+      max-width: none;
+      transform: translateX(calc(-1 * var(--heroFocus))) !important;
+      translate: none;
+      /* Das Foto endet oft über der Unterkante des Abschnitts (es richtet
+         sich nach der Kopfbreite). Ohne Übergang war seine Unterkante als
+         harte Linie im Verlauf zu sehen; so läuft das Hemd ins Dunkle aus. */
+      -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+      mask-image: linear-gradient(to bottom, #000 75%, transparent);
     }
   }
 
@@ -2037,7 +2487,10 @@ footer {
     max-height: 92vh;
     max-height: min(
       92dvh,
-      calc(2 * var(--spaceM) + var(--popupNavH, 6rem) + var(--spaceS) + var(--popupMediaH, 100dvh))
+      calc(
+        2 * var(--spaceM) + var(--popupNavH, 6rem) + var(--spaceS) +
+          var(--popupMediaH, 100dvh)
+      )
     );
     overflow: hidden;
     justify-content: flex-start;
@@ -2090,7 +2543,10 @@ footer {
   #slider {
     width: min(
       100%,
-      max(12rem, calc((var(--firstScreen) - 2.5rem - 44px - 2 * var(--spaceL)) * 0.8))
+      max(
+        12rem,
+        calc((var(--firstScreen) - 2.5rem - 44px - 2 * var(--spaceL)) * 0.8)
+      )
     );
     max-height: none;
   }
@@ -2107,7 +2563,7 @@ footer {
     background: none;
     color: var(--zblau);
     font: inherit;
-    font-size: 0.9rem;
+    font-size: var(--fontS);
     font-weight: 900;
     text-transform: uppercase;
     cursor: pointer;
@@ -2149,8 +2605,16 @@ footer {
     width: 3rem;
     height: 3rem;
     padding: 0;
-    font-size: 1.25rem;
+    font-size: var(--fontL);
     line-height: 3rem;
+    /* Kleines Quadrat: das Ein- und Ausblenden schneller als am Desktop */
+    transition:
+      mask-size 0.2s ease,
+      visibility 0s linear 0.2s;
+
+    &.visible {
+      transition: mask-size 0.2s ease;
+    }
 
     .toTopWord {
       display: none;
@@ -2166,16 +2630,30 @@ footer {
   .hamburgerWrapper {
     display: block;
 
-    /* Öffnen- und Schließen-Symbol liegen genau übereinander: das Menü hat
-       --spaceM Innenabstand und der Schließen-Button --spaceM Rand, also
-       bekommt der Öffnen-Button zusammen 2 × --spaceM. Beide Bilder füllen
+    /* Öffnen- und Schließen-Symbol liegen genau übereinander, senkrecht
+       mittig in der Leiste (--navIconTop), damit beim Ausblenden der
+       Leiste nichts unten herausschaut. Rechts: das Menü hat --spaceM
+       Innenabstand und der Schließen-Button --spaceM Rand, also bekommt
+       der Öffnen-Button zusammen 2 × --spaceM. Beide Bilder füllen
        dieselbe 2rem-Box. */
+    --navIconTop: calc((var(--navHeight) - 2rem) / 2);
+
     button {
       transition: var(--transitionTime);
-      margin: calc(2 * var(--spaceM));
+      margin: var(--navIconTop) calc(2 * var(--spaceM));
       width: 2rem;
       height: 2rem;
       padding: 0;
+
+      /* Trefferfläche 44px (2rem + 2 × 0.375rem) für den Daumen, ohne das
+         2rem-Symbol oder den Abstand zu ändern. Die Buttons sind schon
+         positioniert (absolute), darauf bezieht sich das ::before; kein
+         position: relative setzen, das schob den Öffnen-Button aus dem Bild. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -0.375rem;
+      }
 
       img {
         display: block;
@@ -2186,14 +2664,17 @@ footer {
     }
 
     div button {
-      margin: var(--spaceM);
+      margin: calc(var(--navIconTop) - var(--spaceM)) var(--spaceM)
+        var(--spaceM);
     }
   }
 
+  /* Logo senkrecht mittig in der Leiste (wie Desktop); vorher hing es halb
+     auf der Kante und schaute bei ausgeblendeter Leiste heraus */
   .mobileLogo {
     display: block;
     position: absolute;
-    top: 2rem;
+    top: calc((var(--navHeight) - 2rem) / 2);
     left: var(--pageGutter);
     height: 2rem;
     z-index: 1000;
@@ -2237,13 +2718,6 @@ footer {
 
   .hamburgerMenu {
     width: 100vw;
-  }
-
-
-  #about {
-    > div:where(:last-child) > div > div {
-      grid-column: span 4;
-    }
   }
 
   #projects > div {
@@ -2299,7 +2773,7 @@ footer {
     flex-wrap: wrap;
 
     > span {
-      font-size: min(1.2rem, 0.58em);
+      font-size: min(var(--fontL), 0.58em);
     }
 
     > span:nth-child(4) {
@@ -2316,6 +2790,39 @@ footer {
      "Kontakt aufnehmen" auch bei 320px noch in eine Zeile */
   .heroActions > * {
     --buttonPaddingX: 1.25em;
+  }
+
+  /* Fähigkeiten: schmalere Logo-Spalte und kleinere Logos, damit der Text
+     daneben genug Breite hat */
+  #about .aboutSkills {
+    .skillSpotlight > li {
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      gap: var(--spaceM);
+    }
+
+    .skillLogos img {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .skillMain .skillLogos img {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    .skillLogos:has(img + img + img) {
+      grid-template-columns: repeat(2, 1.5rem);
+
+      img {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+
+      &.stacked img {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
   }
 }
 
@@ -2354,7 +2861,8 @@ footer {
     translate: 0 0.15rem;
   }
 
-  .link:hover {
+  .link:hover,
+  #about .projectLink:hover {
     text-decoration-thickness: 0.15em;
   }
 
@@ -2387,12 +2895,13 @@ footer {
   .codeExamples summary::before,
   .popupMoreInfo svg,
   .hamburgerWrapper button,
+  header,
   .toTop,
   .toTop.visible {
     transition: none;
   }
 
-  .toTop {
-    translate: none;
+  #thanksDialog[open] {
+    animation: none;
   }
 }

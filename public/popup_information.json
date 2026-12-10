@@ -12,26 +12,26 @@
       {
         "programm_name": "Adobe Illustrator",
         "programm_description": "Instagram Post Erstellung",
-        "programm_path": "/images/SVG/logos/Illustrator.svg"
+        "programm_path": "/images/logos/Illustrator.svg"
       },
       {
         "programm_name": "Adobe Photoshop",
         "programm_description": "Bildretusche und Bearbeitung",
-        "programm_path": "/images/SVG/logos/Photoshop.svg"
+        "programm_path": "/images/logos/Photoshop.svg"
       },
       {
         "programm_name": "Capcut",
         "programm_description": "Instagram Post Animation und Schnitt",
-        "programm_path": "/images/SVG/logos/Capcut.svg"
+        "programm_path": "/images/logos/Capcut.svg"
       }
     ],
     "slider_images": [
       {
-        "image_path": "/images/mockups/projekte/adsbe/holi.webp",
+        "image_path": "/images/projects/adsbe/holi.webp",
         "image_description": "Werbebanner für das Holi-Festival des Millenium Event Centers."
       },
       {
-        "image_path": "/images/mockups/projekte/adsbe/seefest.webp",
+        "image_path": "/images/projects/adsbe/seefest.webp",
         "image_description": "Werbebanner für das Seefest am Wolfsburg Allersee."
       }
     ],
@@ -60,17 +60,17 @@
       {
         "programm_name": "Blender",
         "programm_description": "3D Modelling, Rigging und Animation",
-        "programm_path": "/images/SVG/logos/Blender.svg"
+        "programm_path": "/images/logos/Blender.svg"
       },
       {
         "programm_name": "Adobe Substance Painter",
         "programm_description": "Texturing und Baking",
-        "programm_path": "/images/SVG/logos/SubstancePainter.svg"
+        "programm_path": "/images/logos/SubstancePainter.svg"
       }
     ],
     "slider_images": [
       {
-        "image_path": "/images/mockups/projekte/dave/D4VE.webp",
+        "image_path": "/images/projects/dave/D4VE.webp",
         "image_description": "3D-Darstellung des Forschungsroboters Dave."
       }
     ],
@@ -95,46 +95,46 @@
       {
         "programm_name": "Adobe Illustrator",
         "programm_description": "Erstellung von Icons und anderen Designelementen",
-        "programm_path": "/images/SVG/logos/Illustrator.svg"
+        "programm_path": "/images/logos/Illustrator.svg"
       },
       {
         "programm_name": "Adobe Photoshop",
         "programm_description": "Mockup Kreation",
-        "programm_path": "/images/SVG/logos/Photoshop.svg"
+        "programm_path": "/images/logos/Photoshop.svg"
       },
       {
         "programm_name": "HTML",
         "programm_description": "Grundgerüst der Website",
-        "programm_path": "/images/SVG/logos/HTML.svg"
+        "programm_path": "/images/logos/HTML.svg"
       },
       {
         "programm_name": "CSS",
         "programm_description": "Grundlegendes Design",
-        "programm_path": "/images/SVG/logos/CSS.svg"
+        "programm_path": "/images/logos/CSS.svg"
       },
       {
         "programm_name": "JavaScript",
         "programm_description": "Interaktivität und Animationen",
-        "programm_path": "/images/SVG/logos/JavaScript.svg"
+        "programm_path": "/images/logos/JavaScript.svg"
       },
       {
         "programm_name": "PHP",
         "programm_description": "Kontaktformular",
-        "programm_path": "/images/php.webp"
+        "programm_path": "/images/logos/php.webp"
       },
       {
         "programm_name": "Claude",
         "programm_description": "Code-Review, Fehlerbehebung und Barrierefreiheit",
-        "programm_path": "/images/SVG/logos/Claude.svg"
+        "programm_path": "/images/logos/Claude.svg"
       }
     ],
     "slider_images": [
       {
-        "image_path": "/images/mockups/projekte/website/macbookMockup.webp",
+        "image_path": "/images/projects/website/macbookMockup.webp",
         "image_description": "Mockup der Portfolio-Website auf einem Laptop."
       },
       {
-        "image_path": "/images/mockups/projekte/website/ipadMockup.webp",
+        "image_path": "/images/projects/website/ipadMockup.webp",
         "image_description": "Mockup der Portfolio-Website auf einem Tablet."
       }
     ],
@@ -165,21 +165,21 @@
       {
         "programm_name": "Adobe Illustrator",
         "programm_description": "Konzeptionierung und Design",
-        "programm_path": "/images/SVG/logos/Illustrator.svg"
+        "programm_path": "/images/logos/Illustrator.svg"
       },
       {
         "programm_name": "Adobe Photoshop",
         "programm_description": "Mockup Erstellung",
-        "programm_path": "/images/SVG/logos/Photoshop.svg"
+        "programm_path": "/images/logos/Photoshop.svg"
       }
     ],
     "slider_images": [
       {
-        "image_path": "/images/mockups/projekte/vivaLaMusica/Free_90x50mm_Business_Card_Mockup_1.webp",
+        "image_path": "/images/projects/vivaLaMusica/Free_90x50mm_Business_Card_Mockup_1.webp",
         "image_description": "Visitenkarten-Mockup mit dem Redesign des Viva-La-Musica Logos."
       },
       {
-        "image_path": "/images/mockups/projekte/vivaLaMusica/Element_3.webp",
+        "image_path": "/images/projects/vivaLaMusica/Element_3.webp",
         "image_description": "Gestaltungselement aus dem Logo-Redesign für Viva-La-Musica."
       }
     ]
@@ -198,17 +198,17 @@
       {
         "programm_name": "Adobe Illustrator",
         "programm_description": "Konzeptionierung und Design",
-        "programm_path": "/images/SVG/logos/Illustrator.svg"
+        "programm_path": "/images/logos/Illustrator.svg"
       },
       {
         "programm_name": "Adobe Photoshop",
         "programm_description": "Mockup Erstellung",
-        "programm_path": "/images/SVG/logos/Photoshop.svg"
+        "programm_path": "/images/logos/Photoshop.svg"
       }
     ],
     "slider_images": [
       {
-        "image_path": "/images/mockups/projekte/autismusdresden/Business_Card_Mockup_1.webp",
+        "image_path": "/images/projects/autismusdresden/Business_Card_Mockup_1.webp",
         "image_description": "Visitenkarten Mockup mit dem neuen Logo für Autismus Dresden e.V."
       }
     ]
@@ -228,31 +228,31 @@
       {
         "programm_name": "Adobe Illustrator",
         "programm_description": "Wortmarke und Hintergrund erstellen",
-        "programm_path": "/images/SVG/logos/Illustrator.svg"
+        "programm_path": "/images/logos/Illustrator.svg"
       },
       {
         "programm_name": "Adobe InDesign",
         "programm_description": "Layout für Etikett und Plakat",
-        "programm_path": "/images/SVG/logos/InDesign.svg"
+        "programm_path": "/images/logos/InDesign.svg"
       },
       {
         "programm_name": "Adobe Photoshop",
         "programm_description": "Mockup Erstellung",
-        "programm_path": "/images/SVG/logos/Photoshop.svg"
+        "programm_path": "/images/logos/Photoshop.svg"
       },
       {
         "programm_name": "Blender",
         "programm_description": "3D Render der Flasche",
-        "programm_path": "/images/SVG/logos/Blender.svg"
+        "programm_path": "/images/logos/Blender.svg"
       }
     ],
     "slider_images": [
       {
-        "image_path": "/images/mockups/projekte/limondo/limondo_mockup.webp",
+        "image_path": "/images/projects/limondo/limondo_mockup.webp",
         "image_description": "Mockup der Limondo-Flasche mit dem gestalteten Etikett."
       },
       {
-        "image_path": "/images/mockups/projekte/limondo/limondo_plakat_240829_mr.webp",
+        "image_path": "/images/projects/limondo/limondo_plakat_240829_mr.webp",
         "image_description": "Werbeplakat für die fiktive Limonade Limondo."
       }
     ],
@@ -276,12 +276,12 @@
       {
         "programm_name": "Adobe Illustrator",
         "programm_description": "Illustrieren der Uhr",
-        "programm_path": "/images/SVG/logos/Illustrator.svg"
+        "programm_path": "/images/logos/Illustrator.svg"
       }
     ],
     "slider_images": [
       {
-        "image_path": "/images/mockups/projekte/chronometer/chronometer.webp",
+        "image_path": "/images/projects/chronometer/chronometer.webp",
         "image_description": "Vektorisierte Darstellung eines Louis-Moinet-Chronometers."
       }
     ]
