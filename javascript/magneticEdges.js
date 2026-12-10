@@ -12,7 +12,7 @@
   const COLOURFUL = ["var(--ygrün)", "var(--xrot)"];
   const EDGES = [
     {
-      selector: "nav",
+      selector: ".navigation",
       pseudo: "after",
       solid: "top",
       base: BLUE,

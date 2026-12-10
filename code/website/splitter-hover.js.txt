@@ -1,0 +1,12 @@
+function moveOut({ base, splitters }) {
+  if (reduceMotion.matches) return;
+  splitters.forEach((splitter) => {
+    const alpha = angle(base, splitter);
+    gsap.to(splitter, {
+      x: -Math.sin(alpha) * DISTANCE,
+      y: -Math.cos(alpha) * DISTANCE,
+      duration: DURATION,
+      ease: "power1.out",
+    });
+  });
+}

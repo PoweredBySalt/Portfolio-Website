@@ -31,19 +31,47 @@
   --transitionTime: all 300ms ease-in-out;
   --shadow: 0 0 0.2rem rgba(0, 0, 0, 50%);
 
-  --paddingLarge: 4rem;
-  --paddingSmall: 1rem;
+  /* Abstände: eine Skala für die ganze Seite (Vorbild: Projekt-Popup).
+     Jeder margin, padding und gap nutzt einen dieser Werte. */
+  --spaceXs: 0.25rem; /* winzig: Etiketten, Feinabstand */
+  --spaceS: 0.5rem; /* Label zu Feld, enge Listen */
+  --spaceM: 1rem; /* Überschrift zu Inhalt, Listenpunkte, Innenabstand */
+  --spaceL: 1.5rem; /* Zeilen mit Icons, Gruppen in einem Block */
+  --spaceXl: 2.5rem; /* zwischen Unterabschnitten */
+  --spaceXxl: 4rem; /* Spaltenabstand, große Abstände */
+  --spaceSection: 8rem; /* oben und unten in jedem Abschnitt */
+
+  /* Rahmenstärke aller Buttons (Umriss-Buttons, Slider-Pfeile, Nach oben) */
+  --buttonBorder: 5px;
+  /* Größe der schrägen Ecke bei Buttons mit fester Größe (Slider-Pfeile) */
+  --buttonCutFixed: 0.75rem;
 
   --navHeight: 4rem;
   --edgeHeight: 3rem; /* Höhe der gezackten Kanten */
   --pageGutter: max(5vw, calc((100% - 75rem) / 2));
-  --gridGap: 4rem;
 
   --sliderWidth: clamp(200px, min(80vw, 50vh), 500px);
 
   --popupHeight: calc(100% - 4rem - 6rem);
   --popupSlideW: calc((var(--popupMaxHeight) - 7rem) * 0.8);
   --popupMaxHeight: 80vh;
+  /* Textspalte im Popup: ~67 Zeichen pro Zeile bei 1rem Inter */
+  --popupTextColumn: 38rem;
+  /* Kantenlänge eines quadratischen Tool-Logos; breitere werden auf
+     dieselbe Fläche ausgeglichen */
+  --popupIconSize: 2.5rem;
+
+  /* Code-Beispiele im Popup (dunkles Blau passend zu --zblau; alle Farben
+     erreichen auf --codeBg mindestens 4,5 : 1) */
+  --codeBg: rgba(22, 27, 64);
+  --codeText: rgba(235, 237, 250);
+  --codeMuted: rgba(150, 158, 200); /* Kommentare, Zeilennummern */
+  --codeKeyword: rgba(232, 135, 226); /* helleres --xrot */
+  --codeString: rgba(240, 205, 120);
+  --codeNumber: rgba(255, 160, 130); /* auch KONSTANTEN */
+  --codeType: rgba(130, 215, 190); /* Vector2, int, Path */
+  --codeAnnotation: rgba(255, 190, 110); /* @export, @dataclass */
+  --codeFont: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
 
   font-family: "Inter", sans-serif;
 }
@@ -219,7 +247,7 @@ label {
 }
 
 li {
-  margin: 0.5rem 0 0 1rem;
+  margin: var(--spaceS) 0 0 var(--spaceM);
   height: min-content;
   list-style-position: outside;
 
@@ -249,7 +277,7 @@ li {
   top: 1rem;
   left: 1rem;
   z-index: 1100;
-  padding: 0.75em 1.25em;
+  padding: var(--spaceM) var(--spaceL);
   background-color: var(--zblau);
   color: var(--white);
   font-weight: 900;
@@ -276,7 +304,6 @@ li {
   --buttonPaddingY: 0.75em;
   --buttonPaddingX: 1.75em;
   --buttonCut: var(--buttonPaddingY); /* Größe der schrägen Ecke */
-  --buttonBorder: 5px;
   /* innere Form: Diagonale versetzt, damit der Rand überall gleich breit ist */
   --buttonCutInner: calc(var(--buttonCut) - 0.59 * var(--buttonBorder));
   --buttonShapeInner: polygon(
@@ -322,7 +349,8 @@ li {
     transition: mask-size 0.4s ease;
   }
 
-  &:hover::after,
+  /* Hover nur mit Maus: Abschnitt 10, sonst bleibt der Button auf Touch-
+     geräten nach dem Tippen gefüllt */
   &:focus-visible::after,
   &.active::after {
     mask-size: 100% 100%;
@@ -373,9 +401,80 @@ li {
   }
 }
 
+/* Button mit Symbol vor dem Text (Lebenslauf mit Download-Pfeil). Bricht nie
+   um. Die Hover-Füllung (::after) zeigt nur data-text, daher liegt das Symbol
+   darüber und wechselt beim Hover selbst die Farbe; ::after beginnt links
+   um Symbol und Abstand später, damit der Text an derselben Stelle bleibt. */
+.buttonWithIcon {
+  --buttonIconSize: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spaceS);
+  white-space: nowrap;
+
+  &::after {
+    padding-left: calc(
+      var(--buttonPaddingX) - var(--buttonBorder) + var(--buttonIconSize) + var(--spaceS)
+    );
+  }
+
+  .buttonIcon {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: var(--buttonIconSize);
+    height: var(--buttonIconSize);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: square;
+  }
+
+  &:focus-visible .buttonIcon {
+    color: var(--zblau);
+  }
+}
+
 /* Gleich breite Buttons in der Leiste */
 .hideOnMobile .buttonPrimary {
   min-width: 9em;
+}
+
+/* "Nach oben" (includes/footer.php, javascript/toTop.js): Tertiär-Button,
+   unten rechts fixiert, erst nach dem Scrollen sichtbar. Weiß mit blauem
+   Rand, daher auf Seite und Fußzeile gleich gut lesbar. */
+.toTop {
+  position: fixed;
+  right: 2rem;
+  bottom: calc(2rem + var(--toTopLift, 0px));
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 1rem;
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease,
+    visibility 0s linear 0.3s;
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+    transition:
+      opacity 0.3s ease,
+      translate 0.3s ease;
+  }
+}
+
+/* Mit offenem Popup oder Menü nicht über dem Overlay */
+html.popupOpen .toTop,
+html.menuOpen .toTop {
+  display: none;
+}
+
+/* toTop.js setzt nach dem Klick den Fokus auf <main> */
+main:focus {
+  outline: none;
 }
 
 :focus-visible {
@@ -505,7 +604,7 @@ header {
   }
 }
 
-nav {
+.navigation {
   display: flex;
   justify-content: flex-end;
   position: absolute;
@@ -547,7 +646,7 @@ nav {
 }
 
 .hideOnMobile {
-  gap: 1em;
+  gap: var(--spaceM);
   align-items: center;
 
   height: var(--navHeight);
@@ -611,7 +710,7 @@ html.menuOpen {
 
     grid-template-rows: 1fr;
     grid-template-columns: auto auto;
-    grid-gap: 1rem;
+    grid-gap: var(--spaceM);
   }
 
   div:last-child {
@@ -620,13 +719,13 @@ html.menuOpen {
     display: flex;
     flex-direction: column;
     align-items: end;
-    padding: 1rem;
-    gap: 1rem;
+    padding: var(--spaceM);
+    gap: var(--spaceM);
   }
 
   button {
     position: relative;
-    margin: 1rem;
+    margin: var(--spaceM);
   }
 }
 
@@ -644,7 +743,7 @@ html.menuOpen {
      mit, statt den Text abzuschneiden; svh = Höhe bei sichtbaren Leisten */
   min-height: 100vh;
   min-height: 100svh;
-  gap: var(--gridGap);
+  gap: var(--spaceXxl);
   padding: 0 var(--pageGutter);
 
   h1,
@@ -654,6 +753,21 @@ html.menuOpen {
 
   h1 > span {
     font-size: clamp(2rem, 5vw, 4.75rem);
+  }
+
+  /* Untertitel immer genau so breit wie der Name ("Ritschel" ist 7,44 em
+     der Titelschrift breit). em bezieht sich hier auf die Titelschrift: bei
+     0.28em passt "Designer – 3D-Artist – Frontend Developer" mit Mindest-
+     abständen in eine Zeile, space-between verteilt den Rest. Höchstens 1.2rem;
+     unter 500px wäre das zu klein, dann zwei Zeilen (Abschnitt 9). */
+  h1 > span:last-of-type {
+    width: 0;
+    min-width: 100%;
+    column-gap: 0.17em; /* Mindestabstand zwischen den Teilen, wächst mit */
+
+    > span {
+      font-size: min(1.2rem, 0.28em);
+    }
   }
 
   img:first-child {
@@ -669,11 +783,14 @@ html.menuOpen {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 2.5rem;
+    gap: var(--spaceXl);
     grid-column-start: 2;
     grid-column-end: 3;
     height: fit-content;
     align-self: center;
+    /* so breit wie der Name: Untertitel und Buttons richten sich danach */
+    width: fit-content;
+    justify-self: start;
   }
 }
 
@@ -682,7 +799,17 @@ html.menuOpen {
   z-index: 1; /* über dem Foto, das ab 1200px absolut darunter liegt */
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--spaceM);
+  /* genau so breit wie der Name, nicht breiter (width: 0 nimmt die Buttons
+     aus der Breitenberechnung von .heroText) */
+  width: 0;
+  min-width: 100%;
+
+  /* nebeneinander teilen sie sich die Breite, untereinander gehen beide über
+     die volle Breite, also gleich breit */
+  > * {
+    flex: 1 1 auto;
+  }
 }
 
 /* --- Über mich ----------------------------------------------------------- */
@@ -697,18 +824,18 @@ html.menuOpen {
   background-color: transparent;
   align-items: center;
   color: var(--white) !important;
-  padding: 10rem var(--pageGutter);
-  gap: 10vh;
+  padding: var(--spaceSection) var(--pageGutter);
+  gap: var(--spaceXxl);
 
   h3 {
-    padding-top: 2rem;
-    padding-bottom: 0.7rem;
+    padding-top: var(--spaceXl);
+    padding-bottom: var(--spaceM);
   }
 
   > div:last-child {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6rem var(--gridGap);
+    gap: var(--spaceSection) var(--spaceXxl);
     width: 100%;
   }
 
@@ -716,8 +843,8 @@ html.menuOpen {
      in das magneticEdges.js die Kanten-divs einsetzt */
   > div:where(:last-child) > div {
     display: flex;
-    column-gap: 2rem;
-    padding: 6rem 0 0;
+    column-gap: var(--spaceXl);
+    padding: var(--spaceSection) 0 0;
 
     > h2 {
       grid-column: 1/-1;
@@ -733,11 +860,11 @@ html.menuOpen {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: flex-start;
-    padding: 8rem 0 0;
+    padding: var(--spaceSection) 0 0;
 
     h2 {
       color: var(--white);
-      margin-top: var(--paddingLarge);
+      margin-top: var(--spaceXxl);
 
       &::after {
         background-color: var(--white);
@@ -758,8 +885,8 @@ html.menuOpen {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem 1rem;
-      margin-top: 2rem;
+      gap: var(--spaceS) var(--spaceM);
+      margin-top: var(--spaceXl);
       margin-bottom: 0;
     }
 
@@ -772,12 +899,10 @@ html.menuOpen {
 }
 
 .info {
-  padding: 2rem;
+  padding: var(--spaceXl);
   position: relative;
-  min-width: 650px;
   max-width: fit-content;
   height: max-content;
-  margin: 0 0 15rem 10vw;
 
   &::before {
     content: "";
@@ -803,8 +928,9 @@ html.menuOpen {
   }
 
   p {
-    margin: 1rem 0;
+    margin: var(--spaceM) 0;
     color: var(--text);
+    line-height: 1.7;
   }
 }
 
@@ -826,11 +952,11 @@ html.menuOpen {
     grid-template-columns: repeat(2, auto 1fr);
 
     span {
-      margin-bottom: 0.2rem;
+      margin-bottom: var(--spaceXs);
     }
 
     li {
-      margin: 1rem 0 0 0;
+      margin: var(--spaceM) 0 0 0;
       display: grid;
       grid-template-columns: subgrid;
       grid-template-rows: subgrid;
@@ -852,13 +978,13 @@ html.menuOpen {
       }
 
       &:nth-child(even) {
-        margin-left: var(--paddingSmall);
+        margin-left: var(--spaceM);
       }
     }
 
     img {
       filter: drop-shadow(var(--shadow));
-      margin-right: 0.7rem;
+      margin-right: var(--spaceM);
       justify-self: end;
       grid-column: 1/2;
       height: clamp(2rem, 10vw, 3rem);
@@ -871,11 +997,18 @@ html.menuOpen {
 
   ul {
     li {
-      line-height: 1.1rem;
+      /* wie die Tätigkeiten im Popup: Rauten mit Abstand zum Text,
+         Zeilen mit Luft dazwischen */
+      line-height: 1.5;
       position: relative;
-      margin: 0;
-      list-style: url(/images/SVG/listDot.svg) inside;
+      margin: var(--spaceS) 0 0 var(--spaceM);
+      padding-left: var(--spaceS);
+      list-style: url(/images/SVG/listDot.svg) outside;
       text-wrap: nowrap;
+
+      &:first-of-type {
+        margin-top: 0;
+      }
 
       span {
         text-wrap: nowrap;
@@ -888,26 +1021,27 @@ html.menuOpen {
 
 #projects {
   background-color: var(--grey);
-  padding: 20vh var(--pageGutter);
+  padding: var(--spaceSection) var(--pageGutter);
 
   > h2 {
     font-size: 2rem;
-    margin-bottom: var(--paddingLarge);
+    margin-bottom: var(--spaceXl);
   }
 
   > div {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-gap: 3rem;
+    grid-gap: var(--spaceXl);
   }
 }
 
-/* Kachel im Format 4:5: Bild füllt alles über der schmalen Textleiste */
+/* Kachel: quadratisches Bild (1200 × 1200 px), darunter die Textleiste.
+   Die Kachel ist so hoch wie Bild plus Text; Kacheln einer Reihe werden
+   gleich hoch, die Textleiste füllt den Rest. */
 .projectTile {
   position: relative;
   display: flex;
   flex-direction: column;
-  aspect-ratio: 4 / 5;
   overflow: hidden;
   border: none;
   background-color: var(--white);
@@ -921,9 +1055,10 @@ html.menuOpen {
 
   > img {
     display: block;
-    flex: 1 1 0;
-    min-height: 0;
+    flex: none;
     width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
   }
 
@@ -935,15 +1070,17 @@ html.menuOpen {
       "tag cue"
       "title title"
       "sub sub";
+    flex: 1 0 auto;
+    align-content: start;
     align-items: center;
-    gap: 0.5rem 1rem;
-    padding: 1.1rem 1.25rem 1.25rem;
+    gap: var(--spaceS) var(--spaceM);
+    padding: var(--spaceM) var(--spaceL) var(--spaceL);
   }
 
   .tileTag {
     grid-area: tag;
     justify-self: start;
-    padding: 0.25rem 0.5rem;
+    padding: var(--spaceXs) var(--spaceS);
     background-color: var(--zblauHell);
     color: var(--zblauDunkel);
     font-size: 0.75rem;
@@ -954,7 +1091,7 @@ html.menuOpen {
 
   .tileTitle {
     grid-area: title;
-    margin-top: 0.35rem;
+    margin-top: var(--spaceXs);
     font-size: 1.3rem;
   }
 
@@ -968,7 +1105,7 @@ html.menuOpen {
     grid-area: cue;
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: var(--spaceS);
     color: var(--zblauDunkel);
     font-size: 0.8rem;
     font-weight: 900;
@@ -994,14 +1131,14 @@ html.menuOpen {
   display: grid;
   align-content: center;
   z-index: 1;
-  padding: 4rem var(--pageGutter) 10rem;
+  padding: var(--spaceSection) var(--pageGutter);
 
   #contactGrid {
     z-index: 1;
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gridGap);
+    gap: var(--spaceXxl);
     align-items: start;
   }
 
@@ -1010,15 +1147,16 @@ html.menuOpen {
   }
 
   .contactText {
-    margin: 1.5rem 0 0;
+    margin: var(--spaceL) 0 0;
     font-size: 1.2rem;
+    line-height: 1.7;
   }
 
   .contactLinks {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-    margin: 1.5rem 0 0;
+    gap: var(--spaceS);
+    margin: var(--spaceL) 0 0;
     padding: 0;
     font-size: 1.2rem;
     font-weight: 900;
@@ -1026,7 +1164,7 @@ html.menuOpen {
     li {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: var(--spaceM);
       min-height: 44px;
       margin: 0;
     }
@@ -1038,13 +1176,13 @@ html.menuOpen {
   }
 
   h2 {
-    margin: 0 0 0.1rem;
+    margin: 0 0 var(--spaceM);
   }
 
   h3 {
     width: fit-content;
     max-width: 100%;
-    margin: 1rem 0 0.5rem;
+    margin: var(--spaceM) 0 var(--spaceS);
     font-family: "Quadrangle", sans-serif;
     font-size: clamp(2rem, 5vw, 4rem);
     font-weight: 900;
@@ -1074,13 +1212,13 @@ form {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-gap: 1rem;
+  grid-gap: var(--spaceL);
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: var(--spaceS);
   min-width: 0;
 }
 
@@ -1097,7 +1235,7 @@ textarea {
   border-bottom: 0.3rem solid var(--grey);
   border-left: 0.3rem solid var(--grey);
   box-shadow: var(--shadow);
-  padding: 0.7rem;
+  padding: var(--spaceM);
   width: 100%;
   font-family: inherit;
   font-size: 1rem;
@@ -1128,7 +1266,7 @@ textarea {
 .contactEnd {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--spaceM);
   margin: 0;
   padding: 0;
   height: min-content;
@@ -1136,7 +1274,7 @@ textarea {
   div {
     align-items: flex-start;
     display: flex;
-    gap: var(--paddingSmall);
+    gap: var(--spaceM);
   }
 
   input {
@@ -1153,7 +1291,7 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: var(--spaceL);
 }
 
 #contactDse {
@@ -1164,7 +1302,7 @@ textarea {
 
 #contactStatus {
   max-width: 40rem;
-  padding-left: 0.8rem;
+  padding-left: var(--spaceM);
   border-left: 0.3rem solid var(--xrotDunkel);
   color: var(--xrotDunkel);
   font-weight: 900;
@@ -1185,26 +1323,30 @@ textarea {
 /* --- Meldungsseiten (sent.php, 404.php) ---------------------------------- */
 
 .messagePage {
-  padding: 20vh var(--pageGutter);
+  padding: var(--spaceSection) var(--pageGutter);
 
   h1 {
-    margin-bottom: 4rem;
+    margin-bottom: var(--spaceXxl);
   }
 
   p {
     max-width: 40rem;
-    margin: -2rem 0 3rem;
+    margin: calc(-1 * var(--spaceXl)) 0 var(--spaceXl);
   }
 }
 
 .messageActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--spaceM);
 }
 
 /* ==========================================================================
    7. Projekt-Popup
+   Desktop: links der Slider mit Pfeil-Leiste darunter, rechts eine
+   Textspalte (Beschreibung, Code-Beispiele, Tätigkeiten, Tools), die für
+   sich scrollt. Bis 1200px steht alles untereinander und das ganze Fenster
+   scrollt (Abschnitt 9).
    ========================================================================== */
 
 html.popupOpen {
@@ -1255,14 +1397,14 @@ html.popupOpen {
   max-height: var(--popupMaxHeight);
   width: fit-content;
 
-  border: var(--paddingSmall) solid;
+  border: var(--spaceM) solid;
   border-image: url(/images/SVG/borderWhite.svg) calc(1 / 3 * 100%) fill;
 }
 
 #projectPopupNav {
   width: 100%;
   z-index: 4;
-  padding: 1rem 0 0 1rem;
+  padding: var(--spaceL) var(--spaceM) 0 var(--spaceXl);
   justify-content: space-between;
   display: flex;
 }
@@ -1286,17 +1428,16 @@ html.popupOpen {
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
-  margin: 1rem;
-  gap: 2rem;
+  margin: var(--spaceL) var(--spaceXl) var(--spaceXl);
+  gap: var(--spaceXxl);
 
+  /* Slider-Spalte: Bild, darunter die Pfeil-Leiste */
   > div:first-of-type {
-    justify-content: center;
     display: flex;
-    div {
-      max-height: 100%;
-      max-width: 100%;
-      aspect-ratio: 4/5;
-    }
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spaceL);
   }
 }
 
@@ -1305,7 +1446,9 @@ html.popupOpen {
   display: flex;
   justify-content: center;
   aspect-ratio: 4 / 5;
-  justify-self: center;
+  max-width: 100%;
+  /* Platz für die Pfeil-Leiste (2.5rem) und den Abstand (1.25rem) */
+  max-height: calc(100% - 3.75rem);
   overflow: hidden;
 
   img {
@@ -1315,54 +1458,106 @@ html.popupOpen {
     object-fit: contain;
   }
 
+  /* Gestreckt statt height: 100%: #slider hat nur ein Seitenverhältnis,
+     keine feste Höhe; 100 % fiele sonst auf die Inhaltshöhe zurück, und
+     Querformat-Bilder machten die Slides schmaler als den Slider */
   ul {
     position: relative;
     display: flex;
-    height: 100%;
+    align-self: stretch;
   }
 
   li {
     display: flex;
     align-content: center;
     justify-content: center;
+    flex: none; /* nie stauchen: Breite = Höhe × 4/5 */
 
     margin: 0;
     height: 100%;
     aspect-ratio: 4/5;
     overflow: hidden;
   }
+}
 
-  .sliderPrev,
-  .sliderNext {
-    background-color: rgba(0, 0, 0, 0);
-    z-index: 2;
-    position: absolute;
-    height: auto;
-    width: clamp(3rem, 4%, 7rem);
-    top: 50%;
-    transform: translateY(-50%);
-    transition: scale 0.3s ease-in-out;
+/* "Mehr Infos ↓" nur bis 1200px (Abschnitt 9): dort steht die Beschreibung
+   unter dem Bild; auf dem Desktop ist sie immer daneben zu sehen */
+.popupMoreInfo {
+  display: none;
+}
 
-    img {
-      filter: drop-shadow(var(--shadow));
-    }
+/* Mit nur einem Bild fehlt die Leiste, das Bild bekommt die volle Höhe */
+#projectPopupContent > div:first-of-type:has(> .sliderBar[hidden]) #slider {
+  max-height: 100%;
+}
 
-    &:hover {
-      scale: 110%;
-    }
+/* Pfeil-Leiste ‹ 1 / 3 › unter dem Bild; Pfeile als Umriss-Quadrate mit
+   schräger Ecke wie der Nach-oben-Button, Hover füllt blau */
+.sliderBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spaceM);
+
+  &[hidden] {
+    display: none;
   }
 
-  .sliderPrev {
-    left: 2%;
-  }
+  button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--zblau);
+    background: var(--zblau);
+    --cutInner: calc(var(--buttonCutFixed) - 0.59 * var(--buttonBorder));
+    clip-path: polygon(
+      0 0, 100% 0, 100% 100%, var(--buttonCutFixed) 100%,
+      0 calc(100% - var(--buttonCutFixed))
+    );
+    cursor: pointer;
+    transition: color 0.2s ease;
 
-  .sliderNext {
-    right: 2%;
+    /* gleiche Rahmenstärke und Ecke wie die großen Buttons */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: var(--buttonBorder);
+      background: var(--white);
+      clip-path: polygon(
+        0 0, 100% 0, 100% 100%, var(--cutInner) 100%,
+        0 calc(100% - var(--cutInner))
+      );
+      transition: opacity 0.2s ease;
+    }
 
-    img {
-      transform: scaleX(-1);
+    /* Hover: Abschnitt 10 */
+    &:focus-visible {
+      color: var(--white);
+
+      &::before {
+        opacity: 0;
+      }
+    }
+
+    svg {
+      position: relative;
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: square;
     }
   }
+}
+
+.sliderCount {
+  min-width: 3.5rem;
+  text-align: center;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--zblau);
 }
 
 #projectDescription a {
@@ -1370,59 +1565,73 @@ html.popupOpen {
   color: var(--zblau);
 }
 
+/* Eine Textspalte, so breit, dass Zeilen gut lesbar bleiben */
 #projectDescription {
   z-index: 3;
-  height: 100%;
-  width: auto;
-  max-width: 40vw;
-  padding: 0 1rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: min-content;
+  width: min(var(--popupTextColumn), 45vw);
+  /* keine Höhe angeben: gestreckt auf die Höhe des Inhaltsbereichs (der nur
+     eine Maximalhöhe hat, height: 100% liefe ins Leere) und dann scrollbar */
+  min-height: 0;
+  /* rechts Platz, damit der Text nicht an der Scrollleiste klebt */
+  padding: 0 var(--spaceL) 0 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  gap: 2rem;
 
   h3 {
-    margin: 0 0 0.5rem;
+    margin: 0 0 var(--spaceM);
   }
 }
 
-#descriptionHeader,
-#descriptionLeft,
-#descriptionRight {
-  grid-area: auto;
-  height: fit-content;
+#descriptionLeft p {
+  line-height: 1.7;
 }
 
 #descriptionRight {
-  h3:last-of-type {
-    margin-top: 1rem;
+  h3 {
+    margin-top: var(--spaceXl);
   }
 
+  /* Tätigkeiten: Rauten mit Abstand zum Text */
   ul:first-of-type li {
     list-style: url(/images/SVG/listDot_blue.svg) outside;
+    margin-top: var(--spaceM);
+    padding-left: var(--spaceS);
+
+    &:first-of-type {
+      margin-top: 0;
+    }
   }
 
+  /* Tools: das Logo steht näher am eigenen Text als am nächsten Tool.
+     Breite Logos (CapCut 1,35 : 1) werden breiter und flacher, bis sie
+     etwa die Fläche eines quadratischen haben: Breite = Größe × √Verhältnis,
+     höchstens so breit wie die Spalte. --iconRatio setzt popup.js. */
   ul:last-of-type {
+    --iconColumn: calc(var(--popupIconSize) * 1.2);
     display: grid;
-    grid-template-columns: 3rem auto;
+    grid-template-columns: var(--iconColumn) auto;
     grid-auto-flow: row;
-    grid-column-gap: 1.5rem;
+    column-gap: var(--spaceM);
+    row-gap: var(--spaceL);
+    padding-left: var(--spaceXs);
+    margin-bottom: var(--spaceM);
 
     li {
       display: grid;
       grid-column: 1 / -1;
       grid-template-columns: subgrid;
       align-items: center;
-
-      &:last-of-type {
-        margin-bottom: var(--paddingSmall);
-      }
+      margin: 0;
 
       img {
-        justify-self: flex-end;
-        height: 2.5rem;
+        --iconW: min(
+          calc(var(--popupIconSize) * sqrt(var(--iconRatio, 1))),
+          var(--iconColumn)
+        );
+        justify-self: center;
+        width: var(--iconW);
+        height: calc(var(--iconW) / var(--iconRatio, 1));
+        object-fit: contain;
       }
 
       div {
@@ -1439,10 +1648,133 @@ html.popupOpen {
   }
 }
 
-#toggleDescription {
-  z-index: 4;
-  display: none;
+/* Code-Beispiele (popup.js, code_examples im JSON): aufklappbare Blöcke
+   unter der Beschreibung */
+.codeExamples {
+  margin-top: var(--spaceXl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceM);
+
+  details {
+    border: 2px solid var(--grey);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--spaceM);
+    padding: var(--spaceM) var(--spaceM);
+    font-weight: 900;
+    cursor: pointer;
+
+    /* Safari zeigt sonst zusätzlich seinen eigenen Pfeil */
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "▸";
+      color: var(--zblau);
+      transition: rotate 0.2s ease;
+    }
+  }
+
+  /* .isClosing: popup.js klappt gerade zu, der Pfeil dreht schon zurück */
+  details[open]:not(.isClosing) summary::before {
+    rotate: 90deg;
+  }
 }
+
+.codeBlock {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden; /* fürs Auf-/Zuklappen (popup.js) */
+  background-color: var(--codeBg);
+  color: var(--codeText);
+
+  .codeHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spaceM);
+    padding: var(--spaceM) var(--spaceL);
+    background-color: var(--zblau);
+    color: var(--white);
+  }
+
+  .codeFile {
+    font-family: var(--codeFont);
+    font-size: 0.8rem;
+  }
+
+  .codeLines {
+    font-size: 0.75rem;
+  }
+
+  pre {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--spaceM);
+    padding: var(--spaceL);
+    max-height: 22rem;
+    overflow: auto;
+    tab-size: 4; /* GDScript rückt mit Tabs ein */
+    scrollbar-width: thin;
+    scrollbar-color: var(--codeMuted) transparent;
+
+    &:focus-visible {
+      outline-color: var(--white);
+      outline-offset: -0.2rem;
+    }
+  }
+
+  /* * { text-wrap: balance } und span { text-wrap: pretty } würden die
+     Codezeilen umbrechen */
+  pre,
+  pre * {
+    font-family: var(--codeFont);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    white-space: pre;
+    text-wrap-mode: nowrap;
+  }
+
+  .codeGutter {
+    color: var(--codeMuted);
+    text-align: right;
+    user-select: none;
+  }
+
+  /* Link im Fließtext: weiß und unterstrichen (#projectDescription a wäre
+     blau auf Dunkelblau, zu wenig Kontrast) */
+  #projectDescription & .codeLink {
+    align-self: flex-start;
+    margin: var(--spaceXs) var(--spaceL) var(--spaceM);
+    color: var(--white);
+    font-size: 0.875rem;
+
+    &:focus-visible {
+      outline-color: var(--white);
+    }
+  }
+}
+
+.tok-comment { color: var(--codeMuted); }
+.tok-keyword,
+.tok-variable { color: var(--codeKeyword); }
+.tok-function,
+.tok-property { color: var(--ygrün); }
+.tok-string { color: var(--codeString); }
+.tok-number { color: var(--codeNumber); }
+.tok-type { color: var(--codeType); }
+.tok-annotation { color: var(--codeAnnotation); }
+
+.codeBlock pre .tok-comment {
+  font-style: italic;
+}
+
 
 /* ==========================================================================
    8. Fußzeile
@@ -1452,52 +1784,127 @@ footer {
   z-index: 1;
   position: relative;
   background-color: var(--zblau);
-  font-size: 1rem;
-  padding: 5rem 0 2rem;
-  display: flex;
-  justify-content: center;
   color: var(--white);
   width: 100%;
+  padding: var(--spaceXxl) var(--pageGutter) var(--spaceXl);
 
-  img {
-    height: 100%;
-    width: auto;
-  }
-
-  a:has(img) {
+  /* Inhalt über dem blauen Hintergrund (.borderFooter) */
+  .footerInner {
+    position: relative;
     z-index: 1;
-    height: 60%;
-    position: absolute;
-    left: var(--pageGutter);
-  }
-
-  /* E-Mail-Zeile: fett wie die frühere h4, die Adresse übernimmt das */
-  .footerMail {
-    font-weight: 900;
-    line-height: 1.15;
-
-    .link {
-      font-size: inherit;
-      font-weight: inherit;
-    }
-  }
-
-  div {
-    z-index: 1;
-    color: var(--white);
-    gap: 1rem;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    gap: var(--spaceXl);
+  }
 
-    div {
-      display: flex;
-      flex-direction: row;
+  /* Marke | Seiten | Kontakt, an der gleichen 75rem-Spalte wie die Abschnitte */
+  .footerGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--spaceXxl);
+  }
+
+  .footerBrand {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spaceL);
+  }
+
+  .footerLogo {
+    flex: none;
+
+    img {
+      display: block;
+      width: 6rem;
+      height: auto;
+    }
+  }
+
+  .footerName {
+    font-weight: 900;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: var(--spaceS);
+    width: fit-content;
+
+    /* Unterstrich wie bei den h2, hier weiß auf Blau */
+    &::after {
+      content: "";
+      display: block;
+      position: relative;
+      bottom: 0.1em;
+      width: 100%;
+      height: 0.2em;
+      background-color: var(--white);
+    }
+  }
+
+  .footerLabel {
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: var(--spaceM);
+  }
+
+  /* Linklisten statt Fließtext: ohne Unterstrich, damit der Name der
+     einzige Akzent bleibt; Unterstrich erst bei Hover und Tastaturfokus */
+  .link {
+    text-decoration: none;
+
+    &:focus-visible {
+      text-decoration: solid underline;
+    }
+  }
+
+  .footerList li {
+    margin: 0;
+
+    & + li {
+      margin-top: var(--spaceS);
+    }
+  }
+
+  .footerContact li {
+    display: flex;
+    align-items: center;
+    gap: var(--spaceS);
+
+    svg {
+      flex: none;
     }
 
-    p {
-      text-align: center;
+    a {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* Schmale Leiste: Copyright links, Rechtliches und "Nach oben" rechts */
+  .footerBottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spaceM) var(--spaceXl);
+    padding-top: var(--spaceL);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+
+    p,
+    li,
+    a {
+      font-size: 0.875rem;
+    }
+
+    > p {
+      margin-right: auto;
+    }
+  }
+
+  .footerLegal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spaceL);
+
+    li {
+      margin: 0;
     }
   }
 
@@ -1562,15 +1969,6 @@ footer {
       z-index: 10;
     }
   }
-
-  #projectDescription {
-    gap: 0;
-    grid-template-columns: 1fr;
-  }
-
-  #descriptionRight h3 {
-    margin-top: 1rem;
-  }
 }
 
 @media (max-width: 1200px) {
@@ -1590,6 +1988,12 @@ footer {
         display: flex;
         flex-direction: column;
         text-align: center;
+      }
+
+      /* gleiche Schriftgröße wie der Name, damit die em-Rechnung des
+         Untertitels (Abschnitt 6, Start) stimmt */
+      > span:last-of-type {
+        font-size: clamp(2rem, 10vw, 4rem);
       }
 
       color: var(--white) !important;
@@ -1621,38 +2025,110 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Projekt-Popup: Bild, Pfeil-Leiste und Text untereinander. Die Kopfzeile
+     mit dem Schließen-Kreuz steht fest, nur der Inhalt darunter scrollt, so
+     reicht auch die Scrollleiste nur über diesen Bereich. Höchstens so breit
+     wie die Textspalte, damit Tablets keine breite leere Fläche bekommen.
+     Höhe: Rahmen, Kopfzeile, Innenabstand und Bild-Spalte (beide Höhen
+     misst popup.js), höchstens 92dvh. So endet das Fenster direkt unter
+     "Mehr Infos", ohne Leerraum, und die Beschreibung liegt darunter. */
   #projectPopupWindow {
-    width: 100%;
+    width: min(100%, calc(var(--popupTextColumn) + 4rem));
+    max-height: 92vh;
+    max-height: min(
+      92dvh,
+      calc(2 * var(--spaceM) + var(--popupNavH, 6rem) + var(--spaceS) + var(--popupMediaH, 100dvh))
+    );
+    overflow: hidden;
+    justify-content: flex-start;
+  }
+
+  #projectPopupNav {
+    flex: none;
+    padding: var(--spaceM) var(--spaceS) var(--spaceM) var(--spaceM);
+    background-color: var(--white);
   }
 
   #projectPopupContent {
-    overflow: hidden;
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
+    /* oben beginnen: mittig zentriert ragte der Inhalt oben unerreichbar
+       aus dem Scrollbereich */
+    justify-content: flex-start;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: var(--spaceS) var(--spaceM) var(--spaceL);
+    gap: var(--spaceXl);
 
+    /* im Scrollbereich nie stauchen, sonst überlappt der Text */
+    > * {
+      flex-shrink: 0;
+    }
+
+    /* --firstScreen: der höchstens sichtbare Teil unter der Kopfzeile (92dvh
+       minus Rahmen, Kopfzeile und Innenabstand oben); danach richtet sich
+       die Bildgröße. --popupNavH (Höhe der Kopfzeile) setzt popup.js. */
     > div:first-of-type {
-      max-width: 100%;
+      --firstScreen: calc(
+        92vh - 2 * var(--spaceM) - var(--popupNavH, 6rem) - var(--spaceS)
+      );
+      --firstScreen: calc(
+        92dvh - 2 * var(--spaceM) - var(--popupNavH, 6rem) - var(--spaceS)
+      );
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  /* Bild so groß, dass es mit Pfeil-Leiste (2.5rem), "Mehr Infos" (44px)
+     und den Abständen (2 × --spaceL) genau in die Bild-Spalte passt; im
+     Querformat mindestens 12rem breit, damit es nicht winzig wird */
+  #slider {
+    width: min(
+      100%,
+      max(12rem, calc((var(--firstScreen) - 2.5rem - 44px - 2 * var(--spaceL)) * 0.8))
+    );
+    max-height: none;
+  }
+
+  /* "Mehr Infos" als Hinweis, kein Button: blauer Text zwischen zwei
+     Pfeilen nach unten (gleiche Form und Strichstärke wie die Slider-Pfeile),
+     mindestens 44px hoch zum Tippen */
+  .popupMoreInfo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spaceS);
+    min-height: 44px;
+    padding: 0 var(--spaceS);
+    background: none;
+    color: var(--zblau);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: square;
+      transition: translate 0.2s ease;
     }
   }
 
   #projectDescription {
-    gap: 2rem;
-    grid-template-columns: 1fr 1fr;
-    background-color: white;
-    left: 0;
-
-    position: absolute;
     width: 100%;
-    max-width: none;
-    bottom: 0;
-    transition: height 0.3s ease-in-out;
-  }
-
-  #toggleDescription {
-    display: block;
-  }
-
-  #footer > a img {
-    display: none;
+    max-width: var(--popupTextColumn);
+    height: auto;
+    padding: 0;
+    overflow: visible;
   }
 }
 
@@ -1665,16 +2141,52 @@ footer {
     display: none;
   }
 
+  /* "Nach oben" als Quadrat nur mit Pfeil */
+  .toTop {
+    /* Gleicher Randabstand wie das Hamburger-Symbol (2 × --spaceM) */
+    right: calc(2 * var(--spaceM));
+    bottom: calc(2 * var(--spaceM) + var(--toTopLift, 0px));
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 3rem;
+
+    .toTopWord {
+      display: none;
+    }
+
+    &::after {
+      content: "↑";
+      padding: 0;
+      line-height: calc(3rem - 2 * var(--buttonBorder));
+    }
+  }
+
   .hamburgerWrapper {
     display: block;
 
+    /* Öffnen- und Schließen-Symbol liegen genau übereinander: das Menü hat
+       --spaceM Innenabstand und der Schließen-Button --spaceM Rand, also
+       bekommt der Öffnen-Button zusammen 2 × --spaceM. Beide Bilder füllen
+       dieselbe 2rem-Box. */
     button {
       transition: var(--transitionTime);
-      margin: 2rem;
+      margin: calc(2 * var(--spaceM));
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
     }
 
     div button {
-      margin: 1rem;
+      margin: var(--spaceM);
     }
   }
 
@@ -1696,53 +2208,37 @@ footer {
   }
 
   #contact form {
-    padding-top: 3rem;
+    padding-top: var(--spaceXl);
     border-top: 0.3rem solid var(--grey);
   }
 }
 
 @media (max-width: 900px) {
-  #projectPopupWindow {
-    width: fit-content;
+  /* Fußzeile: Marke über die ganze Breite, Seiten und Kontakt darunter */
+  footer .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spaceXl) var(--spaceXxl);
   }
 
-  #projectPopupContent {
-    width: fit-content;
-    max-width: 100%;
-    max-height: 100%;
-  }
-
-  #projectDescription {
-    gap: 0;
-    grid-template-columns: 1fr;
-  }
-
-  #descriptionLeft {
-    padding: 0;
+  footer .footerBrand {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 700px) {
+  footer .footerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  footer .footerBrand {
+    flex-direction: column;
+    gap: var(--spaceM);
+  }
+
   .hamburgerMenu {
     width: 100vw;
   }
 
-  #start h1 > span:last-of-type {
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 0.4em;
-    width: 0;
-    min-width: 100%;
-
-    > span:nth-child(4) {
-      display: none;
-    }
-
-    > span:last-child {
-      flex-basis: 100%;
-      text-align: center;
-    }
-  }
 
   #about {
     > div:where(:last-child) > div > div {
@@ -1789,10 +2285,37 @@ footer {
     }
   }
 
-  #projectDescription {
-    max-width: 100%;
-    max-height: 100%;
-    aspect-ratio: 4 / 5;
+  #projectPopupContent {
+    padding: var(--spaceS) var(--spaceS) var(--spaceL);
+  }
+}
+
+/* Unter 500px würde der Untertitel in einer Zeile kleiner als 0.875rem:
+   zwei Zeilen: "Designer – 3D-Artist" über die volle Breite des Namens,
+   "Frontend Developer" mittig darunter. 0.58em füllt die erste Zeile,
+   höchstens 1.2rem. */
+@media (max-width: 500px) {
+  #start h1 > span:last-of-type {
+    flex-wrap: wrap;
+
+    > span {
+      font-size: min(1.2rem, 0.58em);
+    }
+
+    > span:nth-child(4) {
+      display: none;
+    }
+
+    > span:last-child {
+      flex-basis: 100%;
+      text-align: center;
+    }
+  }
+
+  /* Die Buttons sind so breit wie der Name; mit etwas weniger Rand passt
+     "Kontakt aufnehmen" auch bei 320px noch in eine Zeile */
+  .heroActions > * {
+    --buttonPaddingX: 1.25em;
   }
 }
 
@@ -1800,13 +2323,43 @@ footer {
    10. Hover & reduzierte Bewegung
    ========================================================================== */
 
+/* Alle Hover-Effekte nur für Geräte mit Maus: auf Touchgeräten bleibt
+   :hover nach dem Tippen hängen (Button bleibt gefüllt, bis man woanders
+   hintippt). Tastatur (:focus-visible) steht jeweils beim Baustein selbst. */
 @media (hover: hover) {
+  .buttonPrimary:hover::after,
+  .buttonSecondary:hover::after,
+  .buttonTertiary:hover::after {
+    mask-size: 100% 100%;
+  }
+
+  .buttonWithIcon:hover .buttonIcon {
+    color: var(--zblau);
+  }
+
+  .sliderBar button:hover {
+    color: var(--white);
+
+    &::before {
+      opacity: 0;
+    }
+  }
+
   .projectTile:hover {
     scale: 110%;
   }
 
+  /* Pfeile rutschen leicht nach unten */
+  .popupMoreInfo:hover svg {
+    translate: 0 0.15rem;
+  }
+
   .link:hover {
     text-decoration-thickness: 0.15em;
+  }
+
+  footer .link:hover {
+    text-decoration: solid underline 0.15em;
   }
 
   #contact a:hover {
@@ -1829,10 +2382,17 @@ footer {
   .buttonTertiary::after,
   .projectTile,
   #projectPopup,
-  #projectDescription,
-  #slider .sliderPrev,
-  #slider .sliderNext,
-  .hamburgerWrapper button {
+  .sliderBar button,
+  .sliderBar button::before,
+  .codeExamples summary::before,
+  .popupMoreInfo svg,
+  .hamburgerWrapper button,
+  .toTop,
+  .toTop.visible {
     transition: none;
+  }
+
+  .toTop {
+    translate: none;
   }
 }

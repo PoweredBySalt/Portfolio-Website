@@ -1,0 +1,7 @@
+# Code-Beispiele für das Projekt-Popup (code_examples in popup_information.json).
+# Nur als Text ausliefern, nie ausführen: Apache wertet jede Endung im
+# Dateinamen aus, "x.php.txt" könnte sonst als PHP laufen.
+<FilesMatch "\.txt$">
+    SetHandler none
+    ForceType "text/plain; charset=utf-8"
+</FilesMatch>

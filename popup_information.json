@@ -132,6 +132,22 @@
       {
         "image_path": "/images/mockups/projekte/website/macbookMockup.webp",
         "image_description": "Mockup der Portfolio-Website auf einem Laptop."
+      },
+      {
+        "image_path": "/images/mockups/projekte/website/ipadMockup.webp",
+        "image_description": "Mockup der Portfolio-Website auf einem Tablet."
+      }
+    ],
+    "code_examples": [
+      {
+        "code_title": "Splitter: Winkel vom Titel weg berechnen",
+        "code_path": "/code/website/splitter-winkel.js.txt",
+        "code_link": "https://github.com/PoweredBySalt/Portfolio-Website/blob/main/javascript/splitter.js"
+      },
+      {
+        "code_title": "Splitter: beim Hover nach außen schieben",
+        "code_path": "/code/website/splitter-hover.js.txt",
+        "code_link": "https://github.com/PoweredBySalt/Portfolio-Website/blob/main/javascript/splitter.js"
       }
     ]
   },

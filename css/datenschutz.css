@@ -2,14 +2,14 @@ section {
   min-height: 100vh;
   height: fit-content;
   width: clamp(20rem, 100%, 65rem);
-  padding: 10rem 8vw;
+  padding: var(--spaceSection) var(--pageGutter);
 }
 
 h1 {
   font-size: clamp(1.5rem, 5vw, 3rem);
   word-break: break-word;
   width: fit-content;
-  margin-bottom: 2rem;
+  margin-bottom: var(--spaceXl);
   text-align: left;
 
   &:after {
@@ -24,29 +24,30 @@ h1 {
 }
 
 h2 {
-  margin: 2rem 0 1rem;
+  margin: var(--spaceXl) 0 var(--spaceM);
 }
 
 h3 {
-  margin: 1rem 0 0.5rem;
+  margin: var(--spaceM) 0 var(--spaceS);
+}
+
+/* Fließtext wie im Projekt-Popup */
+main p {
+  line-height: 1.7;
 }
 
 h4 {
-  margin: 1rem 0 0.2rem;
+  margin: var(--spaceM) 0 var(--spaceXs);
 }
 
 main a {
   text-decoration: underline solid;
   color: var(--zblau);
 
-  &:hover {
-    color: var(--xrotDunkel);
-  }
-}
-
-footer {
-  h3,
-  h4 {
-    margin: 0;
+  /* nur mit Maus, sonst bleibt die Farbe auf Touchgeräten hängen */
+  @media (hover: hover) {
+    &:hover {
+      color: var(--xrotDunkel);
+    }
   }
 }

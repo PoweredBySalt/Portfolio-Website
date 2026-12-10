@@ -2,8 +2,11 @@
   transition: all 400ms;
 }
 
-.splitterObject:hover {
-  transform: scale(1.01);
+/* nur mit Maus, sonst bleibt der Titel auf Touchgeräten vergrößert */
+@media (hover: hover) {
+  .splitterObject:hover {
+    transform: scale(1.01);
+  }
 }
 
 .splitterAnim {

@@ -1,0 +1,10 @@
+function midPoint(element) {
+  const rect = element.getBoundingClientRect();
+  return [rect.left + rect.width / 2, rect.top + rect.height / 2];
+}
+
+function angle(base, splitter) {
+  const [baseX, baseY] = midPoint(base);
+  const [x, y] = midPoint(splitter);
+  return Math.atan2(baseX - x, baseY - y);
+}

@@ -102,6 +102,7 @@ function asset($path)
     <script defer src="<?= e(asset("/javascript/librarys/gsap.min.js")) ?>"></script>
     <script defer src="<?= e(asset("/javascript/site.js")) ?>"></script>
     <script defer src="<?= e(asset("/javascript/magneticEdges.js")) ?>"></script>
+    <script defer src="<?= e(asset("/javascript/toTop.js")) ?>"></script>
 <?php foreach ($page_scripts as $script): ?>
     <script defer src="<?= e(asset($script)) ?>"></script>
 <?php endforeach; ?>

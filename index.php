@@ -111,11 +111,14 @@ unset($form_config);
               <ins>durfte</ins>, sondern auch sein Interesse fürs Programmieren entdecken konnte.
             </p>
             <p class="download">
+              <!-- Kurz "Lebenslauf" mit Download-Symbol, damit der Button nie
+                   umbricht; Screenreader hören "Lebenslauf herunterladen" -->
               <a
-                class="buttonSecondary"
+                class="buttonSecondary buttonWithIcon"
                 href="<?= $cv_path ?>"
                 download="Marwin_Ritschel_Lebenslauf.pdf"
-                data-text="Lebenslauf herunterladen">Lebenslauf herunterladen</a>
+                aria-label="Lebenslauf herunterladen"
+                data-text="Lebenslauf"><svg class="buttonIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" /></svg>Lebenslauf</a>
               <span class="fileInfo">
                 <?php if ($cv_size): ?>PDF, <?= $cv_size ?><br /><?php endif; ?>
               Zeugnisse auf Anfrage
@@ -547,19 +550,29 @@ unset($form_config);
         </div>
         <div id="projectPopupContent">
           <div>
-            <div id="slider" style="width: auto">
-              <button class="sliderPrev" aria-label="Vorheriges Bild">
-                <img src="/images/SVG/sliderNav.svg" alt="" />
-              </button>
-              <button class="sliderNext" aria-label="Nächstes Bild">
-                <img src="/images/SVG/sliderNav.svg" alt="" />
-              </button>
+            <div id="slider">
               <ul></ul>
             </div>
+            <!-- Pfeil-Leiste: ‹ 1 / 3 ›; versteckt, wenn es nur ein Bild gibt -->
+            <div class="sliderBar">
+              <button type="button" class="sliderPrev" aria-label="Vorheriges Bild">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              </button>
+              <span class="sliderCount" aria-live="polite"></span>
+              <button type="button" class="sliderNext" aria-label="Nächstes Bild">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+            <!-- nur bis 1200px: dort steht die Beschreibung unter dem Bild,
+                 der Button scrollt dorthin (popup.js) -->
+            <button
+              type="button"
+              class="popupMoreInfo"
+              aria-controls="projectDescription"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>Mehr Infos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg></button>
           </div>
-          <div id="projectDescription" style="height: 0">
+          <div id="projectDescription">
             <div id="descriptionLeft">
-              <h3>Beschreibung</h3>
+              <h3 id="descriptionHeading" tabindex="-1">Beschreibung</h3>
               <p></p>
             </div>
             <div id="descriptionRight">
@@ -570,14 +583,6 @@ unset($form_config);
             </div>
           </div>
         </div>
-        <button
-          id="toggleDescription"
-          class="buttonSecondary"
-          data-text="Infos"
-          aria-controls="projectDescription"
-          aria-expanded="false">
-          Infos
-        </button>
       </div>
     </dialog>
   </main>
