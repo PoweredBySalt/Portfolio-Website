@@ -1,8 +1,8 @@
 <?php
-$page_title = "Marwin Ritschel – Portfolio | Design, 3D & Frontend";
+$page_title = "Marwin Ritschel – Mediengestalter & 3D-Artist aus Dresden";
 $page_path = "/";
 $page_description =
-  "Portfolio von Marwin Ritschel – Mediengestalter, Designer, 3D-Artist und Frontend Developer. Projekte aus Design, 3D und Webentwicklung.";
+  "Portfolio von Marwin Ritschel, Mediengestalter Digitalmedien (3. Lehrjahr) aus Dresden: Design, 3D und Frontend. Offen für Stelle oder Praktikum.";
 $page_styles = ["/css/splitter.css"];
 $page_scripts = [
   "/javascript/splitter.js",
@@ -105,8 +105,8 @@ unset($form_config);
               zusammenhängenden Entwicklung ins Spiel, weswegen er mit 15
               anfing, erste Erfahrungen mit Blender zu sammeln. Diese
               Besessenheit setzt sich bis heute fort. <br /><br />
-              Zurzeit macht Marwin seine Ausbildung als Mediengestalter mit
-              der Spezialisierung digital, während welcher er nicht nur die
+              Zurzeit ist Marwin im dritten Lehrjahr seiner Ausbildung zum
+              Mediengestalter Digitalmedien in Dresden, während welcher er nicht nur die
               gesamte Adobe Suite kennenlernen <del>musste</del>
               <ins>durfte</ins>, sondern auch sein Interesse fürs Programmieren entdecken konnte.
             </p>
@@ -587,7 +587,31 @@ unset($form_config);
         "https://github.com/PoweredBySalt",
         "https://www.linkedin.com/in/marwin-ritschel/"
       ],
-      "jobTitle": ["Designer", "3D-Artist", "Frontend Developer"]
+      "jobTitle": [
+        "Mediengestalter Digitalmedien (in Ausbildung)",
+        "Designer",
+        "3D-Artist",
+        "Frontend Developer"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dresden",
+        "addressCountry": "DE"
+      },
+      "knowsAbout": [
+        "Mediengestaltung",
+        "Grafikdesign",
+        "3D-Modelling",
+        "Blender",
+        "Adobe Illustrator",
+        "Adobe InDesign",
+        "Adobe Photoshop",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Godot"
+      ],
+      "knowsLanguage": ["de", "en"]
     }
   </script>
 </body>
