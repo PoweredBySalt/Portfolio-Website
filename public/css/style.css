@@ -988,7 +988,10 @@ html.menuOpen {
       margin-bottom: 0;
     }
 
+    /* darf schmaler werden und umbrechen, damit es auch auf dem Handy neben
+       dem Button steht; erst unter 6rem Restbreite (320px) rutscht es darunter */
     .fileInfo {
+      flex: 1 1 6rem;
       color: var(--darkgrey);
       font-size: var(--fontS);
       line-height: 1.4;
@@ -2384,13 +2387,18 @@ footer {
        Bildschirm, der Name liegt auf dem dunklen Hemd. Der Verlauf füllt
        nur die Lücke unter dem Foto (es endet über der Unterkante und läuft
        ab 75% seiner Höhe aus) und beginnt kurz darüber; er liegt unter
-       Foto und Text (::before kommt im Dokument vor beiden). Querformat:
-       das Foto ist schmaler als der Bildschirm oder ganz weg, der Name
-       läge auf dem hellen Grund; dort liegt der Verlauf hinter dem Text
-       (.heroText::before). */
+       Foto und Text (::before kommt im Dokument vor beiden). Das gilt auch
+       im Querformat, solange es ein Foto gibt (Fenster knapp breiter als
+       hoch, z. B. 1200 × 1170): ohne diesen Verlauf schien der Grund durch
+       den auslaufenden Fotorand und gab ein graues Band (2026-12-11).
+       Der frühere zweite Verlauf hinter dem Text (nur Querformat) ist weg:
+       er lag über Kragen und hellem Grund und hatte oben eine sichtbare
+       Kante; ohne Foto deckt dieser Verlauf jetzt den ganzen Hero. */
     &::before {
       content: "";
       position: absolute;
+      /* ohne Foto (--heroImgH 0, Querformat am Handy) beginnt er knapp
+         unter der Kopfzeile und deckt den ganzen Hero */
       top: calc(var(--heroTop) + 0.75 * var(--heroImgH) - 3rem);
       bottom: 0;
       left: 0;
@@ -2401,12 +2409,6 @@ footer {
         rgba(var(--zblauNacht), 0),
         rgb(var(--zblauNacht)) 5rem
       );
-    }
-
-    @media (orientation: landscape) {
-      &::before {
-        display: none;
-      }
     }
 
     /* Text über dem Foto.
@@ -2422,28 +2424,6 @@ footer {
       align-items: center;
       align-self: flex-end;
       margin-bottom: calc(var(--edgeHeight) + var(--spaceL));
-
-      /* Querformat: Verlauf hinter dem Text, über die ganze Breite, 6rem
-         über den Text und bis zur Unterkante des Abschnitts */
-      @media (orientation: landscape) {
-        &::before {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          top: -6rem;
-          bottom: calc(-1 * (var(--edgeHeight) + var(--spaceL)));
-          left: 50%;
-          width: 100vw;
-          translate: -50% 0;
-          pointer-events: none;
-          background: linear-gradient(
-            to top,
-            rgb(var(--zblauNacht)),
-            rgba(var(--zblauNacht), 0.88) calc(100% - 6rem),
-            rgba(var(--zblauNacht), 0)
-          );
-        }
-      }
     }
 
     .heroActions {
@@ -2792,35 +2772,33 @@ footer {
     --buttonPaddingX: 1.25em;
   }
 
-  /* Fähigkeiten: schmalere Logo-Spalte und kleinere Logos, damit der Text
-     daneben genug Breite hat */
+  /* Fähigkeiten: etwas schmalere Logo-Spalte, damit der Text daneben genug
+     Breite hat; die Logos bleiben so groß wie auf dem Desktop (2.5rem, kleiner
+     waren sie auf dem Handy kaum zu erkennen), nur die Pyramide wird enger */
   #about .aboutSkills {
     .skillSpotlight > li {
-      grid-template-columns: 3.5rem minmax(0, 1fr);
+      grid-template-columns: 4rem minmax(0, 1fr);
       gap: var(--spaceM);
     }
 
-    .skillLogos img {
-      width: 2rem;
-      height: 2rem;
-    }
-
-    .skillMain .skillLogos img {
-      width: 3.5rem;
-      height: 3.5rem;
-    }
-
     .skillLogos:has(img + img + img) {
-      grid-template-columns: repeat(2, 1.5rem);
+      grid-template-columns: repeat(2, 1.75rem);
 
       img {
-        width: 1.5rem;
-        height: 1.5rem;
+        width: 1.75rem;
+        height: 1.75rem;
       }
 
-      &.stacked img {
-        width: 2rem;
-        height: 2rem;
+      /* übereinander etwas kleiner und enger (3 × 2.25rem + 2 × 0.25rem =
+         116px), sonst sind sie höher als der Text daneben (121px bei
+         360–430px) und skillLogos.js bleibt bei der Pyramide */
+      &.stacked {
+        gap: var(--spaceXs);
+
+        img {
+          width: 2.25rem;
+          height: 2.25rem;
+        }
       }
     }
   }
