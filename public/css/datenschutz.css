@@ -1,13 +1,21 @@
+/* Volle Breite wie die Abschnitte der Startseite: --pageGutter rechnet mit
+   der Breite von <main>, eine schmalere section (früher 65rem) ließ darin
+   auf großen Bildschirmen kaum noch Platz für den Text. Die Zeilenlänge
+   begrenzen stattdessen p und ul. */
 section {
   min-height: 100vh;
   height: fit-content;
-  width: clamp(20rem, 100%, 65rem);
+  width: 100%;
   padding: var(--spaceSection) var(--pageGutter);
   /* Oben direkt unter der festen Kopfzeile: Leiste + gezackte Kante +
      freier Raum. Nicht --spaceSection, das ist fließend und auf dem Handy
      (5rem) kleiner als die Kopfzeile (6rem), die Überschrift läge sonst
      unter der Kante. */
   padding-top: calc(var(--navHeight) + var(--edgeHeight) + var(--spaceXl));
+}
+
+main :is(p, ul) {
+  max-width: 70ch;
 }
 
 h1 {

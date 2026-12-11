@@ -45,11 +45,12 @@ The contact form needs an SMTP password and fails locally unless you provide one
 <?php
 return [
   'smtp_password' => '...',
+  'form_key' => '...', // random, at least 32 characters, e.g. bin2hex(random_bytes(32))
   'contact_address' => 'you@example.com', // SMTP login, sender and recipient
 ];
 ```
 
-The password also serves as the key for the signed form timestamp and the hashed IPs of the rate limit.
+`form_key` signs the form timestamp and keys the hashed IPs of the rate limit. It is separate from the SMTP password on purpose: the signature is public, so a shared key would let anyone guess the password offline. The signature expires after 24 hours, and the rate limit locks its file during a request, so parallel requests can't exceed it.
 
 Without this file, the form reports an error and logs `Kontaktformular: config.php fehlt`. Never put credentials inside the web root.
 

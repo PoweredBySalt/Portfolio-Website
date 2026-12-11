@@ -40,8 +40,8 @@ $form_time = time();
 $form_config = is_file(__DIR__ . "/../config.php")
   ? require __DIR__ . "/../config.php"
   : [];
-$form_sig = is_string($form_config["smtp_password"] ?? null)
-  ? hash_hmac("sha256", "form_time|" . $form_time, $form_config["smtp_password"])
+$form_sig = is_string($form_config["form_key"] ?? null) && strlen($form_config["form_key"]) >= 32
+  ? hash_hmac("sha256", "form_time|" . $form_time, $form_config["form_key"])
   : "";
 unset($form_config);
 ?>

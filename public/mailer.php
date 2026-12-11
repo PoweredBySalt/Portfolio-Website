@@ -11,6 +11,7 @@ require __DIR__ . '/PHPMailer/src/SMTP.php';
 const MIN_FILL_SECONDS = 3; // a form sent faster than this is from a bot
 const RATE_LIMIT_COUNT = 5; // messages per IP address ...
 const RATE_LIMIT_WINDOW = 3600; // ... within this many seconds
+const MAX_FORM_AGE = 86400; // a signed form_time older than this (seconds) is rejected
 
 // Field name => maximum length. Keep in sync with maxlength in index.php.
 const FIELDS = [
@@ -59,20 +60,12 @@ function rate_limit_file($ip, $secret)
     return sys_get_temp_dir() . "/kontakt_" . hash_hmac("sha256", $ip, $secret) . ".json";
 }
 
-// Timestamps of this address's messages within the window.
-function recent_sends($ip, $secret)
-{
-    $file = rate_limit_file($ip, $secret);
-    $times = is_file($file) ? json_decode((string) @file_get_contents($file), true) : [];
-    $now = time();
-
-    return array_values(array_filter(
-        is_array($times) ? $times : [],
-        fn($time) => is_int($time) && $now - $time < RATE_LIMIT_WINDOW
-    ));
-}
-
-function is_rate_limited($ip, $secret)
+// Opens this address's file and locks it exclusively until the request ends
+// (exit closes the handle), so parallel requests from one address are handled
+// one after the other and can't all pass the check before any is recorded.
+// Returns [handle, timestamps within the window], or null if the file can't be
+// used.
+function open_rate_limit($ip, $secret)
 {
     $now = time();
 
@@ -82,15 +75,28 @@ function is_rate_limited($ip, $secret)
         }
     }
 
-    return count(recent_sends($ip, $secret)) >= RATE_LIMIT_COUNT;
+    $handle = @fopen(rate_limit_file($ip, $secret), "c+");
+    if ($handle === false || !flock($handle, LOCK_EX)) {
+        return null;
+    }
+
+    $times = json_decode((string) stream_get_contents($handle), true);
+    $times = array_values(array_filter(
+        is_array($times) ? $times : [],
+        fn($time) => is_int($time) && $now - $time < RATE_LIMIT_WINDOW
+    ));
+
+    return [$handle, $times];
 }
 
 // Called after a successful send, so failed SMTP attempts don't use up the limit.
-function record_send($ip, $secret)
+function record_send($handle, $times)
 {
-    $times = recent_sends($ip, $secret);
     $times[] = time();
-    @file_put_contents(rate_limit_file($ip, $secret), json_encode($times), LOCK_EX);
+    ftruncate($handle, 0);
+    rewind($handle);
+    fwrite($handle, json_encode($times));
+    fflush($handle);
 }
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -115,6 +121,14 @@ if (!is_array($config) || !is_string($config["smtp_password"] ?? null) || $confi
     error_log("Kontaktformular: smtp_password fehlt in config.php");
     finish("fehler", 500);
 }
+// Key for form_sig and the IP hash. Separate from the SMTP password, because
+// form_sig is public (every visitor gets a signed value) and would let someone
+// guess the password offline.
+$form_key = $config["form_key"] ?? null;
+if (!is_string($form_key) || strlen($form_key) < 32) {
+    error_log("Kontaktformular: form_key fehlt oder ist zu kurz (mind. 32 Zeichen) in config.php");
+    finish("fehler", 500);
+}
 // Address the form logs in with, sends from and delivers to
 $contact_address = $config["contact_address"] ?? null;
 if (!is_string($contact_address) || filter_var($contact_address, FILTER_VALIDATE_EMAIL) === false) {
@@ -129,9 +143,12 @@ if (
     $form_time === false ||
     $form_time > time() ||
     !is_string($form_sig) ||
-    !hash_equals(hash_hmac("sha256", "form_time|" . $form_time, $config["smtp_password"]), $form_sig)
+    !hash_equals(hash_hmac("sha256", "form_time|" . $form_time, $form_key), $form_sig)
 ) {
     finish("eingabe", 422);
+}
+if (time() - $form_time > MAX_FORM_AGE) {
+    finish("abgelaufen", 422);
 }
 if (time() - $form_time < MIN_FILL_SECONDS) {
     finish("zu_schnell", 422);
@@ -157,7 +174,8 @@ if (!filter_var($values["email"], FILTER_VALIDATE_EMAIL) || ($_POST["dse"] ?? ""
 }
 
 $ip = $_SERVER["REMOTE_ADDR"] ?? "";
-if (is_rate_limited($ip, $config["smtp_password"])) {
+$rate_limit = open_rate_limit($ip, $form_key);
+if ($rate_limit !== null && count($rate_limit[1]) >= RATE_LIMIT_COUNT) {
     finish("zu_viele", 429);
 }
 
@@ -206,5 +224,7 @@ try {
     finish("fehler", 500);
 }
 
-record_send($ip, $config["smtp_password"]);
+if ($rate_limit !== null) {
+    record_send($rate_limit[0], $rate_limit[1]);
+}
 finish("gesendet");

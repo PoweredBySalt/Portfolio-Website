@@ -9,6 +9,8 @@ return [
         "Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Datenschutzerklärung.",
     "zu_schnell" =>
         "Das ging etwas zu schnell. Bitte senden Sie das Formular in ein paar Sekunden erneut.",
+    "abgelaufen" =>
+        "Das Formular ist abgelaufen. Bitte laden Sie die Seite neu und senden Sie es erneut.",
     "zu_viele" =>
         "Sie haben bereits mehrere Nachrichten gesendet. Bitte versuchen Sie es später erneut.",
     "fehler" =>
