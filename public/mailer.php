@@ -60,24 +60,29 @@ function rate_limit_file($ip, $secret)
     return sys_get_temp_dir() . "/kontakt_" . hash_hmac("sha256", $ip, $secret) . ".json";
 }
 
-// Deletes files whose window has passed. A file is only deleted while its lock
-// is held by the cleanup itself (LOCK_NB: a file another request holds is
-// skipped), so nobody can be writing into it; open_rate_limit() also checks
-// that the file it locked is still the one on disk.
+// Deletes files whose window has passed. A file is only deleted while the
+// cleanup holds its lock (LOCK_NB: a file another request holds is skipped),
+// and age and identity are checked after taking the lock, because the file may
+// have been written or replaced in between. open_rate_limit() also checks that
+// the file it locked is still the one on disk.
 function delete_old_rate_limit_files()
 {
-    $now = time();
-
     foreach (glob(sys_get_temp_dir() . "/kontakt_*.json") ?: [] as $old_file) {
-        if ($now - (int) @filemtime($old_file) <= RATE_LIMIT_WINDOW) {
-            continue;
-        }
         $handle = @fopen($old_file, "r");
         if ($handle === false) {
             continue;
         }
         if (flock($handle, LOCK_EX | LOCK_NB)) {
-            @unlink($old_file);
+            clearstatcache(true, $old_file);
+            $on_disk = @stat($old_file);
+            $locked = fstat($handle);
+            if (
+                $on_disk !== false &&
+                $on_disk["ino"] === $locked["ino"] &&
+                time() - $locked["mtime"] > RATE_LIMIT_WINDOW
+            ) {
+                @unlink($old_file);
+            }
         }
         fclose($handle);
     }
