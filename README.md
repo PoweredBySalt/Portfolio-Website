@@ -50,7 +50,7 @@ return [
 ];
 ```
 
-`form_key` signs the form timestamp and keys the hashed IPs of the rate limit. It is separate from the SMTP password on purpose: the signature is public, so a shared key would let anyone guess the password offline. The signature expires after 24 hours, and the rate limit locks its file during a request, so parallel requests can't exceed it.
+`form_key` signs the form timestamp and keys the hashed IPs of the rate limit. It is separate from the SMTP password on purpose: the signature is public, so a shared key would let anyone guess the password offline. The signature expires after 24 hours, and the rate limit locks its file during a request, so parallel requests can't exceed it (cleanup of old files skips locked files).
 
 Without this file, the form reports an error and logs `Kontaktformular: config.php fehlt`. Never put credentials inside the web root.
 

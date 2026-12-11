@@ -60,6 +60,29 @@ function rate_limit_file($ip, $secret)
     return sys_get_temp_dir() . "/kontakt_" . hash_hmac("sha256", $ip, $secret) . ".json";
 }
 
+// Deletes files whose window has passed. A file is only deleted while its lock
+// is held by the cleanup itself (LOCK_NB: a file another request holds is
+// skipped), so nobody can be writing into it; open_rate_limit() also checks
+// that the file it locked is still the one on disk.
+function delete_old_rate_limit_files()
+{
+    $now = time();
+
+    foreach (glob(sys_get_temp_dir() . "/kontakt_*.json") ?: [] as $old_file) {
+        if ($now - (int) @filemtime($old_file) <= RATE_LIMIT_WINDOW) {
+            continue;
+        }
+        $handle = @fopen($old_file, "r");
+        if ($handle === false) {
+            continue;
+        }
+        if (flock($handle, LOCK_EX | LOCK_NB)) {
+            @unlink($old_file);
+        }
+        fclose($handle);
+    }
+}
+
 // Opens this address's file and locks it exclusively until the request ends
 // (exit closes the handle), so parallel requests from one address are handled
 // one after the other and can't all pass the check before any is recorded.
@@ -68,15 +91,26 @@ function rate_limit_file($ip, $secret)
 function open_rate_limit($ip, $secret)
 {
     $now = time();
+    $file = rate_limit_file($ip, $secret);
 
-    foreach (glob(sys_get_temp_dir() . "/kontakt_*.json") ?: [] as $old_file) {
-        if ($now - (int) @filemtime($old_file) > RATE_LIMIT_WINDOW) {
-            @unlink($old_file);
+    delete_old_rate_limit_files();
+
+    // The file may be deleted by the cleanup while we wait for the lock; then
+    // the lock is on a file that no longer exists, so open it again.
+    for ($try = 0; $try < 5; $try++) {
+        $handle = @fopen($file, "c+");
+        if ($handle === false || !flock($handle, LOCK_EX)) {
+            return null;
         }
+        clearstatcache(true, $file);
+        $on_disk = @stat($file);
+        if ($on_disk !== false && $on_disk["ino"] === fstat($handle)["ino"]) {
+            break;
+        }
+        fclose($handle);
+        $handle = null;
     }
-
-    $handle = @fopen(rate_limit_file($ip, $secret), "c+");
-    if ($handle === false || !flock($handle, LOCK_EX)) {
+    if ($handle === null) {
         return null;
     }
 
